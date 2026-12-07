@@ -17,6 +17,9 @@ untouched, the reason and "새 결과를 게시하지 않았음" are printed and
 share tiles (catalog shared_targets) are included or skipped together.
 A graphics stream that grows past its original size needs relocation (addendum D4), which is not
 implemented yet: the build fails.
+Dialogue placement (addendum D5): the original pointer table / strings in bank 9 (extract.py coordinates)
+are only read for source validation and left untouched; the output table and strings go to bank 0x1F
+($8000 table, $81C2 strings) and the renderer's table operand and two bank operands are repointed.
 """
 import argparse
 import csv
@@ -38,7 +41,7 @@ import lint
 import rle_planar
 import sheet
 from apply_bps import apply_bps
-from extract import BANK9, CHARMAP, F_ITEMS, PTR_COUNT, PTR_TABLE, ROM_SHA1, TEXT_END, owner_rows
+from extract import CHARMAP, F_ITEMS, PTR_COUNT, ROM_SHA1, owner_rows
 from make_bps import make_bps
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,7 +49,16 @@ ASM = ROOT / "asm"
 FONTS = ROOT / "reference" / "fonts"
 DIALOGUE_FONT = FONTS / "Galmuri11-Condensed.bdf"
 ROM_SIZE = 524_288
-TEXT_START, TEXT_LIMIT = 0x26ED1, 0x28000        # bank 9 repack area (plan 2.5)
+TEXT_FILE = 0x7C000                               # bank 0x1F at $8000 (addendum D5)
+BANK1F = TEXT_FILE - 0x8000                       # file offset = logical address + BANK1F
+OUT_PTR_TABLE = TEXT_FILE                         # 225 x 2 B at $8000
+TEXT_START, TEXT_LIMIT = TEXT_FILE + 2 * PTR_COUNT, TEXT_FILE + 0x4000   # strings $81C2-$BFFF
+# Renderer operands repointed to the bank 0x1F table: file offset -> (original, new).
+TEXT_OPERANDS = {
+    0x6DED: ("0fad", "0080"),   # 6dec LD DE,$AD0F  (pointer table)
+    0x6DF1: ("09", "1f"),       # 6df0 LD A,9       (bank select before the table read)
+    0x6DFD: ("09", "1f"),       # 6dfc LD A,9       (bank select at the character loop head)
+}
 BODY_FILE = 0x74000                               # bank 0x1D at $8000 (addendum C)
 BORDER_ADDR = 0x83F8                              # 8 B, see asm/draw.asm
 GLYPH_ADDR, GLYPH_END = 0x8400, 0xC000
@@ -127,14 +139,14 @@ def pack_text(rows, glyphs):
     ptrs = [None] * PTR_COUNT
     text = bytearray()
     for r in rows:
-        addr = TEXT_START + len(text) - BANK9
+        addr = TEXT_START + len(text) - BANK1F
         for p in r["ptr_ids"].split(";"):
             ptrs[int(p, 16)] = addr
         text += encode.encode(r["ko"], index, ascii_map)
     if None in ptrs:
         raise BuildError("pointer without a string")
     if TEXT_START + len(text) > TEXT_LIMIT:
-        raise BuildError(f"bank 9 text {len(text)} B > {TEXT_LIMIT - TEXT_START} B")
+        raise BuildError(f"bank 0x1F text {len(text)} B > {TEXT_LIMIT - TEXT_START} B")
     return bytes(text), b"".join(p.to_bytes(2, "little") for p in ptrs)
 
 
@@ -234,15 +246,18 @@ def gfx_writes(rom, beta, catalog_path=gfx.CATALOG):
 
 # --- 8: write plan -------------------------------------------------------------------------
 
-def text_writes(rom, rows, glyphs):
-    old_ptrs = [rom[PTR_TABLE + 2 * i] | rom[PTR_TABLE + 2 * i + 1] << 8 for i in range(PTR_COUNT)]
-    if any(not TEXT_START <= p + BANK9 < TEXT_END for p in old_ptrs) or set(rom[TEXT_END:TEXT_LIMIT]) != {0xFF}:
-        raise BuildError("bank 9 text layout differs from the expected original")
+def text_writes(rows, glyphs):
+    """Pointer table + strings into bank 0x1F; every destination byte is expected to be FF."""
     text, table = pack_text(rows, glyphs)
-    print(f"info bank 9 text: {len(text)}/{TEXT_LIMIT - TEXT_START} B")
-    return [Write("pointers", PTR_TABLE, table, rom[PTR_TABLE:PTR_TABLE + len(table)]),
+    print(f"info bank 0x1F text: {len(text)}/{TEXT_LIMIT - TEXT_START} B (pointer table {len(table)} B at $8000)")
+    return [Write("pointers", OUT_PTR_TABLE, table, b"\xff" * len(table)),
             Write("text", TEXT_START, text + b"\xff" * (TEXT_LIMIT - TEXT_START - len(text)),
-                  rom[TEXT_START:TEXT_LIMIT])]
+                  b"\xff" * (TEXT_LIMIT - TEXT_START))]
+
+
+def operand_writes():
+    return [Write(f"operand {off:#x}", off, bytes.fromhex(new), bytes.fromhex(old))
+            for off, (old, new) in TEXT_OPERANDS.items()]
 
 
 def glyph_writes(rom, glyphs):
@@ -316,11 +331,11 @@ def reextract(orig, out, rows, glyphs, items, cards, staff, gfx_checks=()):
     ascii_map = encode.ascii_codes()
     want = {int(p, 16): r["ko"] for r in rows for p in r["ptr_ids"].split(";")}
     for p in range(PTR_COUNT):
-        addr = out[PTR_TABLE + 2 * p] | out[PTR_TABLE + 2 * p + 1] << 8
-        if not TEXT_START <= addr + BANK9 < TEXT_LIMIT:
-            raise BuildError(f"pointer {p:02x} -> {addr:#06x} outside bank 9 text")
+        addr = out[OUT_PTR_TABLE + 2 * p] | out[OUT_PTR_TABLE + 2 * p + 1] << 8
+        if not TEXT_START <= addr + BANK1F < TEXT_LIMIT:
+            raise BuildError(f"pointer {p:02x} -> {addr:#06x} outside bank 0x1F text")
         try:
-            text, _ = encode.decode(out, addr + BANK9, glyphs, ascii_map)
+            text, _ = encode.decode(out, addr + BANK1F, glyphs, ascii_map)
         except ValueError as e:
             raise BuildError(f"pointer {p:02x}: {e}") from e
         if text != want[p]:
@@ -375,7 +390,7 @@ def build(a, work):
     body = sum(len(w.data) for w in hooks if w.name == "body")
     print(f"info bank 0x1D code: {body}/{BORDER_ADDR - 0x8000} B")
     gfx_w, gfx_checks = gfx_writes(rom, a.beta)                        # 7
-    writes += hooks + text_writes(rom, dialogue, glyphs) + gfx_w
+    writes += hooks + operand_writes() + text_writes(dialogue, glyphs) + gfx_w
     check_plan(rom, writes)                                            # 8
     rom_path = work / "rom.gg"
     rom_path.write_bytes(apply_writes(rom, writes))                    # 9

@@ -184,6 +184,9 @@ Build: `tools/build.py` (plan section 4 steps 1-13). Checked ROM for everything 
 --beta --csv temp/dev/fixture.csv`, exit 0). The fixture keeps the approved font-text rows (195-200) and replaces only
 dialogue `ko`; the product csv does not build yet (bank 9 text 5,658 B > 4,399 B). Hook, wrapper and body bytes do
 not depend on the text, so the checks below hold for any successful build of the same `asm/`.
+**Superseded in part by D5** (section "D5 뱅크 의존 확인" below): the text now lives in bank 0x1F, the bridge restores
+`TEXT_BANK = 0x1F` (part 2 `LD A,1Fh`) and the renderer operands `0x6ded-0x6dee`, `0x6df1`, `0x6dfd` changed; the
+table below is the bank 9 era record.
 
 ### 훅 최종 배치 검증
 
@@ -227,3 +230,94 @@ The build's full-diff step (step 10) additionally proves no other byte of bank 1
   and the first text of the scene starts 44-45 frames after they leave; F6 f4237-4465, F7 f7195-7423 (original
   4238-4466 / 7196-7424), after the last dialogue of script 30 ends at f4052. Sheet budget raised to 55 in `tools/lint.py` and `tools/sheet.py`.
   Evidence: `qa/evidence/54af679ecaab663b0d56b938311b92af4f00ac46/index.json`.
+
+## D5 뱅크 의존 확인 (2026-12-07)
+
+D5: 대사 포인터 표 + 문자열을 뱅크 9(`$AD0F`/`$AED1`)에서 빈 뱅크 `0x1F`(`$8000` 표, `$81C2` 문자열)로 옮긴다. 그러면 렌더러가
+도는 동안·끝난 뒤 슬롯 2 에 9 대신 `0x1F` 가 남는다. 먼저 확인할 것 (a)(b)(c) 결과: **의존 없음 → 종료 복원 변경은 넣지 않았다.**
+증거 `temp/d5/`(커밋 안 함): 정적 `temp/d5/probes/bankdep_static.py`(Ghidra 목록 `temp/t1/dis/bank01.txt` 위에서 흐름을 따라가며
+`LD (0xffff),A` 를 만나기 전의 `$8000~$BFFF` 즉값·주소·슬롯 2 호출을 모음), 동적 `temp/d5/probes/bankdep.lua` + `run_bankdep.sh`
+(`$FFFF` 쓰기로 현재 뱅크를, `$DCBE` 를 마지막으로 쓴 PC 로 "누가 고른 뱅크인가"를 추적하고, 뱅크 9 또는 `0x1F` 가 걸린 동안
+렌더러 `0x6dda~0x6eae` 밖 PC 가 `$8000~$BFFF` 를 읽으면 PC 별로 모음), 요약 `temp/d5/probes/summarize.py <orig|kor>`.
+
+### (a) `$AD0F` 와 문자열 영역을 읽는 곳
+- 정적: 뱅크 0/1 전체 목록에서 `$AD0F~$BFFF` 를 즉값·주소로 쓰는 명령 14개. `0x6dec LD DE,$AD0F`(렌더러) 하나만 대사 표이고, 나머지는
+  다른 뱅크를 고른 뒤의 포인터(`0x0af2`·`0x0dcc`·`0x4150` `$B0C4` 뱅크 6, `0x2c97` `$B683`·`0x300c` `$B477` 뱅크 4,
+  `0x687e` `$B82B`·`0x694b` `$B775` 뱅크 0x17), 범위 상수(`0x2202 LD HL,$BF48` → `0x2c57 CP L / CP H`), 데이터를 코드로 잘못 푼 것
+  (`0x5164`, `0x7dca`, `0x7f17`, `0x7f1b`, `0x7f23`)이다.
+- 동적(원본, 아래 53회): 뱅크 9 가 걸린 동안 렌더러 밖에서 읽은 주소는 전부 `$8000~$AD0E`(표 앞 영역: PC `3861/3865/38c7/3a10/3a27/3a38/6ace/6add/6ae6`,
+  그 뱅크를 고른 곳은 스크립트 명령 `6abd/6c3a/6db6/6dcc`). `$AD0F` 이상을 렌더러 밖에서 읽은 적 0회.
+
+### (b) 슬롯 2 가 `0x1F` 로 남아도 되는가
+정적(흐름 추적, 슬롯 2 뱅크를 다시 고르는 `LD (0xffff),A` 에서 그 경로를 끝냄):
+- 렌더러 안 글자 지연 `0x6ccd` 와 그 하위(`0x0820`, `0x6eaf`, `0x696f`, `0x6980`, `0x6764`, `0x72fc`, `0x7479` 와 그 아래, 315명령):
+  슬롯 2 참조 1곳 `0x75c6 LD DE,$8000` — `0x7605~0x760a` 에서 뱅크 4 를 고른 뒤 `0x760d` 에서 읽음. **렌더링 도중 의존 없음.**
+- 렌더러 호출자 7곳(`0x117d, 0x5e64, 0x6382, 0x650d, 0x6536, 0x66d7, 0x6caa`)의 복귀 뒤 흐름과 그 호출자들(4단계까지):
+  슬롯 2 참조는 `0x686a $A5AF`(뱅크 0x11 `0x6873` 뒤 읽음), `0x687e $B82B`(0x17), `0x6228/0x6235 $A54C/$A560`(0x11),
+  `0x75c6`(뱅크 4), `0x6dec`(렌더러 재진입 — 스스로 텍스트 뱅크를 고름)뿐이고 모두 읽기 전에 뱅크를 고른다.
+  스크립트 명령 `0x0A`(`0x6caa`)는 해석기가 넣어 둔 복귀 주소 `0x69de`(`0x69f9 PUSH`)로 돌아가고, `0x69de~0x69e3` 이 다음 명령을
+  읽기 전에 뱅크 0x11 을 고른다. **복귀 뒤 의존 없음.**
+- 정적으로 못 따라간 곳: `0x6382` 이 든 함수의 호출자(직접 `CALL` 없이 표로만 불림 — 복귀 뒤 3명령 `SET 6,($C001) / RET` 까지만 확인), 간접 분기 `0x0776 JP (HL)`(게임 모드 표), `0x5d95 JP (HL)`, 그리고 작업 전환 `0x0233` — 프레임 대기 중
+  다른 태스크(최대 7개)로 넘어가며 **태스크별 뱅크 저장이 없다**(`$DCBE` 하나, 복원은 `0x02f5`). 이 셋은 아래 동적 확인으로 덮는다.
+- `0x0233` 이 뱅크를 저장하지 않으므로 원본에서도 대사 중 다른 태스크는 뱅크 9 를 본다. 그 태스크가 슬롯 2 를 읽는다면 아래 동적
+  확인의 "렌더러가 고른 뱅크를 렌더러 밖에서 읽음"에 잡힌다.
+
+동적(같은 입력을 원본·제품 ROM 에, 흐름: G1 의 a18 보통 지연·b18 빠른 경로·d02 지연 0 + 재진입 + CONTINUE·c34 0c/0e 지연 0 + 재진입,
+그리고 디버그 ROUND 0~48 각 3400프레임 버튼 1 연타):
+`temp/d5/probes/run_bankdep.sh <rom> <orig|kor>` 각 53회, 전부 mesen exit 0.
+
+| 항목 | 원본 (뱅크 9) | 제품 `40ead2aa…` (뱅크 0x1F) |
+|---|---|---|
+| 렌더러 안 텍스트 뱅크 읽기 | 13,985 | 13,628 |
+| **렌더러가 고른 텍스트 뱅크를 렌더러 밖 PC 가 읽음** (렌더링 중 다른 태스크 + 복귀 뒤) | **0** | **0** |
+| `$AD0F` 이상(원본)·뱅크 0x1F 전체(제품)를 렌더러 밖에서 읽음 | 0 | 0 |
+| 다른 코드가 직접 고른 뱅크 9 읽기 (`$8000~$AD0E`, 위 (a)의 PC 9개) | 53회 모두 | 53회 모두, 같은 PC |
+| 텍스트 호출 순서(렌더러 진입 id 열) | — | 51회 원본과 같음, 2회 다름(아래) |
+
+- 다른 2회는 ROUND 34·35(장면 0e 서브게임, 버튼 1 을 45프레임마다 연타). 원본은 두 번 돌려도 같은 순서였다(`temp/d5/dyn2/`).
+  제품은 대사 길이가 달라 시작 프레임이 1~2프레임씩 밀리다가 같은 연타가 다른 게임 상태에 떨어져 서브게임 결과(id `7b`/`7f`/`80` 반복
+  횟수)가 갈린다. 호출되는 id 는 같은 묶음이고 그 동안에도 위 의존 읽기는 0 → 뱅크 의존이 아니라 글자 시간 차이로 본다 (원인 (unverified)).
+  G1 에서도 0e 는 원본끼리 대조가 성립하지 않아 표시 확인만 했다(docs/success.md G1).
+- 화면 대조: G1 흐름 4개는 docs/success.md 「G1 재확인 — D5」(VRAM·CRAM·IRQ·PSG·VDP 쓰기 위치).
+- 결론: 렌더링 도중·복귀 뒤 모두 텍스트 뱅크 의존 없음 → D5 의 종료 복원 변경(`0x6e04~0x6e06` 가로채기)은 **넣지 않았다**.
+
+### (c) 뱅크 `0x1F` 를 다른 코드가 쓰는가
+- 원본 파일 `0x7C000~0x7FFFF` 는 전부 `FF`. 정적: `LD (0xffff),A` 60곳 중 즉값은 3·4·6·9·A·D·F·10·11·12·13·17·18·19 뿐이고, 변수 값
+  (`(HL)` 스크립트 피연산자 5곳, 레지스터 6곳)은 T1 실행에서 `0x1C` 이하만 나왔다(1절).
+- 동적: 원본 53회에서 `$FFFF=0x1F` 쓰기 0회. 제품 ROM 에서는 렌더러(`0x6df5`, `0x6e01`), 브리지(`0x6e3c`), 그 값을 되돌리는 `0x02f8`
+  (`$DCBE` 복원)뿐.
+
+### 최종 배치 역어셈블 (제품 ROM)
+```sh
+tools/ghidra/disasm.sh output/yaiba-kor.gg 0x6dda 0x6dda 0xd6 temp/d5/dis/kor_renderer_6dda.txt
+tools/ghidra/disasm.sh output/yaiba-kor.gg 0x74000 0x8000 0xa2 temp/d5/dis/kor_body_8000.txt
+tools/ghidra/disasm.sh output/yaiba-kor.gg 0x6957 0x6957 0x18 temp/d5/dis/kor_6957.txt
+tools/ghidra/disasm.sh "original/Kenyuu Densetsu Yaiba (Japan).gg" 0x6dda 0x6dda 0xd6 temp/d5/dis/orig_renderer_6dda.txt
+```
+(각 exit 0, ROM SHA1 `40ead2aa2982259bdabe5b5e9d40ab63afac3ced`.) 원본 대비 렌더러 차이는 T4 의 세 곳(브리지 앞·뒤+래퍼, `0x6e5b` 피연산자)에
+더해 D5 의 네 곳뿐:
+
+| 위치 | 원본 | 제품 |
+|---|---|---|
+| `0x6dec` (피연산자 `0x6ded~0x6dee`) | `LD DE,0xad0f` | `LD DE,0x8000` |
+| `0x6df0` (피연산자 `0x6df1`) | `LD A,0x9` | `LD A,0x1f` |
+| `0x6dfc` (피연산자 `0x6dfd`) | `LD A,0x9` | `LD A,0x1f` |
+| `0x6e37` 브리지 복귀 `TEXT_BANK` | (T4: `LD A,0x9`) | `LD A,0x1f` |
+
+`0x6e70 LD A,0x9`(타일 값)는 그대로. 뱅크 전환 순서 `$DCBE`(`0x6df2`/`0x6dfe`/`0x6e39`) → `$FFFF`(`0x6df5`/`0x6e01`/`0x6e3c`) 유지.
+본체(`kor_body_8000.txt`)·`0x6957`(`kor_6957.txt`)은 T4 `dev_*.txt` 와 같다. 원본 대비 바뀐 파일 구간: 렌더러 `0x6ded~0x6dfd`·`0x6e1b~0x6e48`·
+`0x6e5c~0x6e5d`, 시트 `0x18963~`, title_kanji `0x24043~`, 카드 맵 `0x5f85d~`, 스태프 맵 `0x72a09~`, 뱅크 0x1D `0x74000~`,
+뱅크 0x1F `0x7c000~0x7d7db`(표 450B + 문자열 5,658B). 원래 대사 영역 `[0x26d0f, 0x28000)` 은 원본 그대로.
+
+### 배치 (빌드 좌표)
+- 원본 추출 좌표(`tools/extract.py` `PTR_TABLE 0x26D0F`, `TEXT_END 0x27E4E`, `BANK9`)는 원본 검증(빌드 2단계 소유 열 대조)에만 쓴다.
+- 출력 좌표(`tools/build.py`): 표 `OUT_PTR_TABLE = 0x7C000`(`$8000`), 문자열 `0x7C1C2~0x7FFFF`(`$81C2~$BFFF`, 15,934B), 남는 바이트 `FF`.
+  표·문자열 쓰기는 대상 전체가 `FF` 라는 기대 바이트 검사를 걸고, 렌더러 피연산자 3곳(`TEXT_OPERANDS`)은 원본 바이트 검사 후 쓴다.
+  브리지 `TEXT_BANK` 는 `asm/bridge.asm` 의 상수(훅 창 기대 바이트 검사에 포함).
+
+### 대사 225 포인터 강제 호출 표시 (T8 도구)
+`python3 tools/qa/dump_all_strings.py --rom output/yaiba-kor.gg` (exit 0): 타이틀 Start → script 18 첫 대사(f1656)에서 세이브스테이트를 잡고,
+id 0~224 마다 그 상태로 되돌려 렌더러 진입 `0x6dda` 에서 A 에 id 를 넣어 그린다(속도는 장면 값 `05`, 문자열 끝 + 2프레임에 캡처).
+창 워드 56개와 슬롯 타일을 제품 ROM 의 뱅크 0x1F 문자열·뱅크 0x1D 글리프로 계산한 기대값과 대조: **225/225 OK**, 줄 넘침·3번째 줄 0.
+스크린샷 `qa/evidence/40ead2aa2982259bdabe5b5e9d40ab63afac3ced/sid_<sid>_id<id>.png`(커밋 안 함), 판정 `index.json`. 225장 전부 눈으로도 봤고 깨진 글자·잘린 줄 없음
+(1번 줄 위 2px 는 창 테두리 — C1 설계대로).

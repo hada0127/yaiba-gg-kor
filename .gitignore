@@ -19,3 +19,4 @@ gfx/**/*.out.png
 original/gfx-frozen/
 qa/evidence/**/*.png
 qa/evidence/**/*.bin
+dist/

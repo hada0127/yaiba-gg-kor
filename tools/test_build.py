@@ -87,7 +87,20 @@ check("rebuild ROM identical", a_rom == b_rom)
 check("rebuild BPS identical", (T / "a.bps").read_bytes() == (T / "b.bps").read_bytes())
 check("ROM size unchanged", len(a_rom) == build.ROM_SIZE)
 check("BPS round trip", apply_bps(orig, (T / "a.bps").read_bytes()) == a_rom)
-check("build log has bank usage", "bank 9 text" in log1 and "bank 0x1D code" in log1 and "font-text sheet" in log1)
+check("build log has bank usage", "bank 0x1F text" in log1 and "bank 0x1D code" in log1 and "font-text sheet" in log1)
+
+# --- dialogue in bank 0x1F (addendum D5) --------------------------------------------------------
+code, log = run_build(T / "p.gg", T / "p.bps", csv_path=ROOT / "data" / "script.csv")
+used = [line for line in log.splitlines() if line.startswith("info bank 0x1F text:")]
+check("approved translation builds (text over the old bank 9 limit 4,399 B)", code == 0 and used
+      and int(used[0].split()[4].split("/")[0]) > 4399, log[-500:])
+print(f"     {used[0] if used else 'no bank 0x1F usage line'}")
+check("renderer operands repointed", a_rom[0x6DED:0x6DEF] == b"\x00\x80" and a_rom[0x6DF1] == a_rom[0x6DFD] == 0x1F)
+check("tile value LD A,9 at 0x6e70 unchanged", a_rom[0x6E70:0x6E72] == orig[0x6E70:0x6E72] == b"\x3e\x09")
+check("bridge restores bank 0x1F", b"\x3e\x1f\x32\xbe\xdc\x32\xff\xff" in a_rom[0x6E2F:0x6E52])
+check("original bank 9 dialogue area untouched", a_rom[0x26D0F:0x28000] == orig[0x26D0F:0x28000])
+check("bank 0x1F table at $8000, strings from $81C2",
+      min(a_rom[0x7C000 + 2 * i] | a_rom[0x7C001 + 2 * i] << 8 for i in range(225)) == 0x81C2)
 
 # --- BPS encoder / independent applier --------------------------------------------------------
 src, tgt = bytes(range(64)) * 4, bytearray(bytes(range(64)) * 4)
@@ -140,18 +153,17 @@ def set_ko(sid, ko):
     return edit
 
 
-def long_text(rows):
-    for r in rows[:195]:
-        r["ko"] = "\\n".join("가" * 14 for _ in r["jp"].split("\\n"))
-
-
 fails("owner columns: pointer ids swapped", "owner columns", csv_path=write_csv(T / "c1.csv", swap_ptr))
 fails("lint: empty ko", "ko-empty", csv_path=write_csv(T / "c2.csv", set_ko(3, "")))
 fails("lint: kana left in ko", "kana-kanji", csv_path=write_csv(T / "c3.csv", set_ko(3, "가な")))
 fails("lint: line too wide", "line-width", csv_path=write_csv(T / "c4.csv", set_ko(3, "가" * 15)))
 fails("lint: three lines", "line-count", csv_path=write_csv(T / "c5.csv", set_ko(3, "가\\n나\\n다")))
 fails("lint: character not allowed", "char-not-allowed", csv_path=write_csv(T / "c6.csv", set_ko(3, "가\u3164")))
-fails("bank 9 text over 4,399 B", "bank 9 text", csv_path=write_csv(T / "c7.csv", long_text))
+all_ids = ";".join(f"{i:02x}" for i in range(225))
+check("bank 0x1F text of exactly 15,934 B fits",
+      len(build.pack_text([{"ko": "A" * 15933, "ptr_ids": all_ids}], [])[0]) == 15934)
+raises("bank 0x1F text over 15,934 B", build.pack_text, [{"ko": "A" * 15934, "ptr_ids": all_ids}], [],
+       match="bank 0x1F text 15935 B > 15934 B")
 fails("graphics target without layer (release)", "gfx targets without layer", beta=False)
 
 catalog = T / "catalog.csv"
@@ -181,6 +193,14 @@ build.ASM = real_asm
 W = build.Write
 raises("patch point expected bytes differ", build.check_plan, orig,
        [W("hook", 0x6E1B, b"\0" * 12, b"\1" * 12)], match="expected bytes")
+for off in build.TEXT_OPERANDS:
+    raises(f"renderer operand {off:#x} expected bytes differ", build.check_plan,
+           orig[:off] + b"\x07" + orig[off + 1:], build.operand_writes(), match="expected bytes")
+fixture_rows = build.split_rows(build.load_rows(FIXTURE))[0]
+text_plan = build.text_writes(fixture_rows, build.dialogue_glyphs(fixture_rows))
+for off in (0x7C000, 0x7C1C2, 0x7FFFF):
+    raises(f"bank 0x1F destination {off:#x} not FF", build.check_plan, orig[:off] + b"\x00" + orig[off + 1:],
+           text_plan, match="expected bytes")
 raises("overlapping writes", build.check_plan, orig,
        [W("x", 0x74000, b"\0" * 4, b"\xff" * 4), W("y", 0x74002, b"\0" * 4, b"\xff" * 4)], match="overlapping")
 raises("write outside the ROM", build.check_plan, orig, [W("x", len(orig) - 1, b"\0\0", b"\xff\xff")],
@@ -204,7 +224,7 @@ dlg, items = build.split_rows(rows)
 glyphs = build.dialogue_glyphs(dlg)
 cards, staff = sheet.syllables(items, "card"), sheet.syllables(items, "staff")
 check("re-extract passes the built ROM", build.reextract(orig, a_rom, dlg, glyphs, items, cards, staff) is None)
-p0 = build.PTR_TABLE
+p0 = build.OUT_PTR_TABLE
 bad_ptr = a_rom[:p0] + a_rom[p0 + 2:p0 + 4] + a_rom[p0 + 2:]
 raises("re-extract: pointer to the wrong string", build.reextract, orig, bad_ptr, dlg, glyphs, items, cards, staff,
        match="pointer 00")
