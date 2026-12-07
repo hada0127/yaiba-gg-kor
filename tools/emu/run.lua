@@ -16,6 +16,7 @@ end
 
 local frame = 0
 local exec_hits = 0
+RUN = { frame = 0, out = OUT }  -- read by an optional --probe script
 
 local function current_input()
   local input = {}
@@ -67,8 +68,12 @@ emu.addEventCallback(function() emu.setInput(current_input(), 0) end, emu.eventT
 emu.addEventCallback(function()
   if frame >= FRAMES then return end  -- emu.stop may land a frame late; capture once
   frame = frame + 1
+  RUN.frame = frame
   if frame == FRAMES then
     capture()
     emu.stop(0)
   end
 end, emu.eventType.endFrame)
+
+local PROBE = os.getenv("RUN_PROBE") or ""
+if PROBE ~= "" then dofile(PROBE) end

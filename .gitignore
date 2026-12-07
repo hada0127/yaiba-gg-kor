@@ -11,3 +11,11 @@ temp/
 .venv/
 __pycache__/
 .env
+
+# Game-derived graphics and evidence are never committed (plan §2.10, §4)
+gfx/**/*.src.png
+gfx/**/*.base.png
+gfx/**/*.out.png
+original/gfx-frozen/
+qa/evidence/**/*.png
+qa/evidence/**/*.bin

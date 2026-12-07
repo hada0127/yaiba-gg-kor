@@ -43,6 +43,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--input", help="input script file")
     ap.add_argument("--exec-addr", default="0x0038", help="Z80 address counted by an exec callback")
+    ap.add_argument("--probe", help="extra Lua file run inside run.lua (sees RUN.frame, RUN.out)")
     ap.add_argument("--timeout", type=int, default=120)
     a = ap.parse_args()
 
@@ -58,7 +59,8 @@ def main():
                RUN_OUT=str(out),
                RUN_FRAMES=str(a.frames),
                RUN_INPUTS=parse_inputs(a.input) if a.input else "",
-               RUN_EXEC_ADDR=str(int(a.exec_addr, 0)))
+               RUN_EXEC_ADDR=str(int(a.exec_addr, 0)),
+               RUN_PROBE=str(Path(a.probe).resolve()) if a.probe else "")
     cmd = [str(mesen), "--testrunner", str(Path(a.rom).resolve()), str(Path(__file__).with_name("run.lua"))]
     with open(out / "mesen.log", "w") as log:
         r = subprocess.run(cmd, cwd=PORTABLE, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=a.timeout)
