@@ -1,0 +1,13 @@
+# ROMs and dumps are never committed
+*.gg
+*.sms
+*.bin
+*.rom
+*.zip
+*.7z
+original/
+output/
+temp/
+.venv/
+__pycache__/
+.env
