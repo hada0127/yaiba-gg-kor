@@ -262,11 +262,11 @@ raises("glyph 960 has no pair", encode.glyph_pair, 960, match="outside")
 # --- font output format and failures -----------------------------------------------------------
 g16 = font.render(FONT16, ["가", "？"])
 check("8x16 glyph is 16 B with rows 0-1 empty", all(len(g) == 16 and g[:2] == b"\0\0" and any(g) for g in g16))
-g8 = font.render_8x8(FONT8, ["호"])
+g8 = font.read_8x8(FONT8, ["호"])
 check("8x8 glyph is 8 B with ink", len(g8[0]) == 8 and any(g8[0]))
 raises("missing glyph fails", font.render, FONT16, ["\U0001F600"], match="missing")
 raises("empty glyph fails", font.render, FONT16, [" "], match="empty glyph")
-raises("8x8: missing glyph fails", font.render_8x8, FONT8, ["\U0001F600"], match="missing")
+raises("8x8: staff syllable without an authored glyph fails", font.read_8x8, FONT8, ["가"], match="no authored")
 
 # --- font-text sheet ---------------------------------------------------------------------------
 data = sheet.sheet_bytes(build.FONTS, cards, staff)

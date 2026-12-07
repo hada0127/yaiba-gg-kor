@@ -4,7 +4,8 @@
 The hiragana stream 0x18962 (tiles 0x95-0xCB, 55 tiles) is rebuilt as a Hangul sheet and the
 same-size word maps of F1-F4 (round cards) and F6-F7 (staff roll) are rewritten to use it.
   sheet index layout: card syllables (code point order) take 2 tiles each (upper, lower 8x8
-  half of an 8x16 Galmuri11-Condensed glyph), then staff syllables 1 tile each (8x8 Galmuri7);
+  half of an 8x16 Galmuri11-Condensed glyph), then staff syllables 1 tile each (8x8, hand-drawn
+  in reference/fonts/staff8x8.txt);
   unused indexes are blank tiles. Tiles are 2-colour planar like the original font:
   plane 0 = ink, plane 2 = inverted ink, planes 1/3 = 0.
   card map:  row 0 = upper tiles, row 1 = lower tiles, tile = 0x95 + index, blank cell 0x55.
@@ -16,7 +17,7 @@ same-size word maps of F1-F4 (round cards) and F6-F7 (staff roll) are rewritten 
 import font
 
 CARD_FONT = "Galmuri11-Condensed.bdf"
-STAFF_FONT = "Galmuri7.bdf"
+STAFF_FONT = "staff8x8.txt"
 STREAM = 0x18962          # file offset of the hiragana stream (bank 6)
 STREAM_LIMIT = 895        # original stream length; a longer re-encode would need relocation
 FIRST_TILE = 0x95
@@ -41,7 +42,7 @@ def sheet_bytes(fonts_dir, cards, staff):
     tiles = []
     for g in font.render(f"{fonts_dir}/{CARD_FONT}", cards):
         tiles += [planar(g[:8]), planar(g[8:])]
-    tiles += [planar(g) for g in font.render_8x8(f"{fonts_dir}/{STAFF_FONT}", staff)]
+    tiles += [planar(g) for g in font.read_8x8(f"{fonts_dir}/{STAFF_FONT}", staff)]
     if len(tiles) > TILES:
         raise ValueError(f"font-text sheet needs {len(tiles)} tiles > {TILES}")
     return b"".join(tiles) + planar(bytes(8)) * (TILES - len(tiles))

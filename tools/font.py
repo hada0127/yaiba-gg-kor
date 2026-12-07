@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""BDF -> 1bpp glyph cells for the Hangul patch (plan 2.3, addendum C1 / section B).
+"""1bpp glyph cells for the Hangul patch (plan 2.3, addendum C1 / section B).
 
 One cell = one byte per pixel row, MSB = leftmost pixel.
-  render()     8x16 dialogue / round-card glyphs (Galmuri11-Condensed): 16 rows, baseline on
-               row 15 (same as the ASCII font tiles). Rows 0-1 must stay empty: on dialogue
-               line 1 they become the window's top border (addendum C1).
-  render_8x8() 8x8 staff-roll glyphs (Galmuri7): 8 rows, baseline on row 7 (the bottom row of
-               the ASCII credit letters).
+  render()   8x16 dialogue / round-card glyphs from a BDF (Galmuri11-Condensed): 16 rows,
+             baseline on row 15 (same as the ASCII font tiles). Rows 0-1 must stay empty: on
+             dialogue line 1 they become the window's top border (addendum C1).
+  read_8x8() 8x8 staff-roll glyphs hand-drawn in a text file (reference/fonts/staff8x8.txt).
 A missing glyph, an empty glyph, or ink outside the cell raises ValueError.
 """
 from bdf import read_glyphs
@@ -48,6 +47,23 @@ def render(bdf_path, chars):
     return render_cells(bdf_path, chars, 16, 2)
 
 
-def render_8x8(bdf_path, chars):
-    """One 8-byte 8x8 glyph per character, in the given order."""
-    return render_cells(bdf_path, chars, 8, 0)
+def read_8x8(path, chars):
+    """One 8-byte 8x8 glyph per character, in the given order, from the authored text file:
+    lines starting with ';' are comments; a glyph is a line with the character, then 8 rows of
+    8 columns ('#' = ink, '.' = blank)."""
+    lines = [ln.rstrip("\n") for ln in open(path, encoding="utf-8") if ln.strip() and not ln.startswith(";")]
+    glyphs = {}
+    for i in range(0, len(lines), 9):
+        ch, rows = lines[i], lines[i + 1:i + 9]
+        if len(ch) != 1 or len(rows) != 8 or any(len(r) != 8 or set(r) - set(".#") for r in rows):
+            raise ValueError(f"{path}: bad glyph block at line {ch!r}")
+        if ch in glyphs:
+            raise ValueError(f"{ch!r}: drawn twice in {path}")
+        cell = bytes(int(r.replace(".", "0").replace("#", "1"), 2) for r in rows)
+        if not any(cell):
+            raise ValueError(f"{ch!r}: empty glyph")
+        glyphs[ch] = cell
+    missing = [ch for ch in chars if ch not in glyphs]
+    if missing:
+        raise ValueError(f"{missing}: no authored 8x8 glyph in {path}")
+    return [glyphs[ch] for ch in chars]
