@@ -11,6 +11,7 @@ local LITE = os.getenv("CAP_LITE") == "1"   -- screenshot only
 local PSG_ON, EV_ON = os.getenv("CAP_PSG") == "1", os.getenv("CAP_EVENTS") == "1"
 local psgf = PSG_ON and io.open(OUT .. "/psg.txt", "w")
 local evf = EV_ON and io.open(OUT .. "/events.txt", "w")
+local EVA = tonumber(os.getenv("CAP_EV_START") or "0x6dda")   -- text renderer entry: 0x6dda patched, 0x6de8 original
 local PSG = { "psg.tone[0].reloadValue", "psg.tone[0].volume", "psg.tone[1].reloadValue", "psg.tone[1].volume",
   "psg.tone[2].reloadValue", "psg.tone[2].volume", "psg.noise.control", "psg.noise.volume", "psg.gameGearPanningReg" }
 local function rd(mt, base, size)
@@ -21,7 +22,7 @@ end
 local function put(name, data) local h = assert(io.open(OUT .. "/" .. name, "wb")); h:write(data); h:close() end
 if EV_ON then
   emu.addMemoryCallback(function() evf:write(string.format("f=%d text id=%02x\n", RUN.frame, emu.getState()["cpu.a"])); evf:flush() end,
-    emu.callbackType.exec, 0x6dda, 0x6dda, emu.cpuType.sms, M)
+    emu.callbackType.exec, EVA, EVA, emu.cpuType.sms, M)
   emu.addMemoryCallback(function() if emu.getState()["cpu.a"] == 0 then evf:write(string.format("f=%d text end\n", RUN.frame)); evf:flush() end end,
     emu.callbackType.exec, 0x6e06, 0x6e06, emu.cpuType.sms, M)
 end
