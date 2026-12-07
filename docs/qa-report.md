@@ -2,7 +2,8 @@
 
 > **역사 기록 (T11 B6):** 이 보고서 §1~§8 과 「QA 후속」의 대상은 **이전 산출물** `1e762575…` 이다. 현재 산출물은
 > `665ee521a3c066ecc90e2ff3aa6daa8bf5945212`(스태프롤 8×8 손글리프·선택 화면 오브 글자·sid 176 줄바꿈 수정 포함)이고,
-> 아래 판정을 현재 산출물에 옮겨 붙이지 않는다. 현재 해시의 증거는 「T13 경로 QA」·「최종 QA (현재 산출물)」 절과 「T11 그래픽 보호 재검사」에 있다.
+> 아래 판정을 현재 산출물에 옮겨 붙이지 않는다. 현재 해시의 증거는 「T13 경로 QA」·「최종 QA (`665ee521…` 산출물)」 절과 「T11 그래픽 보호 재검사」에 있다.
+> **갱신 (구슬 글자 재작업):** 현재 산출물은 `315d7546d580ce825ef7d84e117d97a6f3cd4bcf` 다(구슬 글자 그래픽만 바뀜). `665ee521…` 판정은 그 해시의 기록으로 남기고, 새 해시의 그래픽 증거는 맨 끝 「구슬 글자 재작업」 절에 있다.
 
 대상: `output/yaiba-kor.gg` SHA1 `1e762575e39936aa5046b262241c07cfffe01b05` (그때의 output; 브랜치 kor-patch, `abda59a` 포함, 릴리스 빌드. 빌드한 정확한 revision 은 기록 안 됨).
 에뮬: Mesen 2.2.1 `--testrunner`, 지역 NtscJapan, RAM 초기값 AllZeros (`tools/emu/run.py`). 원본 `21b08c5c…` 을 같은 조건으로 대조(원본 2회 = 잡음 기준, 결과 동일).
@@ -255,7 +256,7 @@ D5 에서 본 "대사 호출 열 불일치"는 승패가 달라진 것이 아니
 - 08 의 실패 쪽(`$CB85=0`)을 입력으로 재도전까지 끌어내는 것은 시도 안 함(무행동은 대기 루프).
 - 실기기·제2 에뮬은 범위 밖.
 
-## 최종 QA (현재 산출물)
+## 최종 QA (`665ee521…` 산출물)
 대상: `output/yaiba-kor.gg` SHA1 `665ee521a3c066ecc90e2ff3aa6daa8bf5945212` → 복사본 `temp/qa4/rom.gg`(sha1 동일 확인). 원본 `21b08c5c…`. Mesen 2.2.1 testrunner(NtscJapan, AllZeros), 모든 실행 `nice -n 15`, 동시 에뮬 2개 이하, 끝난 뒤 내 프로세스 없음. 증거 `qa/evidence/665ee521a3c066ecc90e2ff3aa6daa8bf5945212/`(`strings.json`·`font_sheet.json`·`gfx_align.json`·`gpgx_smoke.json` 추적, png/bin 무시). 추적 소스(build.py·asm·data·gfx·gfx.py·sheet.py)는 건드리지 않음. QA 도구 추가/수정: `tools/qa/gfxalign.py`(신규), `tools/qa/retro_run.py`(신규), `gfxcheck.screen_problems` 에 `skip` 인자 하나 추가(동작 불변).
 
 | # | 검사 | 판정 | 증거 |
@@ -291,3 +292,30 @@ D5 에서 본 "대사 호출 열 불일치"는 승패가 달라진 것이 아니
 ### 결함·한계
 - 새 결함 없음(Critical/Major/Minor 0). 인트로 중앙 오브 전환 위상은 약한 검사(위), 전환 프레임 FAIL 은 적재 타이밍 차로 분류(unverified, 안정 프레임은 전부 PASS).
 - 폰트 시트·대사는 그대로 Nit 만(D2 8×8, Q4 `비` 가독성).
+
+## 구슬 글자 재작업 (2026-12-07)
+사용자 지적 「구슬 내 텍스트가 가독성이 안 좋아」. 이전 판(`665ee521…`)은 구슬 안을 단색으로 메우고(인트로 6구슬·중앙 구슬은 하이라이트가 사라짐, 선택 화면 구슬은 노란 빛 대신 흰 사각형) 2px 굵은 글자를 얹어 「평평한 원판에 도장」처럼 보였다.
+대상: `output/yaiba-kor.gg` SHA1 `315d7546d580ce825ef7d84e117d97a6f3cd4bcf`, BPS `dist/yaiba-kor.bps` SHA1 `1a90ba652aeaf81c2049d5b0f6792f611279bb9d`(`tools/apply_bps.py` 로 원본에 적용 → 같은 SHA1 확인). 복사본 `temp/qa9/rom.gg`(sha1 동일). 원본 `21b08c5c…`.
+
+바꾼 것(추적 레이어 `gfx/*.{mask,ko,fill}.png` 과 카탈로그 해시만; 코드·코덱 변경 없음):
+| gid | 이전 | 지금 |
+|---|---|---|
+| intro_orbs (대 화 금 빙 수 암) | 구슬 안 전체를 몸 색으로 메우고 2px 글자 | 한자 획(검정 2) 자리만 지움 → 여섯 구슬에 공통인 음영 틀(몸·밝은 띠·흰 반사광, 6개 구슬의 획 아닌 픽셀 다수결)을 그 구슬 색으로 복원, 원래 테두리·하이라이트 픽셀은 그대로. 글자는 원본 한자 크기(11×12, x7–17·y5–16, 테두리에 안 닿음), 검정 1px |
+| intro_orb_center (뇌) | 단색 채움 + 굵고 큰 2px 글자 | 雷 획과 그 사이 잔점(위쪽 하늘색 돔 안의 청록 점, 아래쪽 반사광 왼쪽의 하늘색 점)을 지우고 원본 배치대로 복원(위: 하늘색 돔+흰 반사광, 아래: 청록·짙은 청록 초승달, 오른쪽 반사광 유지). 글자 10×13 을 원본 한자 상자(x42–53·y76–89) 중앙 x43–52·y76–88 에 1px. 구슬 전체가 BG 로 화면에 보임(f560 캡처, 손잡이·검 스프라이트와 겹치지 않음) |
+| orb_choice_bg / orb_choice_obj (비) | 흰 사각형 바탕(인덱스 1) 위 검정 비 | 노란 빛(테두리 9·a·b, 중심 c / 깜빡임 프레임 d)을 살리고 飛 획과 획 사이 흰 점만 중심색으로 복원, 맨 위 반사광 2px 유지. 글자 8×11 검정 1px. obj 6개 맵(밝은 c·어두운 d 프레임) 모두 같은 처리 |
+- 팔레트: 각 항목의 원래 인덱스만 사용(검정 2, intro_orbs 각 구슬 몸/밝은 색·흰 1, 중앙 7·9·11·1, 선택 12·13·1). 마스크 = 지운 한자 영역 + 새 글자 획.
+- 스트림 크기: 0x5c020 1228/1242 B, 0x2500a 5782/5782 B(중앙 구슬은 처음 설계가 2 B 넘쳐 잔점 복원·글자 위치로 맞춤), 0x6e08d 2419/2421 B, 0x4509a 3832/3834 B — 모두 제자리.
+- 미리보기는 2×·6× 시트(원본/지운 바탕/새 글자)와 실제 게임 캡처로 반복 확인했다. 1× 에서도 여덟 글자 모두 알아볼 수 있다. 다만 짙은 파랑(빙)·빨강(화) 구슬은 검정 획의 대비가 낮다. 원본 한자도 대비가 같다.
+
+검증(모든 실행 `nice -n 15`, 에뮬 동시 2개 이하, 끝난 뒤 Mesen 프로세스 없음):
+- 빌드 `python3 tools/build.py --rom … --out output/yaiba-kor.gg --bps dist/yaiba-kor.bps` exit 0. 테스트 `tools/test_lint.py`·`test_roundtrip.py`·`test_rle_planar.py`·`test_gfx.py <원본>`·`test_build.py`·`tools/qa/test_qa_tools.py`·`tools/lint.py` 모두 exit 0.
+- 캡처: `runcap.py --rom temp/qa9/rom.gg --name Q9_intro_kor --frames 680 --input temp/poc/inputs/a18.txt --every 1 --from 480 --to 680`, `--name Q9_r28_kor --frames 2860 --input temp/t1/probes/r28.txt --every 1 --from 2500 --to 2860` 둘 다 exit 0. 원본 쪽은 같은 입력의 `Q4_intro_orig`·`Q4_r28_orig` 재사용.
+
+| 장면 (`tools/qa/gfxalign.py`, 플래그는 최종 QA 와 같음) | PASS | FAIL / 비정렬 | exit | 해당 gid PASS 프레임 |
+|---|---|---|---|---|
+| 인트로 엄격(boot 480–680) | 143 | FAIL 56 (480–484·486·488–495, 600–601, 618–637, 654–673), 비정렬 2 (496–497) | 1 | intro_orb_center 143, intro_orbs 141 |
+| 인트로 약한 검사(580–680) | 101 | 0 / 0 | 0 | intro_orb_center 101, intro_orbs 101 |
+| 선택 화면 ROUND 28(2500–2860) | 341 | FAIL 19 (2643–2661), 비정렬 1 (2662) | 1 | orb_choice_bg 143, orb_choice_obj 198, intro_orbs 341 |
+- FAIL·비정렬 프레임 집합은 `665ee521…` 최종 QA 와 같다(전환·적재 프레임, exit 1 은 도구 규약). 안정 구간에서 마스크 밖 변경은 없다. 기록 `qa/evidence/315d7546d580ce825ef7d84e117d97a6f3cd4bcf/gfx_align.json`.
+- 미리보기(4× nearest, 왼쪽 원본·오른쪽 패치, png 는 git 제외): `qa/evidence/315d7546d580ce825ef7d84e117d97a6f3cd4bcf/orbs_intro_f560_orig_left_kor_right.png`, `orbs_center_f560_…`, `orbs_center_f600_green_…`, `orbs_choice_bg_f2600_…`, `orbs_choice_obj_f2740_…`, `orbs_intro_full_f560_2x_…`.
+- 범위 밖: 대사·폰트 시트·다른 그래픽은 이번 변경과 무관해 다시 돌리지 않았다(`665ee521…` 판정은 그 해시 기준). 실기기 미확인.
