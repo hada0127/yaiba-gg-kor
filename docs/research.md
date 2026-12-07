@@ -17,10 +17,12 @@ ROM: `original/Kenyuu Densetsu Yaiba (Japan).gg`, SHA1 `21b08c5c4b086e169d5f780c
 ```json
 {"Debug":{"ScriptWindow":{"AllowIoOsAccess":true,"AllowNetworkAccess":false,"ScriptTimeout":60}},
  "Preferences":{"SingleInstance":false},
- "Sms":{"RamPowerOnState":"AllZeros","Port1":{"Type":"SmsController"}}}
+ "Sms":{"RamPowerOnState":"AllZeros","GameGearRegion":"NtscJapan","Port1":{"Type":"SmsController"}}}
 ```
 - `Sms.Port1.Type` 이 없으면 컨트롤러가 연결되지 않아 `emu.setInput` 이 조용히 무시된다(`emu.getInput(0)` 이 빈 테이블). 실측.
 - `RamPowerOnState` 기본값에서는 같은 입력으로 두 번 돌려도 VRAM 이 1,119바이트 달랐다(`0x06c0~0x0aff`, `0x37xx`, `0x3fxx`). `AllZeros` 로 두면 VRAM·네임테이블·CRAM·스크린샷 SHA1 이 두 번 모두 같다. 실측.
+- `GameGearRegion` (P1 추가): Mesen 은 원본 ROM 을 DB 로 알아보고 `NtscJapan` 으로 돌리지만, 패치 ROM 은 DB 에 없어 `Ntsc`(해외판)로 돌린다(`emu.getState().region` 실측). 둘을 같은 조건으로 비교하려고 `NtscJapan` 으로 고정했다.
+- 전원 투입 위상은 고정되지 않는다(P1 실측): 같은 ROM·같은 입력이라도 첫 프레임 끝의 `cpu.cycleCount` 가 19,610~39,673 으로 실행마다 다르고, 그 때문에 게임 사건이 1프레임 앞뒤로 밀릴 수 있다. 원본끼리 두 번 돌린 결과를 잡음 기준으로 같이 둔다(`docs/success.md` G1).
 
 ### 명령과 결과 (모두 exit 0)
 ```sh

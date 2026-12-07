@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MESEN_SRC = Path.home() / ".local/share/emucap/mesen/2.2.1/Mesen"
 PORTABLE = ROOT / "temp/emu/portable"  # Mesen runs portable when settings.json sits beside it
-SETTINGS = '{"Debug":{"ScriptWindow":{"AllowIoOsAccess":true,"AllowNetworkAccess":false,"ScriptTimeout":60}},"Preferences":{"SingleInstance":false},"Sms":{"RamPowerOnState":"AllZeros","Port1":{"Type":"SmsController"}}}\n'
+SETTINGS = '{"Debug":{"ScriptWindow":{"AllowIoOsAccess":true,"AllowNetworkAccess":false,"ScriptTimeout":60}},"Preferences":{"SingleInstance":false},"Sms":{"RamPowerOnState":"AllZeros","GameGearRegion":"NtscJapan","Port1":{"Type":"SmsController"}}}\n'
 BUTTONS = {"up", "down", "left", "right", "one", "two", "start"}
 LUA_NAME = {"start": "pause"}  # Mesen SmsController key for GG Start is "pause"
 
