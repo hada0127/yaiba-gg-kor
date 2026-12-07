@@ -1,0 +1,436 @@
+[
+ {
+  "jp": "クロガネ ヤイバ",
+  "ko": "쿠로가네 야이바",
+  "kind": "person",
+  "status": "verified",
+  "source": "docs/glossary-sources.md (2025 공식 게임 공지, 한국만화영상진흥원 아카이브)"
+ },
+ {
+  "jp": "ヤイバ",
+  "ko": "야이바",
+  "kind": "person",
+  "status": "verified",
+  "source": "docs/glossary-sources.md (2025 공식 게임 공지, 한국만화영상진흥원 아카이브); 쿠로가네 야이바의 이름 부분"
+ },
+ {
+  "jp": "サヤカ",
+  "ko": "사야카",
+  "kind": "person",
+  "status": "verified",
+  "source": "docs/glossary-sources.md (2025 공식 게임 공지, 한국만화영상진흥원 아카이브); 미네 사야카의 이름 부분"
+ },
+ {
+  "jp": "オニマル",
+  "ko": "오니마루",
+  "kind": "person",
+  "status": "unverified",
+  "source": "docs/glossary-sources.md (2차 자료: 더빙·스트리밍 소개); 오니마루 다케시. 대사에서는 이름만 씀"
+ },
+ {
+  "jp": "ムサシ",
+  "ko": "무사시",
+  "kind": "person",
+  "status": "verified",
+  "source": "docs/glossary-sources.md (2025 공식 게임 공지, 한국만화영상진흥원 아카이브); 미야모토 무사시의 이름 부분"
+ },
+ {
+  "jp": "ミヤモト",
+  "ko": "미야모토",
+  "kind": "person",
+  "status": "verified",
+  "source": "docs/glossary-sources.md (2025 공식 게임 공지, 한국만화영상진흥원 아카이브); 미야모토 무사시의 성"
+ },
+ {
+  "jp": "ササキコジロー",
+  "ko": "사사키 코지로",
+  "kind": "person",
+  "status": "verified",
+  "source": "docs/glossary-sources.md (2025 공식 게임 공지, 한국만화영상진흥원 아카이브)"
+ },
+ {
+  "jp": "コジロー",
+  "ko": "코지로",
+  "kind": "person",
+  "status": "verified",
+  "source": "docs/glossary-sources.md (2025 공식 게임 공지, 한국만화영상진흥원 아카이브); 사사키 코지로의 이름 부분"
+ },
+ {
+  "jp": "ジュウベエ",
+  "ko": "주베에",
+  "kind": "person",
+  "status": "unverified",
+  "source": "사용자 결정 #4: 공식 표기 없음 -> 음역 통일 (야규 주베에의 이름; 한국 공식 표기 미확인)"
+ },
+ {
+  "jp": "カゲトラ",
+  "ko": "카게토라",
+  "kind": "person",
+  "status": "unverified",
+  "source": "사용자 결정 #4: 공식 표기 없음 -> 음역 통일"
+ },
+ {
+  "jp": "ショウノスケ",
+  "ko": "쇼노스케",
+  "kind": "person",
+  "status": "unverified",
+  "source": "사용자 결정 #4: 공식 표기 없음 -> 음역 통일"
+ },
+ {
+  "jp": "ゲロザエモン",
+  "ko": "게로자에몬",
+  "kind": "person",
+  "status": "unverified",
+  "source": "사용자 결정 #4: 공식 표기 없음 -> 음역 통일; 말버릇 ゲロ는 개굴로 옮김(2차 자료에 개굴 확인)"
+ },
+ {
+  "jp": "ゲロ",
+  "ko": "개굴",
+  "kind": "term",
+  "status": "unverified",
+  "source": "docs/glossary-sources.md (2차 자료: 더빙·스트리밍 소개); 게로자에몬 문장 끝 말버릇"
+ },
+ {
+  "jp": "カグヤ",
+  "ko": "카구야",
+  "kind": "person",
+  "status": "unverified",
+  "source": "사용자 결정 #4: 공식 표기 없음 -> 음역 통일"
+ },
+ {
+  "jp": "ゲッコー",
+  "ko": "겟코",
+  "kind": "person",
+  "status": "unverified",
+  "source": "사용자 결정 #4: 공식 표기 없음 -> 음역 통일"
+ },
+ {
+  "jp": "リュウジン",
+  "ko": "용신",
+  "kind": "person",
+  "status": "unverified",
+  "source": "docs/glossary-sources.md (2차 자료: 더빙·스트리밍 소개); 용신검 계열에서 용신으로 확인"
+ },
+ {
+  "jp": "リュウジンのタマ",
+  "ko": "용신의 구슬",
+  "kind": "item",
+  "status": "verified",
+  "source": "docs/glossary-sources.md (2025 공식 게임 공지, 한국만화영상진흥원 아카이브); 줄거리에서 용신의 구슬 확인"
+ },
+ {
+  "jp": "タマ",
+  "ko": "구슬",
+  "kind": "item",
+  "status": "verified",
+  "source": "docs/glossary-sources.md (2025 공식 게임 공지, 한국만화영상진흥원 아카이브); 용신의 구슬 계열 표기"
+ },
+ {
+  "jp": "ライジンけん",
+  "ko": "뇌신의 검",
+  "kind": "item",
+  "status": "unverified",
+  "source": "docs/glossary-sources.md (2차 자료: 더빙·스트리밍 소개); 스트리밍 소개·회차명. 줄 칸이 모자랄 때만 뇌신검 허용"
+ },
+ {
+  "jp": "フウジンけん",
+  "ko": "풍신의 검",
+  "kind": "item",
+  "status": "unverified",
+  "source": "docs/glossary-sources.md (2차 자료: 더빙·스트리밍 소개); 같은 규칙. 줄 칸이 모자랄 때만 풍신검 허용"
+ },
+ {
+  "jp": "ライジン",
+  "ko": "뇌신",
+  "kind": "term",
+  "status": "unverified",
+  "source": "docs/glossary-sources.md (2차 자료: 더빙·스트리밍 소개)"
+ },
+ {
+  "jp": "ハオウけん",
+  "ko": "패왕검",
+  "kind": "item",
+  "status": "unverified",
+  "source": "plan.md 용어집 초안; 한국 표기 미확인"
+ },
+ {
+  "jp": "マオウけん",
+  "ko": "마왕검",
+  "kind": "item",
+  "status": "unverified",
+  "source": "사용자 결정 #4: 공식 표기 없음 -> 음역 통일"
+ },
+ {
+  "jp": "マオウはんげつケン",
+  "ko": "마왕 반월검",
+  "kind": "item",
+  "status": "unverified",
+  "source": "사용자 결정 #4: 공식 표기 없음 -> 음역 통일; 대사 중 기술/검 이름 추정"
+ },
+ {
+  "jp": "ヤマタノオロチ",
+  "ko": "야마타노오로치",
+  "kind": "person",
+  "status": "unverified",
+  "source": "사용자 결정 #4: 공식 표기 없음 -> 음역 통일 (일본 신화 대사 표준 표기)"
+ },
+ {
+  "jp": "オロチ",
+  "ko": "오로치",
+  "kind": "person",
+  "status": "unverified",
+  "source": "사용자 결정 #4: 공식 표기 없음 -> 음역 통일"
+ },
+ {
+  "jp": "クロオニ",
+  "ko": "검은 오니",
+  "kind": "term",
+  "status": "unverified",
+  "source": "뜻풀이 번역: 검은 오니(졸개)"
+ },
+ {
+  "jp": "オニ",
+  "ko": "오니",
+  "kind": "term",
+  "status": "unverified",
+  "source": "음역 통일; 문맥상 도깨비로 바꾸지 않음"
+ },
+ {
+  "jp": "てんぐだけ",
+  "ko": "텐구산",
+  "kind": "place",
+  "status": "unverified",
+  "source": "plan.md 용어집 초안(텐구산)"
+ },
+ {
+  "jp": "フジサン",
+  "ko": "후지산",
+  "kind": "place",
+  "status": "unverified",
+  "source": "표준 외래어 표기"
+ },
+ {
+  "jp": "オニマルじょう",
+  "ko": "오니마루 성",
+  "kind": "place",
+  "status": "unverified",
+  "source": "사용자 결정 #4: 공식 표기 없음 -> 음역 통일"
+ },
+ {
+  "jp": "ピラミッド",
+  "ko": "피라미드",
+  "kind": "place",
+  "status": "unverified",
+  "source": "표준 외래어 표기"
+ },
+ {
+  "jp": "カセイ",
+  "ko": "화성",
+  "kind": "place",
+  "status": "unverified",
+  "source": "한자어 번역"
+ },
+ {
+  "jp": "イギリス",
+  "ko": "영국",
+  "kind": "place",
+  "status": "unverified",
+  "source": "표준 국명 표기"
+ },
+ {
+  "jp": "ちてい / ちじょうじん",
+  "ko": "지저 / 지상인",
+  "kind": "term",
+  "status": "unverified",
+  "source": "뜻풀이 번역; 카드 제목도 지저제국으로 통일"
+ },
+ {
+  "jp": "ジュウリョクそうち",
+  "ko": "중력 장치",
+  "kind": "item",
+  "status": "unverified",
+  "source": "뜻풀이 번역"
+ },
+ {
+  "jp": "サムライ",
+  "ko": "사무라이",
+  "kind": "term",
+  "status": "unverified",
+  "source": "한국어에서 통용되는 표기"
+ },
+ {
+  "jp": "ボタン",
+  "ko": "버튼",
+  "kind": "term",
+  "status": "unverified",
+  "source": "UI 용어, 한국어에서 통용"
+ },
+ {
+  "jp": "ボタンれんだ",
+  "ko": "버튼 연타",
+  "kind": "term",
+  "status": "unverified",
+  "source": "UI 용어"
+ },
+ {
+  "jp": "テレビ",
+  "ko": "텔레비전",
+  "kind": "term",
+  "status": "unverified",
+  "source": "표준 표기(TV 약칭은 글자 폰트 부담이라 풀어 씀)"
+ },
+ {
+  "jp": "ほこちゃん",
+  "ko": "호코짱",
+  "kind": "credit",
+  "status": "unverified",
+  "source": "제작자 별명 크레딧; 음역(짱은 별명 일부로 유지)"
+ },
+ {
+  "jp": "のひとたち",
+  "ko": "의 사람들",
+  "kind": "credit",
+  "status": "unverified",
+  "source": "HIDAKA 뒤 크레딧: HIDAKA의 사람들"
+ },
+ {
+  "jp": "だとうオニマル",
+  "ko": "타도 오니마루",
+  "kind": "card",
+  "status": "unverified",
+  "source": "카드 제목 1"
+ },
+ {
+  "jp": "でんせつのたまをさがせ",
+  "ko": "전설의 구슬을 찾아라",
+  "kind": "card",
+  "status": "unverified",
+  "source": "카드 제목 2"
+ },
+ {
+  "jp": "カグヤあらわる",
+  "ko": "카구야 등장",
+  "kind": "card",
+  "status": "unverified",
+  "source": "카드 제목 3"
+ },
+ {
+  "jp": "なぞのちていていこく",
+  "ko": "미지의 지저 제국",
+  "kind": "card",
+  "status": "unverified",
+  "source": "카드 제목 4; 조사 의 생략(10칸)"
+ },
+ {
+  "jp": "剣勇伝説",
+  "ko": "검용전설",
+  "kind": "title",
+  "status": "unverified",
+  "source": "docs/glossary-sources.md (2차 자료: 더빙·스트리밍 소개); 애니 더빙 제목 검용전설 야이바"
+ },
+ {
+  "jp": "ヤイバ(타이틀 구슬)",
+  "ko": "야이바",
+  "kind": "title",
+  "status": "verified",
+  "source": "docs/glossary-sources.md (2025 공식 게임 공지, 한국만화영상진흥원 아카이브)"
+ },
+ {
+  "jp": "第",
+  "ko": "제",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "제 N화 틀"
+ },
+ {
+  "jp": "話",
+  "ko": "화",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "제 N화 틀"
+ },
+ {
+  "jp": "再挑戦!",
+  "ko": "재도전!",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "재도전 화면"
+ },
+ {
+  "jp": "日本国宝伝説",
+  "ko": "일본국보전설",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "지도 타이틀; 6음절 동일"
+ },
+ {
+  "jp": "北 東 南 西",
+  "ko": "북 동 남 서",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "나침반 방위 한 글자씩"
+ },
+ {
+  "jp": "火",
+  "ko": "화",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "구슬 한자 한 음절 음독(오행)"
+ },
+ {
+  "jp": "氷",
+  "ko": "빙",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "구슬 한자 한 음절 음독"
+ },
+ {
+  "jp": "木",
+  "ko": "목",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "구슬 한자 한 음절 음독(원본 글자 미확인)"
+ },
+ {
+  "jp": "雷",
+  "ko": "뇌",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "구슬 한자 한 음절 음독(뇌신과 통일)"
+ },
+ {
+  "jp": "金",
+  "ko": "금",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "구슬 한자 한 음절 음독"
+ },
+ {
+  "jp": "水",
+  "ko": "수",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "구슬 한자 한 음절 음독"
+ },
+ {
+  "jp": "竜",
+  "ko": "용",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "구슬 한자 한 음절 음독(원본 글자 미확인)"
+ },
+ {
+  "jp": "飛",
+  "ko": "비",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "구슬 한자 한 음절 음독"
+ },
+ {
+  "jp": "しんのサムライ",
+  "ko": "참된 사무라이",
+  "kind": "term",
+  "status": "unverified",
+  "source": "T6 Opus pass: sid 49/53/72 통일(53은 14칸 제한)"
+ }
+]
