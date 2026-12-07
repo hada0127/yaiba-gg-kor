@@ -9,6 +9,7 @@
 증거는 전부 `temp/poc/` 아래(커밋 안 함). 프로브·입력·판정 스크립트도 T1 관례대로 `temp/poc/probes/` 에 있다.
 
 ### 재현 명령 (모두 exit 0)
+아래 명령은 커밋 `f7670ec` 기준이다. T4 에서 `tools/poc_build.py` 는 `tools/build.py` 로 대체돼 지워졌고 `tools/poc_fixture.py` 는 `tools/dev_fixture.py`(출력 `temp/dev/fixture.csv`, 폰트 텍스트 행은 승인 번역 유지)로 바뀌었다.
 ```sh
 python3 tools/poc_fixture.py                           # 201행, 필러 158음절 -> temp/poc/fixture.csv
 python3 tools/lint.py --csv temp/poc/fixture.csv       # 0 error(s), dialogue-glyphs 213/960

@@ -96,17 +96,25 @@ def speaker(guess):
     return "추정:" + guess[: -len("(추정)")] if guess.endswith("(추정)") else guess
 
 
-def dialogue_rows(rom, codes, context):
+def owner_rows(rom, codes):
+    """The extractor-owned columns [sid, offset, ptr_ids, jp] of every row (dialogue, then font text)."""
     by_off = {}
     for i, off in enumerate(pointers(rom)):
         by_off.setdefault(off, []).append(i)
+    rows = [[sid, f"{off:x}", ";".join(f"{i:02x}" for i in by_off[off]), decode_string(rom, off, codes)]
+            for sid, off in enumerate(sorted(by_off))]
+    rows += [[sid, f"{off:x}", "", decode_font_item(rom, off, cols, nrows, kind)]
+             for sid, off, cols, nrows, kind, _, _ in F_ITEMS]
+    return rows
+
+
+def dialogue_rows(rom, codes, context):
     rows = []
-    for sid, off in enumerate(sorted(by_off)):
+    for sid, off, ptr_ids, jp in owner_rows(rom, codes)[:-len(F_ITEMS)]:
         ctx = context[sid]
-        if int(ctx["offset"], 16) != off:
+        if int(ctx["offset"], 16) != int(off, 16):
             sys.exit(f"context offset mismatch at sid {sid}")
-        rows.append([sid, f"{off:x}", ";".join(f"{i:02x}" for i in by_off[off]),
-                     decode_string(rom, off, codes), "", speaker(ctx["speaker_guess"]), ctx["scene"], ""])
+        rows.append([sid, off, ptr_ids, jp, "", speaker(ctx["speaker_guess"]), ctx["scene"], ""])
     return rows
 
 
@@ -117,8 +125,8 @@ def main():
     with open(CONTEXT, encoding="utf-8", newline="") as f:
         context = list(csv.DictReader(f))
     rows = dialogue_rows(rom, codes, context)
-    for sid, off, cols, nrows, kind, scene, note in F_ITEMS:
-        rows.append([sid, f"{off:x}", "", decode_font_item(rom, off, cols, nrows, kind), "", "", scene, note])
+    for (sid, off, _, jp), (_, _, _, _, _, scene, note) in zip(owner_rows(rom, codes)[-len(F_ITEMS):], F_ITEMS):
+        rows.append([sid, off, "", jp, "", "", scene, note])
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(HEADER)

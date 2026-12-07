@@ -87,8 +87,8 @@ expect("card empty", CARD.format(ko=""), "ko-empty")
 expect("staff fits", STAFF.format(ko="호코 짱"))
 expect("staff too wide", STAFF.format(ko="가나다라마바"), "font-text-width")
 expect("staff kana", STAFF.format(ko="가ほ"), "font-text-chars")
-# tile budget: 25 card syllables = 50 tiles + 1 staff = 51 ok; +1 staff = 52 fails
-SYL = [chr(0xAC00 + 28 * i) for i in range(27)]
+# tile budget (D3: 55): 27 card syllables = 54 tiles + 1 staff = 55 ok; +1 staff = 56 fails
+SYL = [chr(0xAC00 + 28 * i) for i in range(29)]
 
 
 def budget_fixture(card_syls, staff_syls):
@@ -100,12 +100,12 @@ def budget_fixture(card_syls, staff_syls):
     return text
 
 
-expect("budget 51", budget_fixture(SYL[:25], SYL[25:26]))
-expect("budget 52", budget_fixture(SYL[:25], SYL[25:27]), "tile-budget")
-expect("budget counts union", budget_fixture(SYL[:25] + SYL[:7], SYL[25:26]))
-expect("staff spaces are padding", budget_fixture(SYL[:25], [SYL[25] + "    "]))
+expect("budget 55", budget_fixture(SYL[:27], SYL[27:28]))
+expect("budget 56", budget_fixture(SYL[:27], SYL[27:29]), "tile-budget")
+expect("budget counts union", budget_fixture(SYL[:27] + SYL[:7], SYL[27:28]))
+expect("staff spaces are padding", budget_fixture(SYL[:27], [SYL[27] + "    "]))
 _, infos = run(budget_fixture(SYL[:3], SYL[3:4]))
-if not any("tile-budget: 7/51" in i for i in infos):
+if not any("tile-budget: 7/55" in i for i in infos):
     failures.append(f"tile-budget info wrong: {infos}")
 # glyph budget
 lines = "".join(f"{i},0,00,あ,{chr(0xAC00 + i)},,script 18,\n" for i in range(961))

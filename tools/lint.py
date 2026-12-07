@@ -30,7 +30,7 @@ NEWLINE = "\\n"
 MAX_CELLS = 14
 MAX_LINES = 2
 GLYPH_LIMIT = 960
-SHEET_TILES = 51
+SHEET_TILES = 55  # tiles 0x95-0xCB; D3: slots 0xC8-0xCB are free while font text is shown
 ASCII_TILE_BASE = 0x35  # font tile = code + 0x35
 # T1 C2: font tiles overwritten while dialogue is shown, per scene script.
 BANNED_TILES = {"0b": (0x63, 0x8F), "0c": (0x74, 0x82), "10": (0x6C, 0x8C),

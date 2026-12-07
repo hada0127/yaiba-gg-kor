@@ -175,3 +175,55 @@ Basis: user decision #1 ("Yaiba는 영문 유지. 한자와 일본어는 한국�
 | gfx: yaiba_logo, game_over, digits, sega_logo | excluded | English / numerals |
 
 Unresolved: 0. Denominator: 195 dialogue strings + 6 font-text items + 10 pixel items.
+
+## T4 — build facts (2026-12-07)
+
+Build: `tools/build.py` (plan section 4 steps 1-13). Checked ROM for everything below: development-fixture build
+`temp/dev/yaiba-dev.gg` SHA1 `54af679ecaab663b0d56b938311b92af4f00ac46` (`python3 tools/dev_fixture.py` ->
+`temp/dev/fixture.csv`, then `python3 tools/build.py --rom ... --out temp/dev/yaiba-dev.gg --bps temp/dev/yaiba-dev.bps
+--beta --csv temp/dev/fixture.csv`, exit 0). The fixture keeps the approved font-text rows (195-200) and replaces only
+dialogue `ko`; the product csv does not build yet (bank 9 text 5,658 B > 4,399 B). Hook, wrapper and body bytes do
+not depend on the text, so the checks below hold for any successful build of the same `asm/`.
+
+### 훅 최종 배치 검증
+
+Commands (Ghidra 12.1.4 Z80, `tools/ghidra/disasm.sh`, each exit 0), outputs in `temp/t4/dis/`:
+```sh
+tools/ghidra/disasm.sh temp/dev/yaiba-dev.gg 0x6dda 0x6dda 0xd6 temp/t4/dis/dev_renderer_6dda.txt
+tools/ghidra/disasm.sh temp/dev/yaiba-dev.gg 0x74000 0x8000 0xa2 temp/t4/dis/dev_body_8000.txt
+tools/ghidra/disasm.sh temp/dev/yaiba-dev.gg 0x6957 0x6957 0x18 temp/t4/dis/dev_6957.txt
+tools/ghidra/disasm.sh "original/Kenyuu Densetsu Yaiba (Japan).gg" 0x6dda 0x6dda 0xd6 temp/t4/dis/orig_renderer_6dda.txt
+```
+Address mapping: bank 1 file offset = logical address (slot 1 is always bank 1 while the renderer runs, section 1);
+body file `0x74000` -> `$8000` (bank 0x1D in slot 2).
+
+| item | final placement (from the built ROM) | check |
+|---|---|---|
+| bridge part 1 | `6e1b LD E,A / INC HL / LD D,(HL) / PUSH HL / PUSH BC / LD A,1Dh / LD (DCBE),A / 6e25 JR 6e2f` | starts after `6e19 JR C,6e27` (kept), ends at `6e26`; `6e27` (ASCII `CP 5Bh`) is byte-identical |
+| bridge part 2 | `6e2f LD (FFFF),A / CALL 8000 / POP BC / POP HL / LD A,9 / LD (DCBE),A / LD (FFFF),A / INC HL / 6e40 JP 6e91` | pair consumed at once (`INC HL`, `LD D,(HL)`, final `INC HL`), bank order `$DCBE` then `$FFFF` both ways, BC/HL restored, return to `6e91 LD A,B` (delay/fast path), look-ahead `6e5f` skipped |
+| ASCII wrapper | `6e43 DI / CALL 6957 / EI / RET` | `6e49` is the original `JR NC,6e50` boundary (9 dead original bytes `6e49-6e51` kept) |
+| changed CALL | `6e5b CALL 6e43` (operand `6e5c-6e5d` was `57 69`) | target = wrapper; `6957-696e` byte-identical to the original (`dev_6957.txt` = G1 `poc_6957.txt`) |
+| body | `$8000-$80A1` (162 B): calls `806a` (tile address), `807d` (glyph rows), `8093` (raw rows), `809b` (`OUT (BEh),A / PUSH IX / POP IX / RET`); external `CALL/JP 6e43` (wrapper) for both name-table words; reads border at `$83F8`, glyphs at `$8400` | every tile upload `DI ... EI`, name-table words through the wrapper |
+
+`diff orig_renderer_6dda.txt dev_renderer_6dda.txt` differs only at `6e1b-6e26`, `6e2f-6e48` and the `6e5b` operand.
+`dev_renderer_6dda.txt`, `dev_body_8000.txt`, `dev_6957.txt` are identical to the G1 files `temp/poc/dis/poc_*.txt`.
+The build's full-diff step (step 10) additionally proves no other byte of bank 1 changed.
+
+### Font-text sheet (addendum B, D3)
+
+- Sheet: 55 tiles (cards 24 syllables x 2 + staff 7 x 1), stream re-encoded to 747 B <= 895 B, written in place at
+  `0x18962`; no reference field changes, so no relocation list was needed. The remaining 148 original bytes up to
+  `0x18CE1` are unreferenced and left as they were.
+- Staff-roll blank cell: tile `0xA0` (the staff roll's own space tile; the English credits encode space as 0xA0 and
+  script 30 writes a blank glyph there), because all 55 sheet tiles are glyphs.
+- Card text shorter than its map is centred, extra cell on the right (F3 6/7, F4 9/10 -> left-aligned).
+- `$C1E7` transfer (staff path): lz_ram (`0x6c4d`) decodes into RAM `0xCA00` and stores the VRAM target in `$C1FD`
+  (`0x5C00` for the sheet) and `$C1E7 = 4`; `0x6840` then copies 0x200-byte chunks via the buffer `0xDA80`, uploaded
+  by the IRQ. Observed on the original ROM: VRAM `0x1C00..+1760` at the time ほこちゃん is shown = RAM `0xCA00..+1760`
+  after the decode, byte for byte (identity copy). The same holds on the patched ROM with the Hangul sheet.
+- **D3 confirmed by execution** (`tools/qa/sheet_check.py`, original and patched ROM, debug ROUND 0/11/29/37 and 48):
+  the dialogue renderer never runs while a card subtitle or F6/F7 is in the name table, and the patched body writes
+  no slot tile 0xC8-0xCB in those frames. Card subtitles are present f1809-1964 / 1919-2074 / 2099-2257 / 2179-2342
+  and the first text of the scene starts 44-45 frames after they leave; F6 f4237-4465, F7 f7195-7423 (original
+  4238-4466 / 7196-7424), after the last dialogue of script 30 ends at f4052. Sheet budget raised to 55 in `tools/lint.py` and `tools/sheet.py`.
+  Evidence: `qa/evidence/54af679ecaab663b0d56b938311b92af4f00ac46/index.json`.

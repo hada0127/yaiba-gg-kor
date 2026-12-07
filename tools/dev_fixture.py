@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Write the P1/G1 development fixture: data/script.csv with every `ko` filled (plan 4 "dev fixture").
+"""Write the development fixture (plan 4 "개발용 픽스처", T4/G1 only, not a product input).
 
-Gate strings (G1-2..5) are fixed below; every other row gets a short Hangul placeholder
+Dialogue rows of data/script.csv get the G1 gate strings below or a short Hangul placeholder
 per original line, so the control structure (\\n count) matches `jp`. Placeholder syllables
 are chosen so the dialogue glyph list has >= 208 distinct glyphs and glyphs 206 / 207
-(pairs E0 DE / E0 DF) are the two highest syllables of sid 0.
+(pairs E0 DE / E0 DF) are the two highest syllables of sid 0. Font-text rows (card:/staff:)
+keep their `ko` from data/script.csv, so the fixture builds the real font-text sheet.
 
-  poc_fixture.py [out.csv]   default temp/poc/fixture.csv
+  dev_fixture.py [out.csv]   default temp/dev/fixture.csv
 """
 import csv
 import sys
@@ -14,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "script.csv"
-OUT = ROOT / "temp" / "poc" / "fixture.csv"
+OUT = ROOT / "temp" / "dev" / "fixture.csv"
 NL = "\\n"
 GATE = {
     0: "젠장! 왜 못 이기지?" + NL + "오니마루한테 3번째야!",     # G1-2: batchim, 왜, ! ? digit, space
@@ -26,7 +27,6 @@ GATE = {
 MAX_CELLS = {2: 14, 64: 14, 127: 14}
 GLYPH_A, GLYPH_B = 206, 207
 PLACEHOLDER_LEN = 3
-FONT_TEXT_KO = "가나"  # F1-F7 rows: not applied by the PoC, filled only so lint runs in full mode
 GLOSSARY_EXEMPT = "glossary-ok: dev fixture"  # lint's existing per-row exemption; fixture text is not a translation
 
 
@@ -71,7 +71,7 @@ def main():
         sid = int(row["sid"])
         row["note"] = (row["note"] + "; " if row["note"] else "") + GLOSSARY_EXEMPT
         if row["note"].startswith(("card:", "staff:")):
-            row["ko"] = FONT_TEXT_KO
+            pass
         elif sid in GATE:
             if GATE[sid].count(NL) != row["jp"].count(NL):
                 sys.exit(f"sid {sid}: newline count differs from jp")
