@@ -4,7 +4,7 @@
 Uses the real ROM and the tracked layers; negative cases work on copies of the layers
 in temp/gfx/test/. Exit 0 only if every check passes.
 
-  test_gfx.py <rom>
+  test_gfx.py <rom> [catalog.csv]     (default data/gfx_catalog.csv)
 """
 import re
 import shutil
@@ -55,10 +55,65 @@ def empty_layers(mask, ko):
     ko.paste(gfx.TRANSPARENT, (0, 0, *ko.size))
 
 
+def confirmed(row):
+    """True if every catalog field the build reads is confirmed and the layers exist."""
+    try:
+        gfx.asset_offset(row), gfx.tilemap(row), gfx.vram_base_tile(row), gfx.allowed_tiles(row), gfx.palette_ok(row)
+    except ValueError:
+        return False
+    return all((gfx.GFX_DIR / f"{row['gid']}.{k}.png").exists() for k in ("mask", "ko"))
+
+
+def all_streams(rom, cat):
+    """Every target stream whose rows are all confirmed: build (recorded hashes enforced), self round trip,
+    and pixels changed only inside the items' tiles (excluded content: GAME OVER, digits, logo untouched)."""
+    groups, ok = {}, True
+    for row in cat.values():
+        if row["class"] == "target":
+            groups.setdefault(row["asset_offset"], []).append(row)
+    for rows in groups.values():
+        gids = " ".join(r["gid"] for r in rows)
+        if not all(confirmed(r) for r in rows):
+            print(f"skip stream {rows[0]['asset_offset']} ({gids}): catalog fields or layers not confirmed")
+            continue
+        off = gfx.asset_offset(rows[0])
+        stream, px, used, _ = gfx.build_stream(rom, rows)
+        gfx.check_stream(stream, px)
+        orig = decode(rom, off)[0]
+        base = gfx.vram_base_tile(rows[0])
+        changed = {base + i // 32 for i in range(len(px)) if px[i] != orig[i]}
+        allowed = set().union(*(gfx.allowed_tiles(r) for r in rows))
+        hashes = all(r["base_sha256"] and r["out_sha256"] for r in rows)
+        fits = "fits" if len(stream) <= used else f"GROWS by {len(stream) - used}"
+        ok &= check(f"stream {off:#07x} ({gids}): built, round trip, {len(changed)} tiles changed, all inside the items' "
+                    f"tiles; {len(stream)}/{used} B {fits}; hashes {'recorded' if hashes else 'NOT recorded'}",
+                    changed <= allowed)
+    return ok
+
+
+def layouts(rom):
+    """Word tilemap with flips and the sprite 'asset order' layout: every cell shows its tile's pixels."""
+    ok = True
+    for name, off, row in (
+            ("word map 0x26790 (flags=80)", 0x2500A,
+             dict(gid="t", tilemap_offset="0x26790 (12x18 flags=80)", consumer="VRAM 0x14c0")),
+            ("asset order (3 per row)", 0x5C020,
+             dict(gid="t", tilemap_offset="asset order (3 per row)", consumer="VRAM 0x0000"))):
+        data = decode(rom, off)[0]
+        w, h, cl = gfx.cells(rom, row, len(data) // 32)
+        canvas = gfx.render(data, cl, w, h)
+        flipped = sum(1 for c in cl if c[3] or c[4])
+        good = all([canvas[gfx.cell_index(cx, cy, w, i % 8, i // 8, hf, vf)] for i in range(64)] == gfx.tile_pixels(data, t)
+                   for cx, cy, t, hf, vf in cl)
+        ok &= check(f"layout {name}: {len(cl)} cells ({flipped} flipped) read back as their tiles", good)
+    return ok
+
+
 def main():
     rom = open(sys.argv[1], "rb").read()
-    cat = gfx.load_catalog()
+    cat = gfx.load_catalog(*sys.argv[2:3])
     row = cat[TITLE]
+    free = dict(row, base_sha256="", out_sha256="")  # for edited layers: recorded hashes don't apply
     ok = True
 
     # Unchanged round trip, every catalogued stream: decoded pixels identical.
@@ -71,7 +126,7 @@ def main():
 
     # Unchanged build through gfx (empty layers): pixels and protected metadata identical.
     d = layer_copy("empty", empty_layers)
-    stream, px, used, _ = gfx.build_stream(rom, [dict(row, baseline="fill:10")], d)
+    stream, px, used, _ = gfx.build_stream(rom, [dict(free, baseline="fill:10")], d)
     off = gfx.asset_offset(row)
     patched = bytearray(rom)
     patched[off:off + len(stream)] = stream
@@ -111,7 +166,7 @@ def main():
     ok &= check("residual == baseline on the real build", True)
     i = next(i for i, (m, k) in enumerate(zip(item["mask"], item["ko"])) if m and k == gfx.TRANSPARENT)
     cx, cy = (i % (item["w"] * 8)) // 8, (i // (item["w"] * 8)) // 8
-    tile = next(t for x, y, t in item["cells"] if (x, y) == (cx, cy))
+    tile = next(t for x, y, t, _, _ in item["cells"] if (x, y) == (cx, cy))
     px_t = list(tiles[tile])
     px_t[(i // (item["w"] * 8)) % 8 * 8 + i % 8] ^= 1
     bad = bytearray(good)
@@ -122,15 +177,15 @@ def main():
     def ko_outside(mask, ko): ko.putpixel((0, 40), 1)
     def bad_index(mask, ko): ko.putpixel((30, 5), 2)
     def logo_tile(mask, ko): mask.putpixel((100, 10), 1)  # map col 12 row 1 = tile 0x114 (logo balls)
-    ok &= rejects("ko pixel outside mask", lambda: gfx.build_stream(rom, [row], layer_copy("outside", ko_outside)))
-    ok &= rejects("palette index not allowed", lambda: gfx.build_stream(rom, [row], layer_copy("index", bad_index)))
-    ok &= rejects("mask over protected tile", lambda: gfx.build_stream(rom, [row], layer_copy("logo", logo_tile)))
+    ok &= rejects("ko pixel outside mask", lambda: gfx.build_stream(rom, [free], layer_copy("outside", ko_outside)))
+    ok &= rejects("palette index not allowed", lambda: gfx.build_stream(rom, [free], layer_copy("index", bad_index)))
+    ok &= rejects("mask over protected tile", lambda: gfx.build_stream(rom, [free], layer_copy("logo", logo_tile)))
     small = layer_copy("size")
     Image.new("1", (8, 8)).save(small / f"{TITLE}.mask.png")
-    ok &= rejects("layer size != canvas", lambda: gfx.build_stream(rom, [row], small))
+    ok &= rejects("layer size != canvas", lambda: gfx.build_stream(rom, [free], small))
     ok &= rejects("unsupported storage", lambda: gfx.build_stream(rom, [dict(row, storage="lz@0x1234")]))
     ok &= rejects("unconfirmed tile list", lambda: gfx.build_stream(rom, [dict(row, tiles="0x113-0x119 (approx)")]))
-    ok &= rejects("unsupported tilemap flags", lambda: gfx.build_stream(rom, [dict(row, tilemap_offset="0x24ef2 (18x12 flags=80)")]))
+    ok &= rejects("unsupported tilemap flags", lambda: gfx.build_stream(rom, [dict(row, tilemap_offset="0x24ef2 (18x12 flags=40)")]))
     ok &= rejects("missing layer", lambda: gfx.build_stream(rom, [row], WORK / "nowhere"))
     ok &= rejects("frozen baseline missing", lambda: gfx.build_stream(rom, [dict(row, baseline="frozen")]))
     ok &= rejects("items on different assets", lambda: gfx.build_stream(rom, [row, dict(row, gid="x", asset_offset="0x5f298")]))
@@ -144,18 +199,21 @@ def main():
         shutil.copy2(twin / f"{TITLE}.{k}.png", twin / f"twin.{k}.png")
     for k in ("mask", "ko"):
         shutil.copy2(gfx.GFX_DIR / f"{TITLE}.{k}.png", twin / f"{TITLE}.{k}.png")
-    s_twin, _, _, _ = gfx.build_stream(rom, [row, dict(row, gid="twin")], twin)
+    s_twin, _, _, _ = gfx.build_stream(rom, [row, dict(free, gid="twin")], twin)
     ok &= check("shared tile, same intended image: accepted, same stream as single build", s_twin == s1)
     def other_glyph(mask, ko): ko.putpixel((30, 10), 1)
     clash = layer_copy("clash")
     shutil.copy2(layer_copy("clash_b", other_glyph) / f"{TITLE}.ko.png", clash / "twin.ko.png")
     shutil.copy2(clash / f"{TITLE}.mask.png", clash / "twin.mask.png")
-    ok &= rejects("shared tile, two different images", lambda: gfx.build_stream(rom, [row, dict(row, gid="twin")], clash))
+    ok &= rejects("shared tile, two different images", lambda: gfx.build_stream(rom, [row, dict(free, gid="twin")], clash))
 
     # Beta: title screen with title_kanji included and title_yaiba_kana skipped.
     changed = {0x100 + i // 32 for i in range(len(px1)) if px1[i] != data[i]}
     ok &= check(f"beta: only title_kanji tiles changed ({len(changed)} tiles); yaiba_kana / logo tiles untouched",
                 changed <= TITLE_TILES)
+
+    ok &= layouts(rom)
+    ok &= all_streams(rom, cat)
 
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1

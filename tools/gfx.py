@@ -53,11 +53,18 @@ def asset_offset(row):
 
 
 def tilemap(row):
-    """(file offset, width, height, high byte) of the item's byte tilemap."""
-    m = re.match(r"(0x[0-9a-fA-F]+) \((\d+)x(\d+) flags=01\b", row["tilemap_offset"])
-    if not m:
-        raise GfxError(f"{row['gid']}: unsupported tilemap {row['tilemap_offset']!r}")
-    return int(m[1], 16), int(m[2]), int(m[3]), 0x01
+    """(file offset or None, width, height, kind) of the item's canvas layout.
+    kind "byte": 1-byte map, tile = 0x100 | byte (flags=01); "word": 2-byte map, low byte + attribute
+    (bit 0 = tile bit 8, bit 1 = h-flip, bit 2 = v-flip) (flags=80); "order": no map (sprites),
+    the asset's tiles in order, width per row (height from the asset size)."""
+    text = row["tilemap_offset"]
+    m = re.match(r"(0x[0-9a-fA-F]+) \((\d+)x(\d+) flags=(01|80)\b", text)
+    if m:
+        return int(m[1], 16), int(m[2]), int(m[3]), "byte" if m[4] == "01" else "word"
+    m = re.match(r"asset order \((\d+) per row\)", text)
+    if m:
+        return None, int(m[1]), None, "order"
+    raise GfxError(f"{row['gid']}: unsupported tilemap {text!r}")
 
 
 def vram_base_tile(row):
@@ -108,19 +115,36 @@ def tile_bytes(pixels):
     return bytes(out)
 
 
-def cells(rom, row):
-    """[(cx, cy, asset tile index)] for every tilemap cell of the item."""
-    off, w, h, high = tilemap(row)
+def cells(rom, row, ntiles):
+    """(w, h, [(cx, cy, asset tile index, hflip, vflip)]) for every canvas cell of the item."""
+    off, w, h, kind = tilemap(row)
     base = vram_base_tile(row)
-    return [(cx, cy, (high << 8 | rom[off + cy * w + cx]) - base) for cy in range(h) for cx in range(w)]
+    if kind == "order":
+        h = -(-ntiles // w)
+        return w, h, [(i % w, i // w, i, False, False) for i in range(ntiles)]
+    out = []
+    for cy in range(h):
+        for cx in range(w):
+            if kind == "byte":
+                t, attr = 0x100 | rom[off + cy * w + cx], 0
+            else:
+                lo, attr = rom[off + (cy * w + cx) * 2], rom[off + (cy * w + cx) * 2 + 1]
+                t = (attr & 1) << 8 | lo
+            out.append((cx, cy, t - base, bool(attr & 2), bool(attr & 4)))
+    return w, h, out
+
+
+def cell_index(cx, cy, w, x, y, hf, vf):
+    """Canvas index of tile pixel (x, y) shown in cell (cx, cy) with the cell's flips."""
+    return (cy * 8 + (7 - y if vf else y)) * w * 8 + cx * 8 + (7 - x if hf else x)
 
 
 def render(data, cell_list, w, h):
     canvas = bytearray(w * 8 * h * 8)
-    for cx, cy, t in cell_list:
+    for cx, cy, t, hf, vf in cell_list:
         px = tile_pixels(data, t)
-        for y in range(8):
-            canvas[(cy * 8 + y) * w * 8 + cx * 8: (cy * 8 + y) * w * 8 + cx * 8 + 8] = bytes(px[y * 8:y * 8 + 8])
+        for i in range(64):
+            canvas[cell_index(cx, cy, w, i % 8, i // 8, hf, vf)] = px[i]
     return canvas
 
 
@@ -177,9 +201,8 @@ def check_layer(name, layer, mask, allowed):
 def compose_item(rom, row, data, new_tiles, owner, layer_dir):
     """Phase 1: baseline + Korean layer, cut into tiles (asset tile index -> 64 pixels) in new_tiles."""
     gid = row["gid"]
-    _, w, h, _ = tilemap(row)
+    w, h, cell_list = cells(rom, row, len(data) // 32)
     size = (w * 8, h * 8)
-    cell_list = cells(rom, row)
     allowed = palette_ok(row)
     base_tile = vram_base_tile(row)
     editable = {t - base_tile for t in allowed_tiles(row)}
@@ -199,12 +222,13 @@ def compose_item(rom, row, data, new_tiles, owner, layer_dir):
         if row[field] and row[field] != value:
             raise GfxError(f"{gid}: {field} {value} != catalog {row[field]}")
 
-    for cx, cy, t in cell_list:
-        if not any(mask[(cy * 8 + y) * w * 8 + cx * 8 + x] for y in range(8) for x in range(8)):
+    for cx, cy, t, hf, vf in cell_list:
+        where = [cell_index(cx, cy, w, i % 8, i // 8, hf, vf) for i in range(64)]
+        if not any(mask[i] for i in where):
             continue
         if t not in editable:
             raise GfxError(f"{gid}: mask covers tile {t + base_tile:#x}, not in the item's tiles (protected)")
-        block = [out[(cy * 8 + y) * w * 8 + cx * 8 + x] for y in range(8) for x in range(8)]
+        block = [out[i] for i in where]
         if new_tiles.setdefault(t, block) != block:
             raise GfxError(f"{gid}: tile {t + base_tile:#x} needs two different images")
         owner.setdefault(t, gid)
@@ -219,11 +243,10 @@ def verify_item(item, pixels, owner):
     gid = item["gid"]
     shown = render(pixels, item["cells"], item["w"], item["h"])
     foreign = bytearray(len(shown))
-    for cx, cy, t in item["cells"]:
+    for cx, cy, t, hf, vf in item["cells"]:
         if owner.get(t, gid) != gid:
-            for y in range(8):
-                start = (cy * 8 + y) * item["w"] * 8 + cx * 8
-                foreign[start:start + 8] = b"\1" * 8
+            for i in range(64):
+                foreign[cell_index(cx, cy, item["w"], i % 8, i // 8, hf, vf)] = 1
     for i, (s, c, b, k, m) in enumerate(zip(shown, item["canvas"], item["base"], item["ko"], item["mask"])):
         if not m and not foreign[i] and s != c:
             raise GfxError(f"{gid}: protected pixel {i} changed")
