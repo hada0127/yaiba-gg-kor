@@ -309,14 +309,14 @@
  },
  {
   "jp": "カグヤあらわる",
-  "ko": "카구야 등장!",
+  "ko": "카구야 등장",
   "kind": "card",
   "status": "unverified",
   "source": "카드 제목 3"
  },
  {
   "jp": "なぞのちていていこく",
-  "ko": "수수께끼 지저제국",
+  "ko": "미지의 지저 제국",
   "kind": "card",
   "status": "unverified",
   "source": "카드 제목 4; 조사 의 생략(10칸)"
@@ -425,5 +425,12 @@
   "kind": "gfx",
   "status": "unverified",
   "source": "구슬 한자 한 음절 음독"
+ },
+ {
+  "jp": "しんのサムライ",
+  "ko": "참된 사무라이",
+  "kind": "term",
+  "status": "unverified",
+  "source": "T6 Opus pass: sid 49/53/72 통일(53은 14칸 제한)"
  }
 ]
