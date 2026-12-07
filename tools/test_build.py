@@ -137,6 +137,42 @@ check("comparison failure keeps --out/--bps", ((T / "keep.gg").read_bytes(), (T 
 check("comparison failure removes its temp dir", build_dirs() == before)
 check("no stray publish temp files", not list(T.glob(".*.tmp")))
 
+# --- output path collisions fail before anything is written (B1) ----------------------------------
+rom_copy, csv_copy = T / "rom_copy.gg", T / "csv_copy.csv"
+shutil.copy2(ROM, rom_copy)
+shutil.copy2(FIXTURE, csv_copy)
+(T / "sub").mkdir()
+(T / "rom_link.gg").symlink_to(rom_copy)
+inputs_before = (rom_copy.read_bytes(), csv_copy.read_bytes())
+collisions = [
+    ("--out is --rom", rom_copy, T / "c.bps", "is the --rom input"),
+    ("--bps is --rom (.. alias)", T / "c.gg", T / "sub" / ".." / "rom_copy.gg", "is the --rom input"),
+    ("--out is --rom (symlink alias)", T / "rom_link.gg", T / "c.bps", "is the --rom input"),
+    ("--out is --csv", csv_copy, T / "c.bps", "is the --csv input"),
+    ("--bps is --csv", T / "c.gg", csv_copy, "is the --csv input"),
+    ("--out is --bps", T / "c.gg", T / "sub" / ".." / "c.gg", "are the same file"),
+    ("--out inside an input directory", ROOT / "data" / "t11_collision.gg", T / "c.bps", "inside the input directory data/"),
+]
+for name, out, bps, match in collisions:
+    before = build_dirs()
+    code, log = run_build(out, bps, csv_path=csv_copy, rom=rom_copy)
+    check(f"collision {name} fails", code == 1 and match in log and NOT_PUBLISHED in log, log[-300:])
+    check(f"collision {name} leaves inputs and temp dirs", (rom_copy.read_bytes(), csv_copy.read_bytes()) == inputs_before
+          and build_dirs() == before and not (T / "c.gg").exists() and not (T / "c.bps").exists())
+(ROOT / "data" / "t11_collision.gg").unlink(missing_ok=True)
+
+# --- publication failure: no temp file left, partial publication reported (F1) -------------------
+(T / "dir_out.gg").mkdir()
+code, log = run_build(T / "dir_out.gg", T / "d.bps")
+check("--out publish failure exits 1, nothing published", code == 1 and "PUBLISH FAILED" in log
+      and "둘 다 이전 상태" in log and not (T / "d.bps").exists(), log[-300:])
+check("--out publish failure leaves no temp file", not list(T.glob(".*.tmp")))
+(T / "dir_bps.bps").mkdir()
+code, log = run_build(T / "e.gg", T / "dir_bps.bps")
+check("--bps publish failure reports the unmatched pair", code == 1 and "PUBLISH FAILED" in log
+      and "짝이 맞지 않음" in log and (T / "e.gg").read_bytes() == a_rom, log[-300:])
+check("--bps publish failure leaves no temp file", not list(T.glob(".*.tmp")))
+
 # --- each build failure condition fails (plan section 4) ---------------------------------------
 def fails(name, match, **kw):
     code, log = run_build(T / "f.gg", T / "f.bps", **kw)

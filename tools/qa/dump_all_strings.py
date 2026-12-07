@@ -7,8 +7,9 @@ Boots the ROM in Mesen (tools/emu/run.py + tools/qa/dump_all_strings.lua), press
 and at the first dialogue (script 18) replays the renderer with A = 0..224. For each id the window's
 name-table words and slot tiles (VRAM at HOLD frames after the string end) are compared with what the
 string bytes in the ROM must draw (bank 0x1F table, bank 0x1D glyphs, docs/text-engine.md sections 1-3).
-Screenshots go to qa/evidence/<rom sha1>/sid_<sid>_id<id>.png (git-ignored), the verdicts to index.json
-there; emulator outputs to temp/qa_dump/<rom sha1[:8]>/. Exit 1 if any id is NG.
+Screenshots go to qa/evidence/<rom sha1>/sid_<sid>_id<id>.png (git-ignored), the verdicts to strings.json
+there (this tool owns only that file; index.json and font_sheet.json belong to others); emulator outputs
+to temp/qa_dump/<rom sha1[:8]>/. Exit 1 if any id is NG.
 """
 import argparse
 import csv
@@ -88,6 +89,14 @@ def ptr_sids(csv_path):
         return {int(p, 16): int(r["sid"]) for r in csv.DictReader(f) if r["ptr_ids"] for p in r["ptr_ids"].split(";")}
 
 
+REPORT = "strings.json"
+
+
+def write_report(evid, report):
+    """Write this tool's report; no other evidence file is touched."""
+    (evid / REPORT).write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--rom", required=True)
@@ -124,10 +133,10 @@ def main():
                         "speed": r["speed"] if r else None, "frames": int(r["frames"]) if r else None,
                         "verdict": v, "detail": why})
     ng = [e for e in entries if e["verdict"] != "OK"]
-    (evid / "index.json").write_text(json.dumps({
+    write_report(evid, {
         "rom_sha1": sha, "emulator": "Mesen 2.2.1 --testrunner (NtscJapan)",
         "command": f"python3 tools/qa/dump_all_strings.py --rom {a.rom}",
-        "ok": COUNT - len(ng), "ng": len(ng), "strings": entries}, ensure_ascii=False, indent=1) + "\n")
+        "ok": COUNT - len(ng), "ng": len(ng), "strings": entries})
     for e in ng:
         print(f"NG id {e['id']} sid {e['sid']}: {e['detail']}")
     print(f"{COUNT - len(ng)}/{COUNT} OK -> {evid}")

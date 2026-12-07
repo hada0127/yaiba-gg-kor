@@ -10,9 +10,14 @@ Steps (plan section 4 "빌드 진입점", addendum B/C):
   6 sdasz80/sdldz80   7 graphics (tools/gfx.py for every target whose layers exist)
   8 write plan with expected original bytes + overlap check   9 ROM into temp/build/<id>/
   10 full diff vs the original   11 re-extract (225 pointers, font-text maps, sheet, protected streams)
-  12 BPS + independent re-apply   13 publish to --out/--bps only when everything passed.
-On any failure only this invocation's temp/build/<id>/ is removed, existing --out/--bps stay
-untouched, the reason and "새 결과를 게시하지 않았음" are printed and the exit code is 1.
+  12 BPS + independent re-apply   13 publish --out, then --bps, only when everything passed.
+Before step 1 --out/--bps are checked against the inputs (--rom, --csv, the tracked input
+directories) and each other, path aliases resolved; a collision fails the build.
+On any failure in steps 0-12 only this invocation's temp/build/<id>/ is removed, existing --out/--bps
+stay untouched, the reason and "새 결과를 게시하지 않았음" are printed and the exit code is 1.
+Step 13 copies each file next to its destination and renames it over (atomic per file, the copy is
+removed if that fails). There is no transaction over the pair (docs/plan-reviews/review-v6.md):
+if --bps fails after --out was replaced, the build reports exactly that and exits 1.
 --beta lowers only "graphics target without layer" to a warning (plan section 4); targets that
 share tiles (catalog shared_targets) are included or skipped together.
 A graphics stream that grows past its original size needs relocation (addendum D4), which is not
@@ -372,11 +377,41 @@ def publish(src, dest):
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_name(f".{dest.name}.{os.getpid()}.tmp")
-    shutil.copy2(src, tmp)
-    os.replace(tmp, dest)
+    try:
+        shutil.copy2(src, tmp)
+        os.replace(tmp, dest)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+# --- 0: output paths ------------------------------------------------------------------------
+
+INPUT_DIRS = (ROOT / "original", ASM, ROOT / "data", ROOT / "reference", ROOT / "gfx", ROOT / "tools")
+
+
+def same_file(a, b):
+    """True if the two paths name one file (symlinks, `..`, hard links resolved)."""
+    if os.path.realpath(a) == os.path.realpath(b):
+        return True
+    return os.path.exists(a) and os.path.exists(b) and os.path.samefile(a, b)
+
+
+def check_paths(a):
+    """--out and --bps must differ from each other and from every input."""
+    if same_file(a.out, a.bps):
+        raise BuildError(f"--out and --bps are the same file: {a.out}, {a.bps}")
+    for flag, path in (("--out", a.out), ("--bps", a.bps)):
+        for in_flag, in_path in (("--rom", a.rom), ("--csv", a.csv)):
+            if same_file(path, in_path):
+                raise BuildError(f"{flag} {path} is the {in_flag} input")
+        real = Path(os.path.realpath(path))
+        for d in INPUT_DIRS:
+            if real.is_relative_to(d.resolve()):
+                raise BuildError(f"{flag} {path} is inside the input directory {d.relative_to(ROOT)}/")
 
 
 def build(a, work):
+    check_paths(a)                                                     # 0
     rom = load_rom(a.rom)                                              # 1
     rows = load_rows(a.csv)
     check_owner_columns(rom, rows)                                     # 2

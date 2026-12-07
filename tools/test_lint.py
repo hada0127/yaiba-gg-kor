@@ -58,7 +58,14 @@ expect("A banned in 2d", "0,0,00,あ,A,,script 2d,\n", "scene-banned-ascii")
 expect("space ok in 30", "0,0,00,あ,가 나,,script 30,\n")
 expect("digit 8 banned in 10 (tile 0x6D)", "0,0,00,あ,8,,script 10,\n", "scene-banned-ascii")
 expect("digit 1 ok in 10 (tile 0x66)", "0,0,00,あ,1,,script 10,\n")
-expect("? ok outside banned scenes", "0,0,00,あ,가?,,code 6403 (id 7c+$C1EE),\n")
+expect("? ok outside banned scenes", "0,0,00,あ,가?,,script 18,\n")
+expect("code 6403 uses its consumer scenes 0c/0e: ? banned", "0,0,00,あ,가?,,code 6403 (id 7c+$C1EE),\n",
+       "scene-banned-ascii")
+expect("code 6403: ！ ok", "0,0,00,あ,가！,,code 6403 (id 7c+$C1EE),\n")
+expect("code caller without a recorded scene: not scene-checked", "0,0,00,あ,가?,,code 64d7 (id 80+$C1EE),\n")
+_, infos = run("0,0,00,あ,가,,code 64d7 (id 80+$C1EE),\n0,0,00,あ,가,,code 6403 (id 7c+$C1EE),\n")
+if not any("scene-unknown: 1 " in i for i in infos):
+    failures.append(f"scene-unknown info wrong: {infos}")
 errors, _ = run("0,0,00,あ,가?,,script 0c,\n")
 if "use '？'" not in errors[0]:
     failures.append(f"full-width suggestion missing: {errors}")

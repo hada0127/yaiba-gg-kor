@@ -44,7 +44,11 @@ emu.addEventCallback(function()
     put(p .. "cram.bin", rd(emu.memType.smsPaletteRam, 0, 0x40))
     put(p .. "nt.bin", rd(emu.memType.smsVideoRam, nt, 32 * 28 * 2))
     put(p .. "wram.bin", rd(emu.memType.smsWorkRam, 0, 0x2000))
-    put(p .. "state.txt", string.format("frame=%d nt=%d sat=%d spsel=%d large=%s dbl=%s\n", f, nt,
-      s["vdp.spriteTableAddress"], s["vdp.spritePatternSelector"], tostring(s["vdp.useLargeSprites"]), tostring(s["vdp.enableDoubleSpriteSize"])))
+    -- scroll = the latched values the frame was drawn with (read by tools/qa/gfxcheck.py)
+    put(p .. "state.txt", string.format("frame=%d nt=%d sat=%d spsel=%d large=%s dbl=%s hscroll=%d vscroll=%d hlock=%s vlock=%s shiftleft=%s lineirq=%s\n",
+      f, nt, s["vdp.spriteTableAddress"], s["vdp.spritePatternSelector"], tostring(s["vdp.useLargeSprites"]),
+      tostring(s["vdp.enableDoubleSpriteSize"]), s["vdp.horizontalScrollLatch"], s["vdp.verticalScrollLatch"],
+      tostring(s["vdp.horizontalScrollLock"]), tostring(s["vdp.verticalScrollLock"]), tostring(s["vdp.shiftSpritesLeft"]),
+      tostring(s["vdp.enableScanlineIrq"])))
   end
 end, emu.eventType.endFrame)
