@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image
 
 RETRO_ENV_GET_SYSTEM_DIR, RETRO_ENV_GET_SAVE_DIR, RETRO_ENV_SET_PIXEL_FORMAT = 9, 31, 10
-RETRO_ENV_GET_VARIABLE, RETRO_ENV_GET_VARIABLE_UPDATE, RETRO_ENV_GET_LOG = 15, 17, 27
+RETRO_ENV_GET_VARIABLE_UPDATE = 17
 JOY = {"one": 0, "two": 8, "up": 4, "down": 5, "left": 6, "right": 7, "start": 3}
 
 
@@ -30,10 +30,6 @@ class GameInfo(C.Structure):
 class AvInfo(C.Structure):
     _fields_ = [("base_w", C.c_uint), ("base_h", C.c_uint), ("max_w", C.c_uint), ("max_h", C.c_uint), ("aspect", C.c_float),
                 ("fps", C.c_double), ("rate", C.c_double)]
-
-
-class Variable(C.Structure):
-    _fields_ = [("key", C.c_char_p), ("value", C.c_char_p)]
 
 
 def parse_inputs(path, swap):
@@ -61,6 +57,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    saved = set()
     caps = {int(x) for x in a.caps.split(",") if x}
     presses = parse_inputs(a.input, a.swap_buttons) if a.input else []
     core = C.CDLL(a.core)
@@ -96,7 +93,7 @@ def main(argv=None):
         if state["fmt"] == 2:   # RGB565
             v = raw[:, :2 * w].copy().view("<u2")
             rgb = np.stack([(v >> 11 & 31) * 255 // 31, (v >> 5 & 63) * 255 // 63, (v & 31) * 255 // 31], axis=2)
-        else:                   # XRGB8888 (also the unset default of the core)
+        else:                   # XRGB8888 (fmt 1); the libretro default 0RGB1555 (fmt 0) is not decoded
             v = raw[:, :4 * w].reshape(h, w, 4)
             rgb = v[:, :, [2, 1, 0]]
         state["shot"] = Image.fromarray(rgb.astype(np.uint8))
@@ -129,10 +126,14 @@ def main(argv=None):
         core.retro_run()
         if f in caps and state["shot"] is not None:
             state["shot"].save(out / f"cap{f:05d}.png")
+            saved.add(f)
             state["shot"] = None
     core.retro_unload_game()
     core.retro_deinit()
     print(f"done {a.frames} frames, {len(list(out.glob('cap*.png')))} screenshots in {out}")
+    if saved != caps:
+        print(f"missing screenshots for frames {sorted(caps - saved)}", file=sys.stderr)
+        return 1
     return 0
 
 

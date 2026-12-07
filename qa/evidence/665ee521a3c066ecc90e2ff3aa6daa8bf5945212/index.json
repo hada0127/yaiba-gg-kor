@@ -6,12 +6,64 @@
  "tools": "tools/qa/{route.py,bot.lua,sub2.lua,subrun.sh,cmproute.py,contact.py,txtsheet.py,track.lua,watch.lua}",
  "note": "png files are git-ignored; logs/*.txt are the text records (bot.txt = ROUND/TEXT/SCRIPT/CHEAT event log per run, sub*.txt = ROUND 35/41 sub-game aligned logs)",
  "items": [
-  {"id": "routes-11-48-compare", "file": "t13/logs/route_compare_fin.txt", "coverage": "completed", "reached_by": "debug menu entry then assisted play (see report table)", "command": "tools/qa/route.py <rom> N <out> --env INV=1 --env CLEAR_AFTER=<0|3000> --frames 25000 (rounds 12,14,16,18,20,24,27,30,33,35,38,39,41,45 had CLEAR_AFTER=3000)"},
-  {"id": "sid176", "file": "t13/qa_sid176_id_ce_K.png", "coverage": "display", "reached_by": "debug ROUND 40 + assisted play"},
-  {"id": "staff-roll", "file": "t13/qa_ending_staffroll_sheet2.png", "coverage": "completed", "reached_by": "debug ROUND 48 (ending) played to the end of the staff roll"},
-  {"id": "choice-orb", "file": "t13/qa_choice_orb_r28_K_top_O_bottom.png", "coverage": "display", "reached_by": "debug ROUND 28"},
-  {"id": "retry-continue-gameover", "file": "t13/qa_retry_continue_countdown_gameover.png", "coverage": "completed", "reached_by": "debug ROUND 3, no input in the sub-game (3 retries, CONTINUE 5..0, GAME OVER, title)"},
-  {"id": "continue-accepted", "file": "t13/qa_continue_accept_flow.png", "coverage": "completed", "reached_by": "debug ROUND 3, button 1 or Start during CONTINUE"},
-  {"id": "round35-subgame", "file": "t13/logs/sub_r3_K.sub.txt", "coverage": "completed", "reached_by": "debug ROUND 35, reactive input aligned on sub-game state; original: logs/sub_r3_O.sub.txt"}
- ]
+  {
+   "id": "routes-11-48-compare",
+   "file": "t13/logs/route_compare_fin.txt",
+   "coverage": "completed",
+   "reached_by": "debug menu entry then assisted play (see report table)",
+   "command": "tools/qa/route.py <rom> N <out> --env INV=1 --env CLEAR_AFTER=<0|3000> --frames 25000 (rounds 12,14,16,18,20,24,27,30,33,35,38,39,41,45 had CLEAR_AFTER=3000)"
+  },
+  {
+   "id": "sid176",
+   "file": "t13/qa_sid176_id_ce_K.png",
+   "coverage": "display",
+   "reached_by": "debug ROUND 40 + assisted play"
+  },
+  {
+   "id": "staff-roll",
+   "file": "t13/qa_ending_staffroll_sheet2.png",
+   "coverage": "completed",
+   "reached_by": "debug ROUND 48 (ending) played to the end of the staff roll"
+  },
+  {
+   "id": "choice-orb",
+   "file": "t13/qa_choice_orb_r28_K_top_O_bottom.png",
+   "coverage": "display",
+   "reached_by": "debug ROUND 28"
+  },
+  {
+   "id": "retry-continue-gameover",
+   "file": "t13/qa_retry_continue_countdown_gameover.png",
+   "coverage": "completed",
+   "reached_by": "debug ROUND 3, no input in the sub-game (3 retries, CONTINUE 5..0, GAME OVER, title)"
+  },
+  {
+   "id": "continue-accepted",
+   "file": "t13/qa_continue_accept_flow.png",
+   "coverage": "completed",
+   "reached_by": "debug ROUND 3, button 1 or Start during CONTINUE"
+  },
+  {
+   "id": "round35-subgame",
+   "file": "t13/logs/sub_r3_K.sub.txt",
+   "coverage": "completed",
+   "reached_by": "debug ROUND 35, reactive input aligned on sub-game state; original: logs/sub_r3_O.sub.txt"
+  },
+  {
+   "id": "round41-subgame",
+   "file": "t13/logs/sub_s41_K.sub.txt",
+   "coverage": "completed",
+   "reached_by": "debug ROUND 41, reactive input aligned on sub-game state; original: logs/sub_s41_O.sub.txt"
+  }
+ ],
+ "final_qa": {
+  "section": "docs/qa-report.md '최종 QA (현재 산출물)'",
+  "files": [
+   "strings.json",
+   "font_sheet.json",
+   "gfx_align.json",
+   "gpgx_smoke.json",
+   "rompatcher.md"
+  ]
+ }
 }

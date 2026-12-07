@@ -124,7 +124,17 @@
     "tile 0x0: 12 protected pixel(s) changed, first (x=0, y=1)",
     "tile 0x14: 61 protected pixel(s) changed, first (x=0, y=0)",
     "tile 0x21: 39 protected pixel(s) changed, first (x=0, y=0)"
-   ]
+   ],
+   "rerun_after_T12_N1": {
+    "command": "python3 tools/qa/gfxalign.py temp/qa8/Q4_r3_orig temp/qa8/Q4_r3_kor --kor-frames 4400-5300 --window --max-offset 200 --json temp/n/align_go.json",
+    "exit": 1,
+    "summary": {
+     "PASS": 852,
+     "FAIL": 5,
+     "UNALIGNED": 44
+    },
+    "note": "exit 1 = transition FAIL frames (tool contract), unchanged"
+   }
   },
   "r28": {
    "label": "ROUND 28 choice screen",
@@ -153,7 +163,17 @@
     "tile 0x110: 54 protected pixel(s) changed, first (x=0, y=0)",
     "tile 0x114: 32 protected pixel(s) changed, first (x=1, y=3)",
     "tile 0x20: 64 protected pixel(s) changed, first (x=0, y=0)"
-   ]
+   ],
+   "rerun_after_T12_N1": {
+    "command": "python3 tools/qa/gfxalign.py temp/qa8/Q4_r28_orig temp/qa8/Q4_r28_kor --kor-frames 2500-2860 --window --max-offset 150 --tries 6 --json temp/n/align_r28.json",
+    "exit": 1,
+    "summary": {
+     "PASS": 341,
+     "FAIL": 19,
+     "UNALIGNED": 1
+    },
+    "note": "exit 1 = transition FAIL frames (tool contract), unchanged"
+   }
   }
  }
 }

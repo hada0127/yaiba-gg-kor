@@ -32,7 +32,6 @@ def parse_range(s, avail):
     return [f for f in avail if int(a) <= f <= int(b)]
 
 
-NO_SCREEN = False
 WINDOW_WORDS = {64 * r + 2 * c for r in range(4) for c in range(11, 25)}
 
 
@@ -42,9 +41,9 @@ def sprite_covered(cap):
     return cap["covered"]
 
 
-def judge(o, k, allowed, with_sheet, font_words, use_sheet, skip=frozenset()):
+def judge(o, k, allowed, with_sheet, font_words, use_sheet, no_screen, skip=frozenset()):
     problems = g.nt_problems(o, k, font_words) + g.vram_problems(o, k, with_sheet)
-    if NO_SCREEN:
+    if no_screen:
         return problems, 0
     screen, ndiff = g.screen_problems(o, k, with_sheet if use_sheet else allowed, font_words, skip)
     return problems + screen, ndiff
@@ -61,7 +60,8 @@ def main(argv=None):
     ap.add_argument("--tries", type=int, default=4, help="state-equal original frames judged per patched frame (best-looking first)")
     ap.add_argument("--window", action="store_true",
                     help="a dialogue window is on screen: its text cells (name-table rows 0-3, cols 11-24) are translation area, "
-                         "checked by dump_all_strings.py, and excluded here")
+                         "checked by dump_all_strings.py, and excluded here (name-table words and slot tiles 0xC8-0xFF); "
+                         "screen pixels are still judged against the mask, not the font sheet")
     ap.add_argument("--sprites-by-vram", action="store_true",
                     help="weaker check for scenes whose sprites move every frame while BG tiles animate with a ROM-dependent lag "
                          "(boot intro orbs): SAT differences do not disqualify a pair and screen pixels covered by a sprite in either "
@@ -72,8 +72,6 @@ def main(argv=None):
     ap.add_argument("--rom", default=str(g.ROM))
     ap.add_argument("--json")
     a = ap.parse_args(argv)
-    global NO_SCREEN
-    NO_SCREEN = a.no_screen
     rom = Path(a.rom).read_bytes()
     tiles = g.mask_tiles(rom)
     of = parse_range(a.orig_frames, frames_in(a.orig_dir))
@@ -107,7 +105,7 @@ def main(argv=None):
                 for t in range(0xC8, 0x100):
                     allowed[t] = with_sheet[t] = set(range(64))
             skip = (sprite_covered(o) | sprite_covered(k)) if a.sprites_by_vram else frozenset()
-            problems, ndiff = judge(o, k, allowed, with_sheet, font_words, bool(a.font_map or a.window), skip)
+            problems, ndiff = judge(o, k, allowed, with_sheet, font_words, bool(a.font_map), a.no_screen, skip)
             if not problems:
                 break
         rows.append({"kor": f, "orig": best, "n_candidates": len(cands), "resident": sorted(gids), "screen_diff_px": ndiff,

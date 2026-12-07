@@ -40,7 +40,7 @@ BANNED_TILES = {"0b": (0x63, 0x8F), "0c": (0x74, 0x82), "10": (0x6C, 0x8C),
 # Code-driven strings (scene "code <caller> ...") with a known consumer scene: code 6403 (ids 7c-7e)
 # runs in the ROUND 34/35 sub-game, scripts 0c -> 0e (docs/success.md G1 flow c34, docs/text-engine.md D5).
 # Other callers have no recorded consumer scene; their ASCII is not scene-checked (counted in an info line).
-CODE_SCENES = {"6403": ("0c", "0e")}
+CODE_SCENES = {"6403": ("0c", "0e"), "64d7": ("0c", "0e")}
 FULLWIDTH = {"?": "？", "!": "！", **{str(d): chr(0xFF10 + d) for d in range(10)}}
 HH_TOKEN = re.compile(r"<[0-9A-Fa-f]{2}>")
 HEX_ADDRESS = re.compile(r"0[xX][0-9A-Fa-f]|\$[0-9A-Fa-f]")
