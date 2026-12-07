@@ -157,3 +157,21 @@ Branches (unverified): script 08 (dragon-god speech "きみにはなかまをお
 - Streams are packed back-to-back with their tilemaps (e.g. 0x24040 ends exactly at 0x24EF2, 0x5F298 at 0x5F727): a larger re-encode must move to free space (banks 0x1A from file 0x6A688, 0x1B from 0x6F9DB, 0x1C from 0x73BE3, 0x1D-0x1F) and update the operand(s).
 - **Not canonical**: a run of n can also be written as a literal, literals can be split, so many encodings decode to the same bytes. Round-trip tests must compare decoded pixels, not bytes.
 - Same consumer interpretation: every stream above is reached only through op 0x12 -> 0x3a0f (static: handler of op 0x12 calls 0x3a0f; runtime: all `lz` events were logged at 0x3a0f entry).
+
+## G-scope decision (orchestrator, 2026-12-07)
+
+Basis: user decision #1 ("Yaiba는 영문 유지. 한자와 일본어는 한국어로.").
+
+| item | class | reason / assignment |
+|---|---|---|
+| Pointer-table dialogue, 195 unique strings | target | T2 → T6 → T4 (renderer hook) |
+| F1–F4 round-card subtitles | target | font text outside renderer → T2 extracts into `data/script.csv` (`note` = consumer), T6 translates, T4 writes fixed Hangul tiles + same-size word maps |
+| F6–F7 staff-roll kana (ほこちゃん, のひとたち) | target | same path as F1–F4; beware C6 (staff roll decodes the dialogue font streams) |
+| F5 title copyright line incl. `エノキ` | excluded | legal notice / licensor name, kept verbatim like the rest of the © line |
+| F9 debug/config menu | excluded | hidden debug UI, not reachable in normal play; used only as QA tool |
+| F8, F10 English text | excluded | English (user decision #1) |
+| gfx: title_kanji, title_yaiba_kana, card_dai, card_wa, retry, map_title, map_compass | target | TG |
+| gfx: intro_orbs, orb_choice_bg, orb_choice_obj (orb kanji) | target | literal reading of decision #1; TG-PoC must show a legible one-syllable Hangul fits — if not, escalate to user (do not silently exclude) |
+| gfx: yaiba_logo, game_over, digits, sega_logo | excluded | English / numerals |
+
+Unresolved: 0. Denominator: 195 dialogue strings + 6 font-text items + 10 pixel items.
