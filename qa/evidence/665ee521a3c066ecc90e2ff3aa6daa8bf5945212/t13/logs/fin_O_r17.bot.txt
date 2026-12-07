@@ -1,0 +1,8 @@
+f=1952 ROUND 17 type=3 id=10
+f=1952 TYPE 3
+f=1952 C000 bit4=0
+f=2184 C000 bit4=1
+f=2186 ROUND 18 type=3 id=10
+f=2259 TYPE 0
+f=2259 C000 bit4=0
+f=2586 DONE

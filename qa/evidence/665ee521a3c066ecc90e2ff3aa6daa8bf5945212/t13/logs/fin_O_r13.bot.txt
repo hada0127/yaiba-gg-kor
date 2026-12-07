@@ -1,0 +1,8 @@
+f=1912 ROUND 13 type=3 id=8
+f=1912 TYPE 3
+f=1912 C000 bit4=0
+f=2114 C000 bit4=1
+f=2116 ROUND 14 type=3 id=8
+f=2189 TYPE 0
+f=2189 C000 bit4=0
+f=2516 DONE

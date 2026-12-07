@@ -1,0 +1,28 @@
+f=1962 ROUND 18 type=0 id=4
+f=1962 TYPE 0
+f=1962 C000 bit4=0
+f=2485 stuck mode 1
+f=2738 stuck mode 2
+f=2896 stuck mode 3
+f=3054 stuck mode 4
+f=3527 stuck mode 5
+f=3627 stuck mode 0
+f=3727 stuck mode 1
+f=3869 rescue
+f=3881 rescue
+f=3893 rescue
+f=3995 stuck mode 2
+f=4155 stuck mode 3
+f=4313 stuck mode 4
+f=4698 stuck mode 5
+f=4926 rescue
+f=4938 rescue
+f=4950 rescue
+f=4961 CHEAT stage-clear flag
+f=4962 ROUND 19 type=0 id=4
+f=4962 C000 bit4=1
+f=5035 TYPE 3
+f=5035 C000 bit4=0
+f=5291 C000 bit4=1
+f=5293 ROUND 20 type=3 id=11
+f=5362 DONE

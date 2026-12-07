@@ -1,0 +1,9 @@
+f=1992 ROUND 21 type=3 id=12
+f=1992 TYPE 3
+f=1992 C000 bit4=0
+f=2228 C000 bit4=1
+f=2230 ROUND 22 type=3 id=12
+f=2303 TYPE 0
+f=2303 C000 bit4=0
+f=2439 stuck mode 1
+f=2630 DONE

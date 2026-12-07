@@ -1,0 +1,88 @@
+f=2032 ROUND 25 type=0 id=8
+f=2032 TYPE 0
+f=2032 C000 bit4=0
+f=2689 stuck mode 1
+f=2789 stuck mode 2
+f=2889 stuck mode 3
+f=3211 stuck mode 4
+f=3929 stuck mode 5
+f=4029 stuck mode 0
+f=4129 stuck mode 1
+f=4229 stuck mode 2
+f=4493 stuck mode 3
+f=4873 stuck mode 4
+f=5244 stuck mode 5
+f=5344 stuck mode 0
+f=5444 stuck mode 1
+f=5544 stuck mode 2
+f=5754 stuck mode 3
+f=6088 stuck mode 4
+f=6508 stuck mode 5
+f=6608 stuck mode 0
+f=6708 stuck mode 1
+f=6808 stuck mode 2
+f=7002 stuck mode 3
+f=7390 stuck mode 4
+f=7818 stuck mode 5
+f=7918 stuck mode 0
+f=8018 stuck mode 1
+f=8118 stuck mode 2
+f=9049 stuck mode 3
+f=9377 stuck mode 4
+f=10569 stuck mode 5
+f=10817 stuck mode 0
+f=10917 stuck mode 1
+f=11017 stuck mode 2
+f=11997 stuck mode 3
+f=12571 stuck mode 4
+f=13425 stuck mode 5
+f=13525 stuck mode 0
+f=13625 stuck mode 1
+f=13725 stuck mode 2
+f=13825 stuck mode 3
+f=14125 stuck mode 4
+f=14785 stuck mode 5
+f=14885 stuck mode 0
+f=14985 stuck mode 1
+f=15085 stuck mode 2
+f=15301 stuck mode 3
+f=15671 stuck mode 4
+f=16049 stuck mode 5
+f=16149 stuck mode 0
+f=16249 stuck mode 1
+f=16349 stuck mode 2
+f=16449 stuck mode 3
+f=16749 stuck mode 4
+f=17405 stuck mode 5
+f=17505 stuck mode 0
+f=17605 stuck mode 1
+f=17705 stuck mode 2
+f=17805 stuck mode 3
+f=18095 stuck mode 4
+f=18757 stuck mode 5
+f=18857 stuck mode 0
+f=18957 stuck mode 1
+f=19057 stuck mode 2
+f=19157 stuck mode 3
+f=19421 stuck mode 4
+f=19583 C000 bit4=1
+f=19585 ROUND 26 type=0 id=8
+f=19658 TYPE 3
+f=19658 C000 bit4=0
+f=19736 TEXT id=2e
+f=19743 TEXTEND
+f=19768 TEXT id=2f
+f=19779 TEXTEND
+f=19804 TEXT id=30
+f=19815 TEXTEND
+f=19840 TEXT id=31
+f=19852 TEXTEND
+f=19875 TEXT id=32
+f=19885 TEXTEND
+f=19911 TEXT id=33
+f=19923 TEXTEND
+f=19948 TEXT id=34
+f=19958 TEXTEND
+f=19983 C000 bit4=1
+f=19985 ROUND 27 type=3 id=14
+f=19985 DONE

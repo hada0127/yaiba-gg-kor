@@ -1,0 +1,45 @@
+f=2052 ROUND 27 type=0 id=9
+f=2052 TYPE 0
+f=2052 C000 bit4=0
+f=2564 stuck mode 1
+f=2664 stuck mode 2
+f=2764 stuck mode 3
+f=3017 stuck mode 4
+f=3371 rescue
+f=3473 stuck mode 5
+f=3573 stuck mode 0
+f=3673 stuck mode 1
+f=3773 stuck mode 2
+f=3873 stuck mode 3
+f=3911 rescue
+f=3923 rescue
+f=4023 stuck mode 4
+f=4063 rescue
+f=4075 rescue
+f=4177 stuck mode 5
+f=4277 stuck mode 0
+f=4377 stuck mode 1
+f=4477 stuck mode 2
+f=4577 stuck mode 3
+f=4617 rescue
+f=4629 rescue
+f=4729 stuck mode 4
+f=4771 rescue
+f=4783 rescue
+f=4795 rescue
+f=4895 stuck mode 5
+f=4995 stuck mode 0
+f=5051 CHEAT stage-clear flag
+f=5052 C000 bit4=1
+f=5053 ROUND 28 type=0 id=9
+f=5126 TYPE 1
+f=5126 C000 bit4=0
+f=5226 TEXT id=35
+f=5228 TEXTEND
+f=5250 TEXT id=36
+f=5252 TEXTEND
+f=5274 TEXT id=37
+f=5276 TEXTEND
+f=5294 TEXT id=38
+f=5300 TEXTEND
+f=5453 DONE

@@ -1,0 +1,17 @@
+f=2022 ROUND 24 type=0 id=7
+f=2022 TYPE 0
+f=2022 C000 bit4=0
+f=2773 stuck mode 1
+f=2873 stuck mode 2
+f=2973 stuck mode 3
+f=3477 stuck mode 4
+f=4101 stuck mode 5
+f=4201 stuck mode 0
+f=4301 stuck mode 1
+f=4401 stuck mode 2
+f=4501 stuck mode 3
+f=5021 CHEAT stage-clear flag
+f=5022 C000 bit4=1
+f=5023 ROUND 25 type=0 id=7
+f=5096 C000 bit4=0
+f=5423 DONE

@@ -1,0 +1,14 @@
+f=2252 ROUND 47 type=2 id=1
+f=2252 TYPE 2
+f=2252 C000 bit4=0
+f=6421 stuck mode 1
+f=6521 stuck mode 2
+f=6565 C000 bit4=1
+f=6567 ROUND 48 type=2 id=1
+f=6640 TYPE 3
+f=6640 C000 bit4=0
+f=6732 TEXT id=ba
+f=6732 TEXTEND
+f=6856 TEXT id=bb
+f=6856 TEXTEND
+f=6967 DONE

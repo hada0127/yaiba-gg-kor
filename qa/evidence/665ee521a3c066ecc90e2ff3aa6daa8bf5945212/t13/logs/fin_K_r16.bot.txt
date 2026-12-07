@@ -1,0 +1,29 @@
+f=1942 ROUND 16 type=0 id=3
+f=1942 TYPE 0
+f=1942 C000 bit4=0
+f=2452 stuck mode 1
+f=2608 stuck mode 2
+f=2708 stuck mode 3
+f=2992 stuck mode 4
+f=3298 stuck mode 5
+f=3398 stuck mode 0
+f=3498 stuck mode 1
+f=3598 stuck mode 2
+f=3698 stuck mode 3
+f=3982 stuck mode 4
+f=4288 stuck mode 5
+f=4388 stuck mode 0
+f=4488 stuck mode 1
+f=4588 stuck mode 2
+f=4688 stuck mode 3
+f=4932 stuck mode 4
+f=4941 CHEAT stage-clear flag
+f=4942 ROUND 17 type=0 id=3
+f=4942 C000 bit4=1
+f=5015 TYPE 3
+f=5015 C000 bit4=0
+f=5251 C000 bit4=1
+f=5253 ROUND 18 type=3 id=10
+f=5326 TYPE 0
+f=5326 C000 bit4=0
+f=5342 DONE

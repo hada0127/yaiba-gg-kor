@@ -1,0 +1,23 @@
+f=1922 ROUND 14 type=0 id=2
+f=1922 TYPE 0
+f=1922 C000 bit4=0
+f=2643 rescue
+f=2655 rescue
+f=2667 rescue
+f=2769 stuck mode 1
+f=3570 stuck mode 2
+f=3670 stuck mode 3
+f=4019 rescue
+f=4031 rescue
+f=4043 rescue
+f=4581 stuck mode 4
+f=4921 CHEAT stage-clear flag
+f=4922 C000 bit4=1
+f=4923 ROUND 15 type=0 id=2
+f=4996 TYPE 3
+f=4996 C000 bit4=0
+f=5188 C000 bit4=1
+f=5190 ROUND 16 type=3 id=9
+f=5263 TYPE 0
+f=5263 C000 bit4=0
+f=5323 DONE

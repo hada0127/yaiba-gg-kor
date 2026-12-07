@@ -1,0 +1,25 @@
+f=1902 ROUND 12 type=0 id=1
+f=1902 TYPE 0
+f=1902 C000 bit4=0
+f=2432 rescue
+f=2444 rescue
+f=2548 stuck mode 1
+f=2706 stuck mode 2
+f=3222 rescue
+f=3326 stuck mode 3
+f=3484 stuck mode 4
+f=4080 rescue
+f=4092 rescue
+f=4196 stuck mode 5
+f=4354 stuck mode 0
+f=4870 rescue
+f=4901 CHEAT stage-clear flag
+f=4902 ROUND 13 type=0 id=1
+f=4902 C000 bit4=1
+f=4975 TYPE 3
+f=4975 C000 bit4=0
+f=5181 C000 bit4=1
+f=5183 ROUND 14 type=3 id=8
+f=5256 TYPE 0
+f=5256 C000 bit4=0
+f=5302 DONE

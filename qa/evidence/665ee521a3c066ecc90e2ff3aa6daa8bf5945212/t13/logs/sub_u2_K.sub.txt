@@ -1,0 +1,70 @@
+f=1 t=- ROUND 0
+f=1 t=- C1E2 -1->0
+f=1 t=- HP 0
+f=458 t=- SCRIPT 00
+f=496 t=- C1E2 0->1
+f=1015 t=- SCRIPT 31
+f=1939 t=- SCRIPT 31
+f=2127 t=- ROUND 35
+f=2127 t=- HP 6
+f=2150 t=0 ALIGN
+f=2150 t=0 RNG site 656b r=41
+f=2150 t=0 SCRIPT 0c
+f=2151 t=1 C1E2 1->0
+f=2211 t=61 TEXT id=79
+f=2247 t=97 TEXT id=7a
+f=2282 t=132 C1E2 0->1
+f=2283 t=133 TEXT id=7b
+f=2323 t=173 RNG site 645e r=4
+f=2363 t=213 RNG site 645e r=74
+f=2403 t=253 RNG site 645e r=93
+f=2443 t=293 RNG site 645e r=14
+f=2483 t=333 RNG site 645e r=85
+f=2523 t=373 RNG site 645e r=108
+f=2563 t=413 RNG site 6444 r=73
+f=2564 t=414 C1E2 1->2
+f=2571 t=421 TEXT id=7c
+f=2571 t=421 SCRIPT 0d
+f=2572 t=422 C1E2 2->6
+f=2820 t=670 C1E2 6->3
+f=2822 t=672 C1E2 3->1
+f=2823 t=673 TEXT id=81
+f=2823 t=673 RNG site 6543 r=121
+f=2903 t=753 TEXT id=7b
+f=2907 t=757 TEXT id=7b
+f=2927 t=777 RNG site 645e r=57
+f=2967 t=817 RNG site 645e r=123
+f=3007 t=857 RNG site 645e r=115
+f=3047 t=897 RNG site 645e r=63
+f=3087 t=937 RNG site 645e r=101
+f=3127 t=977 RNG site 645e r=66
+f=3167 t=1017 RNG site 6444 r=36
+f=3168 t=1018 C1E2 1->2
+f=3175 t=1025 TEXT id=7d
+f=3175 t=1025 SCRIPT 0d
+f=3176 t=1026 C1E2 2->6
+f=3422 t=1272 C1E2 6->3
+f=3424 t=1274 C1E2 3->1
+f=3425 t=1275 TEXT id=82
+f=3426 t=1276 RNG site 6543 r=57
+f=3505 t=1355 TEXT id=7b
+f=3509 t=1359 TEXT id=7b
+f=3529 t=1379 RNG site 645e r=22
+f=3569 t=1419 RNG site 645e r=16
+f=3609 t=1459 RNG site 645e r=84
+f=3649 t=1499 RNG site 645e r=3
+f=3689 t=1539 RNG site 645e r=86
+f=3729 t=1579 RNG site 645e r=50
+f=3769 t=1619 RNG site 6444 r=110
+f=3770 t=1620 C1E2 1->2
+f=3777 t=1627 TEXT id=7e
+f=3778 t=1628 SCRIPT 0d
+f=3779 t=1629 C1E2 2->6
+f=4024 t=1874 C1E2 6->3
+f=4026 t=1876 C1E2 3->1
+f=4027 t=1877 TEXT id=83
+f=4070 t=1920 ROUND 36
+f=4164 t=2014 SCRIPT 2a
+f=4221 t=2071 TEXT id=66
+f=5000 t=2850 MAXF
+f=5001 t=2851 MAXF

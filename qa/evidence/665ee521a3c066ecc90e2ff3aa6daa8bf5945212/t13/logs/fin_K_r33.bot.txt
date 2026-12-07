@@ -1,0 +1,29 @@
+f=2112 ROUND 33 type=0 id=11
+f=2112 TYPE 0
+f=2112 C000 bit4=0
+f=2378 stuck mode 1
+f=2597 stuck mode 2
+f=2697 stuck mode 3
+f=3300 stuck mode 4
+f=3998 stuck mode 5
+f=4140 stuck mode 0
+f=4240 stuck mode 1
+f=4340 stuck mode 2
+f=4440 stuck mode 3
+f=5043 stuck mode 4
+f=5111 CHEAT stage-clear flag
+f=5112 C000 bit4=1
+f=5113 ROUND 34 type=0 id=11
+f=5186 TYPE 3
+f=5186 C000 bit4=0
+f=5255 TEXT id=5d
+f=5257 TEXTEND
+f=5283 TEXT id=5e
+f=5293 TEXTEND
+f=5319 TEXT id=5f
+f=5330 TEXTEND
+f=5353 TEXT id=60
+f=5367 TEXTEND
+f=5390 TEXT id=61
+f=5403 TEXTEND
+f=5513 DONE

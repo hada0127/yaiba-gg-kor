@@ -1,0 +1,8 @@
+f=1932 ROUND 15 type=3 id=9
+f=1932 TYPE 3
+f=1932 C000 bit4=0
+f=2120 C000 bit4=1
+f=2122 ROUND 16 type=3 id=9
+f=2195 TYPE 0
+f=2195 C000 bit4=0
+f=2522 DONE

@@ -1,0 +1,13 @@
+f=2002 ROUND 22 type=0 id=6
+f=2002 TYPE 0
+f=2002 C000 bit4=0
+f=2134 stuck mode 1
+f=3143 C000 bit4=1
+f=3146 ROUND 23 type=0 id=6
+f=3219 TYPE 3
+f=3219 C000 bit4=0
+f=3427 C000 bit4=1
+f=3429 ROUND 24 type=3 id=13
+f=3502 TYPE 0
+f=3502 C000 bit4=0
+f=3546 DONE

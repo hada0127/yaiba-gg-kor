@@ -1,0 +1,66 @@
+f=458 SCRIPT 00
+f=1015 SCRIPT 31
+f=1869 SCRIPT 31
+f=2062 ROUND 28 type=1 id=2
+f=2062 TYPE 1
+f=2062 C000 bit4=0
+f=2080 SCRIPT 06
+f=2158 TEXT id=35
+f=2162 TEXTEND
+f=2186 TEXT id=36
+f=2193 stuck mode 1
+f=2194 TEXTEND
+f=2218 TEXT id=37
+f=2222 TEXTEND
+f=2238 TEXT id=38
+f=2242 TEXTEND
+f=2262 SCRIPT 07
+f=2293 stuck mode 2
+f=2393 stuck mode 3
+f=2493 stuck mode 4
+f=2593 stuck mode 5
+f=2693 stuck mode 0
+f=2793 stuck mode 1
+f=2893 stuck mode 2
+f=2993 stuck mode 3
+f=3093 stuck mode 4
+f=3193 stuck mode 5
+f=3293 stuck mode 0
+f=3393 stuck mode 1
+f=3493 stuck mode 2
+f=3593 stuck mode 3
+f=3693 stuck mode 4
+f=3793 stuck mode 5
+f=3893 stuck mode 0
+f=3993 stuck mode 1
+f=4093 stuck mode 2
+f=4193 stuck mode 3
+f=4293 stuck mode 4
+f=4393 stuck mode 5
+f=4493 stuck mode 0
+f=4593 stuck mode 1
+f=4693 stuck mode 2
+f=4793 stuck mode 3
+f=4893 stuck mode 4
+f=4993 stuck mode 5
+f=5093 stuck mode 0
+f=5193 stuck mode 1
+f=5293 stuck mode 2
+f=5393 stuck mode 3
+f=5493 stuck mode 4
+f=5593 stuck mode 5
+f=5693 stuck mode 0
+f=5793 stuck mode 1
+f=5893 stuck mode 2
+f=5993 stuck mode 3
+f=6093 stuck mode 4
+f=6193 stuck mode 5
+f=6293 stuck mode 0
+f=6393 stuck mode 1
+f=6493 stuck mode 2
+f=6593 stuck mode 3
+f=6693 stuck mode 4
+f=6793 stuck mode 5
+f=6893 stuck mode 0
+f=6993 stuck mode 1
+f=7000 MAXF

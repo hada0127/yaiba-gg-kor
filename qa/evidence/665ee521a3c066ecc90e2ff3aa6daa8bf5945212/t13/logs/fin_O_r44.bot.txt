@@ -1,0 +1,26 @@
+f=2222 ROUND 44 type=3 id=22
+f=2222 TYPE 3
+f=2222 C000 bit4=0
+f=2296 TEXT id=db
+f=2306 TEXTEND
+f=2332 TEXT id=dc
+f=2342 TEXTEND
+f=2368 TEXT id=dd
+f=2378 TEXTEND
+f=2404 TEXT id=de
+f=2414 TEXTEND
+f=2440 TEXT id=df
+f=2450 TEXTEND
+f=2476 TEXT id=e0
+f=2486 TEXTEND
+f=2511 C000 bit4=1
+f=2513 ROUND 45 type=3 id=22
+f=2586 TYPE 0
+f=2586 C000 bit4=0
+f=2726 stuck mode 1
+f=2854 rescue
+f=2866 rescue
+f=2878 rescue
+f=2890 rescue
+f=2902 rescue
+f=2913 DONE

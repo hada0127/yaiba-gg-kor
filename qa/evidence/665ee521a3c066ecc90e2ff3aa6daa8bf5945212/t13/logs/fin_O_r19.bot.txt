@@ -1,0 +1,8 @@
+f=1972 ROUND 19 type=3 id=11
+f=1972 TYPE 3
+f=1972 C000 bit4=0
+f=2224 C000 bit4=1
+f=2226 ROUND 20 type=3 id=11
+f=2299 TYPE 0
+f=2299 C000 bit4=0
+f=2626 DONE

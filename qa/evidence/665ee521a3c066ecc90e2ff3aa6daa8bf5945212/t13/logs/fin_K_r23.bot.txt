@@ -1,0 +1,8 @@
+f=2012 ROUND 23 type=3 id=13
+f=2012 TYPE 3
+f=2012 C000 bit4=0
+f=2216 C000 bit4=1
+f=2218 ROUND 24 type=3 id=13
+f=2291 TYPE 0
+f=2291 C000 bit4=0
+f=2618 DONE

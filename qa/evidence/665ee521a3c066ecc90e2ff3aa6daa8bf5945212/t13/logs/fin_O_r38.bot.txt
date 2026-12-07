@@ -1,0 +1,30 @@
+f=2162 ROUND 38 type=0 id=12
+f=2162 TYPE 0
+f=2162 C000 bit4=0
+f=2286 stuck mode 1
+f=2520 stuck mode 2
+f=2620 stuck mode 3
+f=2878 stuck mode 4
+f=3040 stuck mode 5
+f=3140 stuck mode 0
+f=3240 stuck mode 1
+f=3340 stuck mode 2
+f=3440 stuck mode 3
+f=3602 stuck mode 4
+f=3796 stuck mode 5
+f=4026 stuck mode 0
+f=4126 stuck mode 1
+f=4226 stuck mode 2
+f=4326 stuck mode 3
+f=4574 stuck mode 4
+f=4740 stuck mode 5
+f=4840 stuck mode 0
+f=4940 stuck mode 1
+f=5040 stuck mode 2
+f=5140 stuck mode 3
+f=5161 CHEAT stage-clear flag
+f=5162 ROUND 39 type=0 id=12
+f=5162 C000 bit4=1
+f=5235 C000 bit4=0
+f=5485 stuck mode 1
+f=5562 DONE

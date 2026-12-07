@@ -1,0 +1,37 @@
+f=2172 ROUND 39 type=0 id=13
+f=2172 TYPE 0
+f=2172 C000 bit4=0
+f=2302 stuck mode 1
+f=2528 stuck mode 2
+f=2628 stuck mode 3
+f=3301 stuck mode 4
+f=3651 stuck mode 5
+f=3837 stuck mode 0
+f=3937 stuck mode 1
+f=4037 stuck mode 2
+f=4137 stuck mode 3
+f=4701 stuck mode 4
+f=5051 stuck mode 5
+f=5151 stuck mode 0
+f=5171 CHEAT stage-clear flag
+f=5172 C000 bit4=1
+f=5173 ROUND 40 type=0 id=13
+f=5246 TYPE 3
+f=5246 C000 bit4=0
+f=5298 TEXT id=ca
+f=5306 TEXTEND
+f=5332 TEXT id=cb
+f=5343 TEXTEND
+f=5368 TEXT id=cc
+f=5379 TEXTEND
+f=5404 TEXT id=cd
+f=5415 TEXTEND
+f=5440 TEXT id=ce
+f=5451 TEXTEND
+f=5474 TEXT id=cf
+f=5487 TEXTEND
+f=5512 TEXT id=d0
+f=5523 TEXTEND
+f=5548 TEXT id=d1
+f=5559 TEXTEND
+f=5573 DONE
