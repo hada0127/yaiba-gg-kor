@@ -17,6 +17,8 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import font
+import sheet
 from bdf import inked_codepoints
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,7 +26,7 @@ CSV_DEFAULT = ROOT / "data" / "script.csv"
 CHARMAP = ROOT / "data" / "charmap.json"
 GLOSSARY = ROOT / "data" / "glossary.json"
 FONT_DIALOGUE = ROOT / "reference" / "fonts" / "Galmuri11-Condensed.bdf"
-FONT_STAFF = ROOT / "reference" / "fonts" / "Galmuri7.bdf"
+FONT_STAFF = ROOT / "reference" / "fonts" / sheet.STAFF_FONT  # authored 8x8 bitmaps, as tools/sheet.py
 
 NEWLINE = "\\n"
 MAX_CELLS = 14
@@ -66,7 +68,7 @@ def load_context(glossary_path=GLOSSARY):
     return {
         "ascii": ascii_codes,
         "font_dialogue": inked_codepoints(FONT_DIALOGUE),
-        "font_staff": inked_codepoints(FONT_STAFF),
+        "font_staff": FONT_STAFF,
         "glossary": glossary,
     }
 
@@ -114,14 +116,17 @@ def check_font_text(row, kind, cells, ctx):
     errs = []
     if len(ko) > cells:
         errs.append(("font-text-width", f"{len(ko)} cells > map width {cells}"))
-    font, name = (ctx["font_dialogue"], "Galmuri11-Condensed") if kind == "card" else (ctx["font_staff"], "Galmuri7")
-    for ch in sorted(set(ko)):
-        if ch == " ":
-            continue
-        if not is_hangul(ch):
-            errs.append(("font-text-chars", f"{ch!r} (Hangul and space only)"))
-        elif ord(ch) not in font:
-            errs.append(("missing-glyph", f"{ch!r} not in {name}"))
+    syllables = sorted(ch for ch in set(ko) if is_hangul(ch))
+    errs += [("font-text-chars", f"{ch!r} (Hangul and space only)")
+             for ch in sorted(set(ko)) if ch != " " and not is_hangul(ch)]
+    if kind == "card":
+        errs += [("missing-glyph", f"{ch!r} not in Galmuri11-Condensed")
+                 for ch in syllables if ord(ch) not in ctx["font_dialogue"]]
+    else:
+        try:
+            font.read_8x8(ctx["font_staff"], syllables)
+        except ValueError as e:
+            errs.append(("missing-glyph", str(e)))
     return errs
 
 

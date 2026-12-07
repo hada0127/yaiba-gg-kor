@@ -164,7 +164,12 @@ check("bank 0x1F text of exactly 15,934 B fits",
       len(build.pack_text([{"ko": "A" * 15933, "ptr_ids": all_ids}], [])[0]) == 15934)
 raises("bank 0x1F text over 15,934 B", build.pack_text, [{"ko": "A" * 15934, "ptr_ids": all_ids}], [],
        match="bank 0x1F text 15935 B > 15934 B")
+no_layer = T / "gfx_no_layer"   # every target has layers now: drop one in a copy
+shutil.copytree(build.gfx.GFX_DIR, no_layer)
+(no_layer / "map_title.ko.png").unlink()
+real_gfx_dir, build.gfx.GFX_DIR = build.gfx.GFX_DIR, no_layer
 fails("graphics target without layer (release)", "gfx targets without layer", beta=False)
+build.gfx.GFX_DIR = real_gfx_dir
 
 catalog = T / "catalog.csv"
 text = build.gfx.CATALOG.read_text(encoding="utf-8")
