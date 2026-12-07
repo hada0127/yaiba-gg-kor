@@ -117,7 +117,7 @@ F1-F4, F6-F7 need Hangul tiles that exist when the map is drawn (no renderer). S
 
 ### Pixel assets
 
-See `data/gfx_catalog.csv` (14 rows): target 7 (title 剣勇伝説, title ヤイバ balls, 第, 話, 再挑戦!, map 日本国宝伝説, map compass 北東南西), excluded 4 (YAIBA logo, GAME OVER, digits, SEGA), unresolved 3 (orb kanji: intro sword orbs, さいごのせんたく orbs x2).
+Historical (T1 snapshot; current catalog: 15 rows = target 11, excluded 4, unresolved 0 after the G-scope decision and TG). See `data/gfx_catalog.csv` (then 14 rows): target 7 (title 剣勇伝説, title ヤイバ balls, 第, 話, 再挑戦!, map 日本国宝伝説, map compass 北東南西), excluded 4 (YAIBA logo, GAME OVER, digits, SEGA), unresolved 3 (orb kanji: intro sword orbs, さいごのせんたく orbs x2).
 
 Proposed G-scope for the 3 unresolved orb rows: **target** if decision #1 is read literally (kanji -> Korean), otherwise **excluded** as diegetic emblems (each orb is a 24x24 sprite with one kanji: 火/氷/雷/金/水/..., same motif as the manga). Recommendation: target only intro + choice screen orbs if TG-PoC shows a one-syllable Hangul fits 16x16 inside the orb; else excluded with that reason.
 
@@ -229,7 +229,7 @@ The build's full-diff step (step 10) additionally proves no other byte of bank 1
   no slot tile 0xC8-0xCB in those frames. Card subtitles are present f1809-1964 / 1919-2074 / 2099-2257 / 2179-2342
   and the first text of the scene starts 44-45 frames after they leave; F6 f4237-4465, F7 f7195-7423 (original
   4238-4466 / 7196-7424), after the last dialogue of script 30 ends at f4052. Sheet budget raised to 55 in `tools/lint.py` and `tools/sheet.py`.
-  Evidence: `qa/evidence/54af679ecaab663b0d56b938311b92af4f00ac46/index.json`.
+  Evidence: `qa/evidence/54af679ecaab663b0d56b938311b92af4f00ac46/font_sheet.json` (named `index.json` before T11 B4).
 
 ## D5 뱅크 의존 확인 (2026-12-07)
 
@@ -319,5 +319,5 @@ tools/ghidra/disasm.sh "original/Kenyuu Densetsu Yaiba (Japan).gg" 0x6dda 0x6dda
 `python3 tools/qa/dump_all_strings.py --rom output/yaiba-kor.gg` (exit 0): 타이틀 Start → script 18 첫 대사(f1656)에서 세이브스테이트를 잡고,
 id 0~224 마다 그 상태로 되돌려 렌더러 진입 `0x6dda` 에서 A 에 id 를 넣어 그린다(속도는 장면 값 `05`, 문자열 끝 + 2프레임에 캡처).
 창 워드 56개와 슬롯 타일을 제품 ROM 의 뱅크 0x1F 문자열·뱅크 0x1D 글리프로 계산한 기대값과 대조: **225/225 OK**, 줄 넘침·3번째 줄 0.
-스크린샷 `qa/evidence/40ead2aa2982259bdabe5b5e9d40ab63afac3ced/sid_<sid>_id<id>.png`(커밋 안 함), 판정 `index.json`. 225장 전부 눈으로도 봤고 깨진 글자·잘린 줄 없음
+스크린샷 `qa/evidence/40ead2aa2982259bdabe5b5e9d40ab63afac3ced/sid_<sid>_id<id>.png`(커밋 안 함), 판정 `strings.json`(T11 B4 이전 이름 `index.json`). 225장 전부 눈으로도 봤고 깨진 글자·잘린 줄 없음
 (1번 줄 위 2px 는 창 테두리 — C1 설계대로).

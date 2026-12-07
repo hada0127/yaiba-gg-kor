@@ -37,6 +37,10 @@ ASCII_TILE_BASE = 0x35  # font tile = code + 0x35
 # T1 C2: font tiles overwritten while dialogue is shown, per scene script.
 BANNED_TILES = {"0b": (0x63, 0x8F), "0c": (0x74, 0x82), "10": (0x6C, 0x8C),
                 "2d": (0x75, 0x94), "30": (0x75, 0x94)}
+# Code-driven strings (scene "code <caller> ...") with a known consumer scene: code 6403 (ids 7c-7e)
+# runs in the ROUND 34/35 sub-game, scripts 0c -> 0e (docs/success.md G1 flow c34, docs/text-engine.md D5).
+# Other callers have no recorded consumer scene; their ASCII is not scene-checked (counted in an info line).
+CODE_SCENES = {"6403": ("0c", "0e")}
 FULLWIDTH = {"?": "？", "!": "！", **{str(d): chr(0xFF10 + d) for d in range(10)}}
 HH_TOKEN = re.compile(r"<[0-9A-Fa-f]{2}>")
 HEX_ADDRESS = re.compile(r"0[xX][0-9A-Fa-f]|\$[0-9A-Fa-f]")
@@ -73,9 +77,18 @@ def load_context(glossary_path=GLOSSARY):
     }
 
 
-def scene_key(scene):
+def scene_keys(scene):
+    """Consumer scene scripts of a row: `script XX`, or CODE_SCENES for a known code caller."""
     parts = scene.split()
-    return parts[1] if len(parts) == 2 and parts[0] == "script" else None
+    if len(parts) == 2 and parts[0] == "script":
+        return (parts[1],)
+    if len(parts) >= 2 and parts[0] == "code":
+        return CODE_SCENES.get(parts[1], ())
+    return ()
+
+
+def unknown_scene(row):
+    return row["scene"].startswith("code ") and not scene_keys(row["scene"])
 
 
 def check_dialogue(row, ctx):
@@ -93,7 +106,7 @@ def check_dialogue(row, ctx):
         errs.append(("hh-token", f"{tok} must not appear in ko"))
     for tok in HEX_ADDRESS.findall(ko):
         errs.append(("hex-address", f"address-like token {tok!r}"))
-    banned = BANNED_TILES.get(scene_key(row["scene"]))
+    banned = [BANNED_TILES[k] for k in scene_keys(row["scene"]) if k in BANNED_TILES]
     for ch in sorted(set(HH_TOKEN.sub("", ko.replace(NEWLINE, "")))):
         if is_kana_kanji(ch):
             errs.append(("kana-kanji", repr(ch)))
@@ -102,7 +115,7 @@ def check_dialogue(row, ctx):
                 errs.append(("missing-glyph", f"{ch!r} not in Galmuri11-Condensed"))
         elif ch in ctx["ascii"]:
             tile = ctx["ascii"][ch] + ASCII_TILE_BASE
-            if banned and banned[0] <= tile <= banned[1]:
+            if any(lo <= tile <= hi for lo, hi in banned):
                 fix = f"use {FULLWIDTH[ch]!r}" if ch in FULLWIDTH else "rephrase (no full-width form)"
                 errs.append(("scene-banned-ascii",
                              f"{ch!r} (tile 0x{tile:02X}) is overwritten in {row['scene']}; {fix}"))
@@ -167,6 +180,9 @@ def lint(rows, ctx, dev=False):
     infos.append(f"info dialogue-glyphs: {len(glyphs)}/{GLYPH_LIMIT} distinct 2-byte glyphs")
     if len(glyphs) > GLYPH_LIMIT:
         errors.append(f"sid:- glyph-budget: {len(glyphs)} glyphs > {GLYPH_LIMIT}")
+    unchecked = sum(1 for row in rows if unknown_scene(row))
+    if unchecked:
+        infos.append(f"info scene-unknown: {unchecked} code-driven rows without a recorded consumer scene (ASCII not scene-checked)")
     if dev and empty:
         infos.append(f"info ko-empty: {empty} rows skipped (--dev)")
     return errors, infos

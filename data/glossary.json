@@ -242,7 +242,7 @@
   "ko": "지저 / 지상인",
   "kind": "term",
   "status": "unverified",
-  "source": "뜻풀이 번역; 카드 제목도 지저제국으로 통일"
+  "source": "뜻풀이 번역; 카드 제목도 지저 제국(띄어 씀)으로 통일"
  },
  {
   "jp": "ジュウリョクそうち",
@@ -385,13 +385,6 @@
   "source": "구슬 한자 한 음절 음독"
  },
  {
-  "jp": "木",
-  "ko": "목",
-  "kind": "gfx",
-  "status": "unverified",
-  "source": "구슬 한자 한 음절 음독(원본 글자 미확인)"
- },
- {
   "jp": "雷",
   "ko": "뇌",
   "kind": "gfx",
@@ -413,11 +406,18 @@
   "source": "구슬 한자 한 음절 음독"
  },
  {
-  "jp": "竜",
-  "ko": "용",
+  "jp": "大",
+  "ko": "대",
   "kind": "gfx",
   "status": "unverified",
-  "source": "구슬 한자 한 음절 음독(원본 글자 미확인)"
+  "source": "구슬 한자 한 음절 음독(인트로 구슬, data/gfx_catalog.csv intro_orbs)"
+ },
+ {
+  "jp": "闇",
+  "ko": "암",
+  "kind": "gfx",
+  "status": "unverified",
+  "source": "구슬 한자 한 음절 음독(인트로 구슬, data/gfx_catalog.csv intro_orbs)"
  },
  {
   "jp": "飛",

@@ -20,3 +20,5 @@ original/gfx-frozen/
 qa/evidence/**/*.png
 qa/evidence/**/*.bin
 dist/
+# ROM-derived disassembly dumps stay local; authored summaries live in docs/ (T11 B7)
+qa/evidence/**/dis/

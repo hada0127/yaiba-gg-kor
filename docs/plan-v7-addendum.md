@@ -2,7 +2,7 @@
 
 v6 본문은 그대로 두고, T1(`docs/text-engine.md`, `data/gfx_catalog.csv`, `docs/research.md`)에서 달라진 부분만 고쳐. v6과 이 문서가 부딪히면 이 문서가 우선이야. **이 문서가 명시적으로 바꾸지 않은 v6 조건(특히 §1 완료 조건)은 그대로 유효해.** 바이트 수·타일 수는 T1 실측에서 계산한 값이고 조립·실행으로 확인한 건 아니야(unverified).
 
-**원 요청 대비 추가 범위:** G-scope 결정분(F1~F4, F6~F7, 그래픽 10건) 외 없음. 새 작업은 T1c 하나뿐이고, 메인 체크아웃 단일 작성자 규칙 때문에 넣었어.
+**원 요청 대비 추가 범위:** G-scope 결정분(F1~F4, F6~F7, 그래픽 10건 — 작성 당시 수. 현재 `data/gfx_catalog.csv` 의 target 은 **11행**) 외 없음. 새 작업은 T1c 하나뿐이고, 메인 체크아웃 단일 작성자 규칙 때문에 넣었어.
 
 ## review-v7 대응표
 
@@ -44,7 +44,7 @@ v6 본문은 그대로 두고, T1(`docs/text-engine.md`, `data/gfx_catalog.csv`,
 | 항목 | 맵 크기 | 글자 | 워드 쓰는 법 |
 |---|---|---|---|
 | F1~F4 라운드 카드 | 7×2, 11×2, 7×2, 10×2 | 8×16(Galmuri11-Condensed) | 윗행 = 윗타일, 아랫행 = 아랫타일. 타일 = `0x95` + 순번. 빈 칸은 타일 `0x55`. 팔레트 비트는 원본 워드와 같게 |
-| F6·F7 스태프롤 | 5×1 | 8×8(Galmuri7, OFL) | 타일 = `0xE0` + 순번. 빈 칸은 패딩 타일 순번 51(= `0x113`) |
+| F6·F7 스태프롤 | 5×1 | 8×8(현재 `reference/fonts/staff8x8.txt` 손으로 그린 글리프; Galmuri7 은 당시 계획 — 역사) | 타일 = `0xE0` + 순번. 빈 칸은 패딩 타일 순번 51(= `0x113`) |
 
 - 모든 워드에 **9비트 타일 번호 전체**를 써: 하위 바이트 = 번호 & `0xFF`, 속성 바이트의 비트 0 = 번호의 9번째 비트. 스태프롤은 순번 32부터 `0x100` 을 넘어.
 
@@ -75,7 +75,7 @@ v6 본문은 그대로 두고, T1(`docs/text-engine.md`, `data/gfx_catalog.csv`,
 3. 스트림을 옮긴 경우 1·2를 옮긴 상태에서 다시 해.
 4. 카드 4개와 스태프롤 화면 스크린샷, 스태프롤 영문 크레딧 화면의 원본 대조.
 
-**증거 기록:** `qa/evidence/<rom-sha>/` 에 `font_sheet.vram.bin`, `staff.ram.bin`, `staff.vram.bin` 과 대조 결과, 이전 여부를 `index.json` 에 남겨.
+**증거 기록:** `qa/evidence/<rom-sha>/` 에 `font_sheet.vram.bin`, `staff.ram.bin`, `staff.vram.bin` 과 대조 결과, 이전 여부를 `font_sheet.json`(`tools/qa/sheet_check.py` 전용 보고서, T11 B4 이전 이름 `index.json`)에 남겨.
 
 ## C. 그 밖의 사실 반영
 
@@ -138,7 +138,7 @@ v6 본문은 그대로 두고, T1(`docs/text-engine.md`, `data/gfx_catalog.csv`,
 ## E. 총괄 결정 (2026-12-07)
 
 - D1 수용: 디버그 메뉴(F9, 제외·숨은 기능) 히라가나 깨짐은 수용하고 README에 한 줄 적는다. 별도 로드 장치는 만들지 않는다.
-- D2 수용: 스태프롤 F6·F7은 Galmuri7 8×8로 그린다. T13 인계 때 스크린샷을 사용자에게 같이 보여 준다.
+- D2 수용: 스태프롤 F6·F7은 8×8로 그린다(당시 Galmuri7 — 역사. 현재는 손으로 그린 `reference/fonts/staff8x8.txt`, `tools/sheet.py` STAFF_FONT). T13 인계 때 스크린샷을 사용자에게 같이 보여 준다.
 
 `NEEDS RESEARCH`: 없음.
 

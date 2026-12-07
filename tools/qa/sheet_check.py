@@ -12,8 +12,9 @@ Runs the original and the patched ROM through the same debug-menu entries (Mesen
           0xE0 equals that RAM image (the original ROM shows the same RAM -> VRAM relation).
   shots   screenshots of the four cards and F6/F7; the English DIRECTOR credit screen is pixel-equal
           to the original.
-Run outputs go to temp/qa_sheet/<rom sha1[:8]>/; evidence (bins/pngs git-ignored) and index.json to
-qa/evidence/<rom sha1>/. Exit 1 if any check fails.
+Run outputs go to temp/qa_sheet/<rom sha1[:8]>/; evidence (bins/pngs git-ignored) and the report
+font_sheet.json to qa/evidence/<rom sha1>/ (this tool owns only that file; index.json and strings.json
+belong to others). Exit 1 if any check fails.
 """
 import argparse
 import hashlib
@@ -152,6 +153,14 @@ def same_png(a, b):
         return x.size == y.size and ImageChops.difference(x.convert("RGB"), y.convert("RGB")).getbbox() is None
 
 
+REPORT = "font_sheet.json"
+
+
+def write_report(ev_dir, result):
+    """Write this tool's report; no other evidence file is touched."""
+    (ev_dir / REPORT).write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--rom", required=True)
@@ -223,7 +232,7 @@ def main():
     checks["staff_english_vs_orig"] = {"pass": equal, "files": ["staff_director.png", "staff_director.orig.png"]}
 
     result["pass"] = all(c["pass"] for c in checks.values())
-    (ev_dir / "index.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
+    write_report(ev_dir, result)
     for k, c in checks.items():
         print(f"{'PASS' if c['pass'] else 'FAIL'} {k}")
     print(f"evidence: {ev_dir}")

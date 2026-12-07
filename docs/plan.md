@@ -424,7 +424,7 @@ T6·TG는 G1·T4와 병렬로 돌 수 있어(워크트리가 달라).
 - 보호 내용 검사와 포함된 대상의 검사는 그대로 돌려. 다른 조건도 그대로야.
 
 **QA 증거 형식**
-- `qa/evidence/<rom-sha>/sid_###.png`, `gid_###.png` + `index.json`: 항목 ID, `coverage`(display|route), 도달 방법(실플레이/디버그 메뉴/강제 호출), 글자 속도, 에뮬레이터, 판정.
+- `qa/evidence/<rom-sha>/sid_###.png`, `gid_###.png` + `index.json`(사람이 적는 항목 기록; 도구 보고서는 각자 파일 — `tools/qa/dump_all_strings.py` → `strings.json`, `tools/qa/sheet_check.py` → `font_sheet.json`, 서로 덮어쓰지 않음, T11 B4): 항목 ID, `coverage`(display|route), 도달 방법(실플레이/디버그 메뉴/강제 호출), 글자 속도, 에뮬레이터, 판정.
 - 바뀐 압축 스트림은 `gid_###.vram.bin`(패치 ROM을 돌린 VRAM 덤프)과 대조 결과를 같이 남겨. G2 증거로 갈음한 스트림은 `index.json` 에 근거(같은 해제 루틴·변형)를 적어.
 
 ## 5. 번역 워크플로
