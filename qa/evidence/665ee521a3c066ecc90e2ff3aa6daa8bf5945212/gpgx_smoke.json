@@ -1,0 +1,13 @@
+{
+ "rom_sha1": "665ee521a3c066ecc90e2ff3aa6daa8bf5945212",
+ "emulator": "retroarch 1.22.2 libretro API, core /usr/lib/libretro/genesis_plus_gx_libretro.so, headless ctypes runner tools/qa/retro_run.py (no video/audio device)",
+ "commands": [
+  "python3 tools/qa/retro_run.py temp/qa4/rom.gg --frames 2001 --input temp/poc/inputs/a18.txt --caps 1100,1130,...,2000 --out temp/qa4/retro_a18  (exit 0)",
+  "python3 tools/qa/retro_run.py temp/qa4/rom.gg --frames 2700 --input temp/poc/inputs/b18.txt --caps 2300,2320,2340,2600 --out temp/qa4/retro_b18  (exit 0)",
+  "python3 tools/qa/runcap.py --rom temp/qa4/rom.gg --name Q4_x_a18|Q4_x_b18 --lite --caps ... (Mesen, same inputs, exit 0)"
+ ],
+ "scenes": {"title(검용전설)": "f1100,f1130", "round card 제1화 타도 오니마루": "f1500,f1520,f1560", "first dialogue normal speed": "f1660,f1700,f1950", "first dialogue fast (button tap during print, b18)": "f2300,f2320,f2340,f2600"},
+ "mesen_vs_gpgx_same_frame": "all 12 compared frames have equal size 160x144, 0 pixels differ by more than 40/255 per channel; max channel difference 3 (RGB quantisation) except boot-fade f1500 (9); frames f1520/f1560 differ in only 354 px by 1",
+ "verdict": "PASS",
+ "png": "gpgx/*.png (git-ignored)"
+}

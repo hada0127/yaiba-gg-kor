@@ -184,11 +184,11 @@ def explained(cap, sx, sy, allowed, font_words):
     return any(p in allowed.get(t, ()) for t, p in [(t, p)] + sprite_sources(cap, sx, sy))
 
 
-def screen_problems(o, k, allowed, font_words):
+def screen_problems(o, k, allowed, font_words, skip=frozenset()):
     diff = (o["screen"] != k["screen"]).any(axis=2)
     out = [f"screen pixel (x={sx}, y={sy}) changed outside the allowed pixels"
            for sy, sx in zip(*np.nonzero(diff))
-           if not any(explained(cap, sx, sy, allowed, font_words) for cap in (o, k))]
+           if (sx, sy) not in skip and not any(explained(cap, sx, sy, allowed, font_words) for cap in (o, k))]
     return out, int(diff.sum())
 
 

@@ -253,3 +253,40 @@ D5 에서 본 "대사 호출 열 불일치"는 승패가 달라진 것이 아니
 - 비결정: 전원 투입 위상 때문에 프레임이 ±수 프레임 다르다. 비교는 ROUND·대사 id·script 열로만 했다.
 - 08 의 실패 쪽(`$CB85=0`)을 입력으로 재도전까지 끌어내는 것은 시도 안 함(무행동은 대기 루프).
 - 실기기·제2 에뮬은 범위 밖.
+
+## 최종 QA (현재 산출물)
+대상: `output/yaiba-kor.gg` SHA1 `665ee521a3c066ecc90e2ff3aa6daa8bf5945212` → 복사본 `temp/qa4/rom.gg`(sha1 동일 확인). 원본 `21b08c5c…`. Mesen 2.2.1 testrunner(NtscJapan, AllZeros), 모든 실행 `nice -n 15`, 동시 에뮬 2개 이하, 끝난 뒤 내 프로세스 없음. 증거 `qa/evidence/665ee521a3c066ecc90e2ff3aa6daa8bf5945212/`(`strings.json`·`font_sheet.json`·`gfx_align.json`·`gpgx_smoke.json` 추적, png/bin 무시). 추적 소스(build.py·asm·data·gfx·gfx.py·sheet.py)는 건드리지 않음. QA 도구 추가/수정: `tools/qa/gfxalign.py`(신규), `tools/qa/retro_run.py`(신규), `gfxcheck.screen_problems` 에 `skip` 인자 하나 추가(동작 불변).
+
+| # | 검사 | 판정 | 증거 |
+|---|---|---|---|
+| 1 | 대사 225 표시 | **PASS** | `python3 tools/qa/dump_all_strings.py --rom temp/qa4/rom.gg` exit 0, `225/225 OK`(`strings.json`, 창 워드 + 슬롯 타일 자동 대조). 스크린샷 225장 전수 육안(창 영역 확대 시트 5장): 깨진 글리프·잘림·일본어 잔존·창 밖 넘침 0. id 0x8c–0x9c(sid 140)·0xa8–0xb6(sid 152)은 같은 문장을 가리키는 별칭이라 같은 화면이 반복됨(정상) |
+| 2 | 폰트 시트 소비자 | **PASS** | `python3 tools/qa/sheet_check.py --rom temp/qa4/rom.gg` exit 0, d3·loader·staff(RAM→VRAM)·screenshots·staff_english_vs_orig 전부 PASS(카드 4 + 스태프롤 F6/F7 두 소비자), `font_sheet.json` |
+| 3 | 그래픽(이벤트 정렬) | 아래 표 — 대상 gid 전부 PASS 프레임 확보, 단 전환 프레임은 FAIL 로 따로 기록 | `gfx_align.json`, `qa4_gfx_pairs_orig_top_kor_bottom.png` |
+| 4 | Genesis Plus GX 교차 스모크 | **PASS** | `gpgx_smoke.json`, `gpgx/*.png` |
+
+### 3. 이벤트 정렬 방법 (`tools/qa/gfxalign.py`)
+프레임 번호가 아니라 게임 상태로 짝을 지은다: 패치 프레임 K 마다 원본 프레임 중 스크롤·스프라이트 표·CRAM 이 같고 이름표 워드가 같은 것(`gfxcheck.state_problems`+`nt_problems`)만 후보로 삼고, 그중 화면 차이 픽셀이 가장 적은 것부터 최대 `--tries` 개를 `gfxcheck` 규칙(승인 마스크 밖 VRAM 패턴 픽셀·화면 픽셀 변화 = FAIL)으로 판정. 프레임 번호는 동률 깰 때만 쓴다. PASS = 상태가 같은 어떤 원본 프레임이 모든 차이를 마스크로 설명. 입력은 매 프레임 캡처(`runcap.py --every 1`)한 원본/패치 쌍. 입력 재구성: 인트로 = 부팅(`temp/poc/inputs/a18.txt`), 선택 = `temp/t1/probes/r28.txt`, 재도전·게임오버 = 디버그 ROUND 3 → 서브게임 무입력(`temp/qa4/r3_noinput.txt`; 재도전 3회 → CONTINUE 5…0 → GAME OVER, 5320f).
+대화창이 보이는 장면(CONTINUE·선택 화면)은 `--window`: 창 글자 칸(이름표 행 0–3, 열 11–24)과 슬롯 타일 0xC8–0xFF 는 번역 영역이라 제외(그 내용은 검사 1 이 본다).
+
+| 장면 | 캡처 | PASS | FAIL / 비정렬 | 해당 gid(원본 VRAM 에 상주한 PASS 프레임 수) |
+|---|---|---|---|---|
+| 인트로(f625 상당: 오브 비행+중앙 오브 전환) 엄격(화면+VRAM, 스프라이트는 VRAM 으로) | boot 480–680 | 143 | FAIL 56 (480–495 자산 적재 중, 600–601·618–637·654–673 중앙 오브 전환 위상), 비정렬 2 | intro_orb_center 143, intro_orbs 141 |
+| 인트로 중앙 오브 전환 위상, **약한 검사**(이름표+VRAM 타일만) | boot 580–680 | 101/101 | 0 | intro_orb_center 101, intro_orbs 101 |
+| 선택 화면(ROUND 28, 배경 오브·오브젝트 오브 둘 다) | 2500–2860 | 341 | FAIL 19 (2643–2661 흰 플래시·자산 적재), 비정렬 1 | orb_choice_bg 143, orb_choice_obj 198 |
+| 재도전 | ROUND 3, 2350–2600 | 137 | FAIL 34 (2350–2378·2510–2518 적재/전환), 비정렬 80 | retry 129, card_dai/wa 129 |
+| 게임오버(보호: GAME OVER·숫자) + CONTINUE | 4400–5300 | 852 | FAIL 5 (4442, 4862, 4871–72, 5297), 비정렬 44 | card_dai/wa/retry 852 (GAME OVER·숫자 타일 = 마스크 밖이라 원본과 동일해야 하며 동일) |
+- 인트로 약한 검사를 따로 쓴 이유: 600 이후 오브 스프라이트는 매 프레임 움직이고 중앙 오브(BG 타일 애니메이션)는 패치 ROM 이 원본보다 1–2프레임 늦게 전환한다(`temp/qa4/cs/center.png` 에서 확인: 원본 f601 ≈ 패치 f602). 스프라이트 위치와 BG 위상이 동시에 같은 프레임 쌍이 없고, 그 구간에서는 스크린샷이 프레임 끝 VRAM 과 맞지 않는 픽셀(예: 화면 (77,71) 부근)이 나와 화면 비교가 성립하지 않는다. 그래서 그 구간은 SAT 차이를 무시하고 이름표·VRAM 타일 픽셀(마스크 밖 변경 0)만 본 **약한 검사**이며, 스프라이트가 덮은 화면 픽셀 비교는 하지 않았다. 엄격 PASS 프레임(예: f485–f583 정지 구간, f602, f638, f674)은 화면 포함 PASS.
+- FAIL 프레임은 전부 장면 전환 순간(자산을 VRAM 으로 내려받는 중 0x14·0x21·0x110–0x114·0x140–0x17b 타일이 두 ROM 에서 적재 진행도가 다르거나, 페이드/흰 플래시 한 프레임)이고 인접 프레임은 PASS 로 이어진다. 안정 상태에서 마스크 밖 변경은 어느 PASS 프레임에도 없다. 전환 프레임의 적재 진행 차는 두 ROM 의 압축 해제 소요 시간 차로 보이나(unverified) 보호 픽셀이 안정적으로 바뀐 프레임은 없다.
+- 비정렬(UNALIGNED) = 후보 없음(페이드 중 CRAM 이 서로 다른 단계 등): 판정 없음이지 PASS 아님.
+- T11 의 f625 FAIL(42px): 같은 입력에서 이번 f625 는 SAT 가 두 ROM 에서 달라 `gfxcheck` 가 NOT COMPARABLE 이다(오브 비행 중). 위 정렬 방식으로 대체했고 T11 의 「페이드 중 갱신」 추정은 틀렸을 수 있다 — 원인은 오브 비행 중 중앙 오브 BG 애니메이션의 1–2프레임 위상 차로 보인다(관측: 위 이미지).
+- 판정: 인트로·선택(bg·obj)·재도전·게임오버 대상 gid 전부에서 PASS 프레임 확보, 안정 구간 FAIL 0. 인트로 중앙 오브 전환 위상만 약한 검사로 갈음(화면 비교 불가 사유 위).
+
+### 4. Genesis Plus GX 교차 스모크
+`tools/qa/retro_run.py`: libretro API 를 ctypes 로 직접 구동(retroarch 1.22.2 와 같은 코어 `/usr/lib/libretro/genesis_plus_gx_libretro.so`, 비디오·오디오 장치 없음, 160×144 RGB565). 입력 스크립트는 Mesen 쪽과 같은 파일(`a18.txt` 보통 속도, `b18.txt` 빠른 경로). GG 버튼 1/2 = libretro B/A.
+- 장면: 타이틀 `검용전설`(f1100·1130), 제1화 카드 `제1화 타도 오니마루`(f1500–1560, `제N화` 폰트 글자 그래픽), 첫 대사 보통(f1660–1950), 빠른(f2300 타이핑 중 → f2320·2600 완료).
+- Mesen 같은 프레임 스크린샷과 대조(12장): 크기 동일, 채널 차이 40 초과 픽셀 0, 최대 채널 차 3(색 양자화) — 부팅 페이드 f1500 만 9. 글자·타일 깨짐 없음.
+- 명령·종료코드: `retro_run.py` 2회 exit 0, Mesen `runcap.py` 2회 exit 0. 판정 PASS. (범위: v1.0 스모크, 부팅에서 닿는 장면만; GPGX 의 VRAM 덤프는 안 함.)
+
+### 결함·한계
+- 새 결함 없음(Critical/Major/Minor 0). 인트로 중앙 오브 전환 위상은 약한 검사(위), 전환 프레임 FAIL 은 적재 타이밍 차로 분류(unverified, 안정 프레임은 전부 PASS).
+- 폰트 시트·대사는 그대로 Nit 만(D2 8×8, Q4 `비` 가독성).

@@ -1,0 +1,463 @@
+{
+ "rom_sha1": "665ee521a3c066ecc90e2ff3aa6daa8bf5945212",
+ "orig_sha1": "21b08c5c4b086e169d5f780cafc22c041e19807b",
+ "emulator": "Mesen 2.2.1 --testrunner (NtscJapan)",
+ "command": "python3 tools/qa/sheet_check.py --rom temp/qa4/rom.gg",
+ "relocated": false,
+ "sheet_stream": "0x18962 in place",
+ "checks": {
+  "d3.orig.card1": {
+   "pass": true,
+   "present": {
+    "F195": [
+     [
+      1809,
+      1964
+     ]
+    ]
+   },
+   "text_spans": [
+    [
+     2008,
+     2054
+    ],
+    [
+     2112,
+     2144
+    ],
+    [
+     2202,
+     2234
+    ],
+    [
+     2292,
+     2324
+    ],
+    [
+     2382,
+     2414
+    ],
+    [
+     2470,
+     2504
+    ]
+   ],
+   "slot_writes": 0,
+   "conflicts": [],
+   "last_event_frame": 2684
+  },
+  "d3.orig.card2": {
+   "pass": true,
+   "present": {
+    "F196": [
+     [
+      1919,
+      2074
+     ]
+    ]
+   },
+   "text_spans": [
+    [
+     2119,
+     2163
+    ],
+    [
+     2223,
+     2253
+    ],
+    [
+     2313,
+     2343
+    ],
+    [
+     2403,
+     2433
+    ],
+    [
+     2493,
+     2523
+    ],
+    [
+     2583,
+     2613
+    ]
+   ],
+   "slot_writes": 0,
+   "conflicts": [],
+   "last_event_frame": 2703
+  },
+  "d3.orig.card3": {
+   "pass": true,
+   "present": {
+    "F197": [
+     [
+      2099,
+      2257
+     ]
+    ]
+   },
+   "text_spans": [
+    [
+     2302,
+     2344
+    ],
+    [
+     2402,
+     2434
+    ],
+    [
+     2516,
+     2524
+    ],
+    [
+     2582,
+     2614
+    ],
+    [
+     2672,
+     2704
+    ],
+    [
+     2762,
+     2794
+    ]
+   ],
+   "slot_writes": 0,
+   "conflicts": [],
+   "last_event_frame": 2974
+  },
+  "d3.orig.card4": {
+   "pass": true,
+   "present": {
+    "F198": [
+     [
+      2179,
+      2342
+     ]
+    ]
+   },
+   "text_spans": [
+    [
+     2387,
+     2423
+    ],
+    [
+     2483,
+     2513
+    ],
+    [
+     2573,
+     2603
+    ],
+    [
+     2653,
+     2693
+    ],
+    [
+     2745,
+     2783
+    ],
+    [
+     2927,
+     2963
+    ]
+   ],
+   "slot_writes": 0,
+   "conflicts": [],
+   "last_event_frame": 3143
+  },
+  "d3.orig.staff": {
+   "pass": true,
+   "present": {
+    "F199": [
+     [
+      4238,
+      4466
+     ]
+    ],
+    "F200": [
+     [
+      7196,
+      7424
+     ]
+    ]
+   },
+   "text_spans": [
+    [
+     2350,
+     2350
+    ],
+    [
+     2474,
+     2474
+    ],
+    [
+     2598,
+     2598
+    ],
+    [
+     2722,
+     2722
+    ],
+    [
+     2846,
+     2846
+    ],
+    [
+     2970,
+     2970
+    ]
+   ],
+   "slot_writes": 0,
+   "conflicts": [],
+   "last_event_frame": 7425
+  },
+  "d3.patched.card1": {
+   "pass": true,
+   "present": {
+    "F195": [
+     [
+      1809,
+      1964
+     ]
+    ]
+   },
+   "text_spans": [
+    [
+     2008,
+     2055
+    ],
+    [
+     2112,
+     2144
+    ],
+    [
+     2202,
+     2235
+    ],
+    [
+     2292,
+     2324
+    ],
+    [
+     2382,
+     2415
+    ],
+    [
+     2470,
+     2505
+    ]
+   ],
+   "slot_writes": 1024,
+   "conflicts": [],
+   "last_event_frame": 2683
+  },
+  "d3.patched.card2": {
+   "pass": true,
+   "present": {
+    "F196": [
+     [
+      1919,
+      2074
+     ]
+    ]
+   },
+   "text_spans": [
+    [
+     2119,
+     2164
+    ],
+    [
+     2223,
+     2254
+    ],
+    [
+     2313,
+     2344
+    ],
+    [
+     2403,
+     2434
+    ],
+    [
+     2493,
+     2524
+    ],
+    [
+     2583,
+     2614
+    ]
+   ],
+   "slot_writes": 832,
+   "conflicts": [],
+   "last_event_frame": 2704
+  },
+  "d3.patched.card3": {
+   "pass": true,
+   "present": {
+    "F197": [
+     [
+      2099,
+      2257
+     ]
+    ]
+   },
+   "text_spans": [
+    [
+     2302,
+     2345
+    ],
+    [
+     2402,
+     2435
+    ],
+    [
+     2516,
+     2525
+    ],
+    [
+     2582,
+     2614
+    ],
+    [
+     2672,
+     2705
+    ],
+    [
+     2762,
+     2795
+    ]
+   ],
+   "slot_writes": 896,
+   "conflicts": [],
+   "last_event_frame": 2976
+  },
+  "d3.patched.card4": {
+   "pass": true,
+   "present": {
+    "F198": [
+     [
+      2179,
+      2342
+     ]
+    ]
+   },
+   "text_spans": [
+    [
+     2387,
+     2423
+    ],
+    [
+     2483,
+     2514
+    ],
+    [
+     2573,
+     2605
+    ],
+    [
+     2652,
+     2692
+    ],
+    [
+     2700,
+     2739
+    ],
+    [
+     2882,
+     2918
+    ]
+   ],
+   "slot_writes": 960,
+   "conflicts": [],
+   "last_event_frame": 3099
+  },
+  "d3.patched.staff": {
+   "pass": true,
+   "present": {
+    "F199": [
+     [
+      4244,
+      4472
+     ]
+    ],
+    "F200": [
+     [
+      7202,
+      7430
+     ]
+    ]
+   },
+   "text_spans": [
+    [
+     2350,
+     2352
+    ],
+    [
+     2475,
+     2477
+    ],
+    [
+     2600,
+     2602
+    ],
+    [
+     2725,
+     2726
+    ],
+    [
+     2849,
+     2851
+    ],
+    [
+     2974,
+     2976
+    ]
+   ],
+   "slot_writes": 1920,
+   "conflicts": [],
+   "last_event_frame": 7431
+  },
+  "loader.orig": {
+   "pass": true,
+   "loads": 44,
+   "mismatch": []
+  },
+  "loader.patched": {
+   "pass": true,
+   "loads": 44,
+   "mismatch": []
+  },
+  "staff.orig": {
+   "pass": true,
+   "ram_equals_sheet": true,
+   "vram_equals_ram": true,
+   "transform": "identity copy (RAM 0xCA00 -> VRAM 0x1C00, tile 0xE0+)"
+  },
+  "staff.patched": {
+   "pass": true,
+   "ram_equals_sheet": true,
+   "vram_equals_ram": true,
+   "transform": "identity copy (RAM 0xCA00 -> VRAM 0x1C00, tile 0xE0+)"
+  },
+  "screenshots": {
+   "pass": true,
+   "files": {
+    "195": "qa/evidence/665ee521a3c066ecc90e2ff3aa6daa8bf5945212/font_sid_195.png",
+    "196": "qa/evidence/665ee521a3c066ecc90e2ff3aa6daa8bf5945212/font_sid_196.png",
+    "197": "qa/evidence/665ee521a3c066ecc90e2ff3aa6daa8bf5945212/font_sid_197.png",
+    "198": "qa/evidence/665ee521a3c066ecc90e2ff3aa6daa8bf5945212/font_sid_198.png",
+    "199": "qa/evidence/665ee521a3c066ecc90e2ff3aa6daa8bf5945212/font_sid_199.png",
+    "200": "qa/evidence/665ee521a3c066ecc90e2ff3aa6daa8bf5945212/font_sid_200.png"
+   }
+  },
+  "staff_english_vs_orig": {
+   "pass": true,
+   "files": [
+    "staff_director.png",
+    "staff_director.orig.png"
+   ]
+  }
+ },
+ "pass": true
+}
