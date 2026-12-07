@@ -1,0 +1,75 @@
+{
+ "rom_sha1": "5b074f8e7a901458c813a3159f78bc3bc1022313",
+ "tool": "tools/qa/gfxalign.py (gfxcheck rules, event-aligned pairing)",
+ "captures": "original: temp/qa8/Q4_intro_orig, Q4_r28_orig (same original ROM and inputs as 665ee521 final QA); patched: runcap.py --rom temp/qa10/rom.gg --name Q10_intro_kor --frames 680 --input temp/poc/inputs/a18.txt --every 1 --from 480 --to 680 (exit 0); --name Q10_r28_kor --frames 2860 --input temp/t1/probes/r28.txt --every 1 --from 2500 --to 2860 (exit 0); all nice -n 15, one emulator at a time",
+ "note": "intro orb glyph strokes thickened to 2px (구슬 글자 재작업, 2차); exit 1 = transition FAIL frames (tool contract), same frame sets as 315d7546 and 665ee521",
+ "runs": {
+  "intro": {
+   "label": "intro (boot, a18 input) strict screen+VRAM, sprites by VRAM",
+   "command": "python3 tools/qa/gfxalign.py temp/qa8/Q4_intro_orig temp/qa8/Q10_intro_kor --kor-frames 480-680 --sprites-by-vram --tries 8 --json temp/qa10/align_intro.json",
+   "exit": 1,
+   "summary": {
+    "PASS": 143,
+    "FAIL": 56,
+    "UNALIGNED": 2
+   },
+   "pass_frames_per_resident_gid": {
+    "intro_orb_center": 143,
+    "intro_orbs": 141
+   },
+   "fail_frames": [
+    "480-484",
+    "486",
+    "488-495",
+    "600-601",
+    "618-637",
+    "654-673"
+   ],
+   "unaligned_frames": [
+    "496-497"
+   ],
+   "same_frames_as_315d7546": true
+  },
+  "intro_weak": {
+   "label": "intro orb-center animation phase, WEAKER NT+VRAM only",
+   "command": "python3 tools/qa/gfxalign.py temp/qa8/Q4_intro_orig temp/qa8/Q10_intro_kor --kor-frames 580-680 --sprites-by-vram --no-screen --tries 8 --json temp/qa10/align_intro_weak.json",
+   "exit": 0,
+   "summary": {
+    "PASS": 101,
+    "FAIL": 0,
+    "UNALIGNED": 0
+   },
+   "pass_frames_per_resident_gid": {
+    "intro_orb_center": 101,
+    "intro_orbs": 101
+   },
+   "fail_frames": [],
+   "unaligned_frames": [],
+   "same_frames_as_315d7546": true
+  },
+  "r28": {
+   "label": "ROUND 28 choice screen",
+   "command": "python3 tools/qa/gfxalign.py temp/qa8/Q4_r28_orig temp/qa8/Q10_r28_kor --kor-frames 2500-2860 --window --max-offset 150 --tries 6 --json temp/qa10/align_r28.json",
+   "exit": 1,
+   "summary": {
+    "PASS": 341,
+    "FAIL": 19,
+    "UNALIGNED": 1
+   },
+   "pass_frames_per_resident_gid": {
+    "intro_orbs": 341,
+    "orb_choice_bg": 143,
+    "title_kanji": 341,
+    "title_yaiba_kana": 143,
+    "orb_choice_obj": 198
+   },
+   "fail_frames": [
+    "2643-2661"
+   ],
+   "unaligned_frames": [
+    "2662"
+   ],
+   "same_frames_as_315d7546": true
+  }
+ }
+}

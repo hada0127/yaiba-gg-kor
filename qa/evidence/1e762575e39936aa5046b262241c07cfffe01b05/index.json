@@ -1,6 +1,6 @@
 {
  "rom_sha1": "1e762575e39936aa5046b262241c07cfffe01b05",
- "historical": "evidence for the earlier output 1e762575...; the current output is 665ee521... (see docs/qa-report.md)",
+ "historical": "evidence for the earlier output 1e762575...; the output at that time (T11) was 665ee521... (see docs/qa-report.md)",
  "qa_tool_version": "T8 beta QA",
  "qa_tools_revision": "c80087d (T8 report and tools); follow-up Q1/Q2 64b6062",
  "rom_build_revision": null,
