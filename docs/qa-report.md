@@ -3,7 +3,7 @@
 > **역사 기록 (T11 B6):** 이 보고서 §1~§8 과 「QA 후속」의 대상은 **이전 산출물** `1e762575…` 이다. 그 뒤 T11~최종 QA 때(그때의) 산출물은
 > `665ee521a3c066ecc90e2ff3aa6daa8bf5945212`(스태프롤 8×8 손글리프·선택 화면 오브 글자·sid 176 줄바꿈 수정 포함)였고,
 > 아래 판정을 다른 해시에 옮겨 붙이지 않는다. 그 해시의 증거는 「T13 경로 QA」·「최종 QA (`665ee521…` 산출물)」 절과 「T11 그래픽 보호 재검사」에 있다.
-> **갱신 (구슬 글자 재작업):** 구슬 글자 그래픽만 바꾼 산출물은 `315d7546d580ce825ef7d84e117d97a6f3cd4bcf`(1px 획, 그때의 산출물) → `5b074f8e7a901458c813a3159f78bc3bc1022313`(인트로 6구슬 획을 원본 굵기 2px 로, 그때의 산출물) → `2293b8eddd9b9c81250216392475cd0b00f129ea`(중앙 `뇌` 도 2px 획, `빙` 받침 1px 오른쪽, 그때의 산출물). 그 뒤 카드·재도전 제목 글자만 바꾼 산출물은 `662f98cda51512c485b8df0f8a9fe0b1f5c8a1ad`(그때의 산출물), 그 제목 글자 그림자만 대각선으로 바꾼 현재 산출물은 `9f9d3806fe0ade6f3e17b4401f900a3db5699b61`(맨 끝 「제목 글자 그림자 대각선」 절). `665ee521…`·`315d7546…`·`5b074f8e…`·`2293b8ed…` 판정은 각 해시의 기록으로 남기고, 현재 해시의 그래픽 증거는 맨 끝 「카드·재도전 제목 글자 재작업」 절에 있다.
+> **갱신 (구슬 글자 재작업):** 구슬 글자 그래픽만 바꾼 산출물은 `315d7546d580ce825ef7d84e117d97a6f3cd4bcf`(1px 획, 그때의 산출물) → `5b074f8e7a901458c813a3159f78bc3bc1022313`(인트로 6구슬 획을 원본 굵기 2px 로, 그때의 산출물) → `2293b8eddd9b9c81250216392475cd0b00f129ea`(중앙 `뇌` 도 2px 획, `빙` 받침 1px 오른쪽, 그때의 산출물). 그 뒤 카드·재도전 제목 글자만 바꾼 산출물은 `662f98cda51512c485b8df0f8a9fe0b1f5c8a1ad`(그때의 산출물), 그 제목 글자 그림자만 대각선으로 바꾼 산출물은 `9f9d3806fe0ade6f3e17b4401f900a3db5699b61`(「제목 글자 그림자 대각선」 절, 그때의 산출물), 재도전만 바로 아래 그림자로 되돌린 현재 산출물은 `c1728876458de7eedf8194a8774c563d3ca6700e`(맨 끝 「재도전 그림자 되돌림」 절). `665ee521…`·`315d7546…`·`5b074f8e…`·`2293b8ed…` 판정은 각 해시의 기록으로 남기고, 현재 해시의 그래픽 증거는 맨 끝 「카드·재도전 제목 글자 재작업」 절에 있다.
 
 대상: `output/yaiba-kor.gg` SHA1 `1e762575e39936aa5046b262241c07cfffe01b05` (그때의 output; 브랜치 kor-patch, `abda59a` 포함, 릴리스 빌드. 빌드한 정확한 revision 은 기록 안 됨).
 에뮬: Mesen 2.2.1 `--testrunner`, 지역 NtscJapan, RAM 초기값 AllZeros (`tools/emu/run.py`). 원본 `21b08c5c…` 을 같은 조건으로 대조(원본 2회 = 잡음 기준, 결과 동일).
@@ -395,3 +395,19 @@ D5 에서 본 "대사 호출 열 불일치"는 승패가 달라진 것이 아니
 - `gfxalign.py`(캡처 `Q13_r3_kor`, 플래그 같음): 재도전 PASS 137 / FAIL 34 / 비정렬 80(exit 1) — `662f98cd…` 와 프레임 집합 동일. 게임오버+CONTINUE PASS 852 / FAIL 5 / 비정렬 44(exit 1) — GAME OVER→타이틀 전환 FAIL 이 5298→5297, 5294 PASS→비정렬로 1프레임 위상만 달라 `665ee521…` 때 집합과 같아짐. FAIL 원인은 다음 장면 적재 타일 0x0–0x3(이 스트림 밖). 기록 `qa/evidence/9f9d3806fe0ade6f3e17b4401f900a3db5699b61/gfx_align.json`.
 - Genesis Plus GX 스모크 `retro_run.py temp/qa13/rom.gg --frames 1601 --input temp/poc/inputs/a18.txt --caps 1100,1130,1500,1520,1560` exit 0, Mesen 같은 프레임과 채널 차 40 초과 픽셀 0(f1500 최대 9, f1560 최대 1).
 - 미리보기(nearest 4×, png 는 git 제외, `qa/evidence/9f9d3806fe0ade6f3e17b4401f900a3db5699b61/`, 왼쪽부터 원본 | 이전 `662f98cd…`(바로 아래 그림자) | 지금(대각선)): `heading_card{1,2,3,4}_f*_4x_crop_orig_prev_new.png`·`heading_retry_f2420_4x_crop_orig_prev_new.png`, 모아 본 `compare_all_4x.png`. 카드에서 `제`·`화` 그림자가 가운데 숫자와 같은 방향이 됨. 재도전은 `!`(원본) 만 바로 아래 그림자로 남는다(눈 판정).
+
+## 재도전 그림자 되돌림 (2026-12-08)
+사용자 결정: 카드 `제`·`화` 는 가운데 숫자와 맞춰 대각선 그림자 유지, `재도전` 은 원본 `再挑戦` 과 그대로 둔 `!` 에 맞춰 바로 아래 그림자로 되돌림.
+대상: `output/yaiba-kor.gg` SHA1 `c1728876458de7eedf8194a8774c563d3ca6700e`, BPS `dist/yaiba-kor.bps` SHA1 `41e04c246b3b74480a795ac95898e1fa0d8e0f70`(`tools/apply_bps.py` exit 0 → 같은 SHA1, RomPatcher.js CLI `patch -v` exit 0 → 같은 SHA1 — `qa/evidence/c1728876458de7eedf8194a8774c563d3ca6700e/rompatcher.md`). 복사본 `temp/qa14/rom.gg`.
+
+- 바꾼 것: `gfx/retry.ko.png` 를 `22dd8b1` 판(= `662f98cd…` 레이어)으로, 카탈로그 retry out_sha256 도 그 값으로. card_dai·card_wa 는 `9f9d3806…` 그대로.
+- 결과 디코드(스트림 0x5f298, retry 7×2 칸 전체 `!` 포함): 검정 = {흰 픽셀 (x,y+1)} − 흰 픽셀 과 누락·초과 0 — 원본 `再挑戦!` 과 같은 규칙.
+- 스트림 0x5f298 1120/1167 B(여유 47 B, 이전 1142 B) 제자리. `9f9d3806…` 와 ROM 차이 384 B 전부 0x5f56d–0x5f70c(스트림 안).
+
+검증(모든 실행 `nice -n 15`, 에뮬 동시 2개 이하):
+- 빌드 exit 0(`info gfx: 11 target(s) in 7 stream(s), 0 skipped`, `info changed bytes: 28415, sha1 c1728876…`).
+- 테스트: `test_lint` `OK` · `test_roundtrip` `PASS` · `test_rle_planar` `PASS` · `test_gfx <원본>` `PASS` · `test_build` `PASS` · `qa/test_qa_tools` `PASS` · `lint.py` `0 error(s)` — 전부 exit 0.
+- 고정 프레임 `gfxcheck.py`(카드 1–4 각 2프레임 + 재도전 f2420, 캡처 `RV3_*_kor`): 9/9 PASS, 전부 exit 0.
+- `gfxalign.py`(캡처 `Q14_r3_kor`, 플래그 같음): 재도전 PASS 137 / FAIL 34 / 비정렬 80, 게임오버+CONTINUE PASS 852 / FAIL 5 / 비정렬 44(둘 다 exit 1, 도구 규약) — `9f9d3806…` 와 프레임별 판정 동일. 기록 `qa/evidence/c1728876458de7eedf8194a8774c563d3ca6700e/gfx_align.json`.
+- Genesis Plus GX 스모크 `retro_run.py temp/qa14/rom.gg --frames 1601 --input temp/poc/inputs/a18.txt --caps 1100,1130,1500,1520,1560` exit 0, Mesen 같은 프레임과 채널 차 40 초과 픽셀 0(f1500 최대 9, f1560 최대 1).
+- 미리보기(nearest 4×, png 는 git 제외, `qa/evidence/c1728876458de7eedf8194a8774c563d3ca6700e/`, 왼쪽 원본 | 오른쪽 지금): `heading_card{1,2,3,4}_f*_4x_crop_orig_new.png`·`heading_retry_f2420_4x_crop_orig_new.png`, 모아 본 `compare_all_4x.png`.
