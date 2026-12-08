@@ -3,7 +3,7 @@
 > **역사 기록 (T11 B6):** 이 보고서 §1~§8 과 「QA 후속」의 대상은 **이전 산출물** `1e762575…` 이다. 그 뒤 T11~최종 QA 때(그때의) 산출물은
 > `665ee521a3c066ecc90e2ff3aa6daa8bf5945212`(스태프롤 8×8 손글리프·선택 화면 오브 글자·sid 176 줄바꿈 수정 포함)였고,
 > 아래 판정을 다른 해시에 옮겨 붙이지 않는다. 그 해시의 증거는 「T13 경로 QA」·「최종 QA (`665ee521…` 산출물)」 절과 「T11 그래픽 보호 재검사」에 있다.
-> **갱신 (구슬 글자 재작업):** 구슬 글자 그래픽만 바꾼 산출물은 `315d7546d580ce825ef7d84e117d97a6f3cd4bcf`(1px 획, 그때의 산출물) → 현재 `5b074f8e7a901458c813a3159f78bc3bc1022313`(인트로 6구슬 획을 원본 굵기 2px 로). `665ee521…`·`315d7546…` 판정은 각 해시의 기록으로 남기고, 현재 해시의 그래픽 증거는 맨 끝 「구슬 글자 재작업」 절에 있다.
+> **갱신 (구슬 글자 재작업):** 구슬 글자 그래픽만 바꾼 산출물은 `315d7546d580ce825ef7d84e117d97a6f3cd4bcf`(1px 획, 그때의 산출물) → `5b074f8e7a901458c813a3159f78bc3bc1022313`(인트로 6구슬 획을 원본 굵기 2px 로, 그때의 산출물) → 현재 `2293b8eddd9b9c81250216392475cd0b00f129ea`(중앙 `뇌` 도 2px 획, `빙` 받침 1px 오른쪽). `665ee521…`·`315d7546…`·`5b074f8e…` 판정은 각 해시의 기록으로 남기고, 현재 해시의 그래픽 증거는 맨 끝 「구슬 글자 재작업」 절의 「3차」에 있다.
 
 대상: `output/yaiba-kor.gg` SHA1 `1e762575e39936aa5046b262241c07cfffe01b05` (그때의 output; 브랜치 kor-patch, `abda59a` 포함, 릴리스 빌드. 빌드한 정확한 revision 은 기록 안 됨).
 에뮬: Mesen 2.2.1 `--testrunner`, 지역 NtscJapan, RAM 초기값 AllZeros (`tools/emu/run.py`). 원본 `21b08c5c…` 을 같은 조건으로 대조(원본 2회 = 잡음 기준, 결과 동일).
@@ -295,20 +295,20 @@ D5 에서 본 "대사 호출 열 불일치"는 승패가 달라진 것이 아니
 
 ## 구슬 글자 재작업 (2026-12-07)
 사용자 지적 「구슬 내 텍스트가 가독성이 안 좋아」. 이전 판(`665ee521…`)은 구슬 안을 단색으로 메우고(인트로 6구슬·중앙 구슬은 하이라이트가 사라짐, 선택 화면 구슬은 노란 빛 대신 흰 사각형) 2px 굵은 글자를 얹어 「평평한 원판에 도장」처럼 보였다.
-대상(이번 판): `output/yaiba-kor.gg` SHA1 `5b074f8e7a901458c813a3159f78bc3bc1022313`, BPS `dist/yaiba-kor.bps` SHA1 `4d2574ca5f0a767f406b2994c437ccc1e39f0841`(`tools/apply_bps.py` 로 원본에 적용 → 같은 SHA1, RomPatcher.js CLI 도 같은 SHA1 — `qa/evidence/5b074f8e7a901458c813a3159f78bc3bc1022313/rompatcher.md`). 복사본 `temp/qa10/rom.gg`(sha1 동일). 원본 `21b08c5c…`.
-이력: 1차 `315d7546d580ce825ef7d84e117d97a6f3cd4bcf`(그때의 산출물, BPS `1a90ba65…`, 1px 획, 증거 `qa/evidence/315d7546d580ce825ef7d84e117d97a6f3cd4bcf/gfx_align.json`) → 2차(이번) 인트로 6구슬 획만 원본 굵기로. 리뷰: 원본 인트로 한자는 주로 2px 획인데 1px 획은 어두운 구슬에서 1× 로 흐림(바탕 대 검정 대비 빙 1.8:1, 화 2.4:1, 암 2.4:1, sRGB 상대휘도 기준).
+대상(2차 판, 그때의 산출물): `output/yaiba-kor.gg` SHA1 `5b074f8e7a901458c813a3159f78bc3bc1022313`, BPS `dist/yaiba-kor.bps` SHA1 `4d2574ca5f0a767f406b2994c437ccc1e39f0841`(`tools/apply_bps.py` 로 원본에 적용 → 같은 SHA1, RomPatcher.js CLI 도 같은 SHA1 — `qa/evidence/5b074f8e7a901458c813a3159f78bc3bc1022313/rompatcher.md`). 복사본 `temp/qa10/rom.gg`(sha1 동일). 원본 `21b08c5c…`.
+이력: 1차 `315d7546d580ce825ef7d84e117d97a6f3cd4bcf`(그때의 산출물, BPS `1a90ba65…`, 1px 획, 증거 `qa/evidence/315d7546d580ce825ef7d84e117d97a6f3cd4bcf/gfx_align.json`) → 2차 인트로 6구슬 획만 원본 굵기로(→ 3차는 아래 절). 리뷰: 원본 인트로 한자는 주로 2px 획인데 1px 획은 어두운 구슬에서 1× 로 흐림(바탕 대 검정 대비 빙 1.8:1, 화 2.4:1, 암 2.4:1, sRGB 상대휘도 기준).
 
 바꾼 것(추적 레이어 `gfx/*.{mask,ko,fill}.png` 과 카탈로그 해시만; 코드·코덱 변경 없음):
 | gid | 1차 이전(`665ee521…`) | 지금 |
 |---|---|---|
 | intro_orbs (대 화 금 빙 수 암) | 구슬 안 전체를 몸 색으로 메우고 2px 글자 | 한자 획(검정 2) 자리만 지움 → 여섯 구슬에 공통인 음영 틀(몸·밝은 띠·흰 반사광, 6개 구슬의 획 아닌 픽셀 다수결)을 그 구슬 색으로 복원, 원래 테두리·하이라이트 픽셀은 그대로(1차와 같음). 글자는 원본 한자 굵기: 세로획·사선·주 가로획(금·수 ㅡ, 대 ㄷ 가로, 화 ㅗ 가로) 2px, 나머지 가로획(ㄱ·ㅁ·ㅂ·ㅎ 가로, ㅇ 위아래)은 1px. 12×12 상자 x6–17·y5–16(원본 한자 x5–18·y5–16 안), 글자 픽셀과 테두리(검정) 사이 8방향 1px 이상(스크립트로 확인). 1차는 11×12·1px |
-| intro_orb_center (뇌) | 단색 채움 + 굵고 큰 2px 글자 | 1차 그대로(이번에 안 바꿈, 아래 판단) |
+| intro_orb_center (뇌) | 단색 채움 + 굵고 큰 2px 글자 | 2차는 1차 그대로(아래 판단) → 3차에서 2px 획으로 바꿈(아래 「3차」) |
 | orb_choice_bg / orb_choice_obj (비) | 흰 사각형 바탕(인덱스 1) 위 검정 비 | 1차 그대로(이번에 안 바꿈, 아래 판단) |
 - 구슬별 검정 글자 픽셀 수(원본 한자 / 1차 1px / 이번): 대 53/41/77, 화 55/39/66, 금 71/40/65, 빙 62/36/62, 수 58/25/50, 암 94/40/62 — 이번 판은 원본 한자와 같은 무게대. ㅇ(빙·암 받침/초성, 화 ㅎ)은 2px 옆면에 안쪽 구멍 2–3×2–3px 을 남겨 막히지 않음(1×·2×·4× 미리보기로 확인).
 - 팔레트: 각 항목의 원래 인덱스만 사용(검정 2, intro_orbs 각 구슬 몸/밝은 색·흰 1). 구슬 음영·반사광 복원은 1차와 같고, 마스크 = 지운 한자 영역 + 새 글자 획.
 - 스트림 크기: 0x5c020 1225/1242 B(1차 1228), 0x2500a 5782/5782 B, 0x6e08d 2419/2421 B, 0x4509a 3832/3834 B — 모두 제자리.
 - 대비: 색은 원본 그대로라 바탕 대 검정 대비 수치(빙 1.8:1, 화 2.4:1, 암 2.4:1)는 원본 한자와 같다. 획이 원본 굵기가 되어 1× 전체 화면(`orbs_intro_full_f560_1x_…`)에서 여섯 글자 모두 원본 한자와 같은 무게로 보인다. 가장 약한 것은 짙은 파랑 구슬 `빙`(원본 `氷` 도 같음).
-- 중앙 `뇌`·선택 `비` 재확인(1×): `뇌` 획 옆 바탕은 청록 7(대비 4.7:1)·하늘색 9(5.5:1)이 대부분(획에 닿은 바탕 픽셀 70 중 짙은 청록 11 은 3), `雷` 도 주로 1px 획이라 원본보다 확연히 흐리지 않음 → 그대로(이 스트림 여유 0 B). `비` 는 노랑 12 바탕(17:1), `飛` 도 1px 획 → 그대로.
+- (2차 당시 판단, `뇌` 는 3차에서 바꿈) 중앙 `뇌`·선택 `비` 재확인(1×): `뇌` 획 옆 바탕은 청록 7(대비 4.7:1)·하늘색 9(5.5:1)이 대부분(획에 닿은 바탕 픽셀 70 중 짙은 청록 11 은 3), `雷` 도 주로 1px 획이라 원본보다 확연히 흐리지 않음 → 그대로(이 스트림 여유 0 B). `비` 는 노랑 12 바탕(17:1), `飛` 도 1px 획 → 그대로.
 
 검증(모든 실행 `nice -n 15`, 에뮬 한 번에 1개, 끝난 뒤 Mesen·gfxalign 프로세스 없음, CPU 최고 ~76°C):
 - 빌드 `python3 tools/build.py --rom "original/Kenyuu Densetsu Yaiba (Japan).gg" --out output/yaiba-kor.gg --bps dist/yaiba-kor.bps` exit 0 (`info gfx: 11 target(s) in 7 stream(s), 0 skipped`, `info changed bytes: 31149, sha1 5b074f8e…`).
@@ -323,3 +323,29 @@ D5 에서 본 "대사 호출 열 불일치"는 승패가 달라진 것이 아니
 - FAIL·비정렬 프레임 집합은 1차(`315d7546…`)·`665ee521…` 최종 QA 와 같다(전환·적재 프레임, exit 1 은 도구 규약). 안정 구간에서 마스크 밖 변경은 없다. 기록 `qa/evidence/5b074f8e7a901458c813a3159f78bc3bc1022313/gfx_align.json`.
 - 미리보기(nearest, 왼쪽 원본·오른쪽 패치, png 는 git 제외, `qa/evidence/5b074f8e7a901458c813a3159f78bc3bc1022313/`): 4× `orbs_intro_f560_orig_left_kor_right.png`·`orbs_center_f560_…`·`orbs_center_f600_green_…`·`orbs_choice_bg_f2600_…`·`orbs_choice_obj_f2740_…`, 전체 화면 1× `orbs_intro_full_f560_1x_…`·2× `orbs_intro_full_f560_2x_…`.
 - 범위 밖: 대사·폰트 시트·다른 그래픽은 이번 변경과 무관해 다시 돌리지 않았다(`665ee521…` 판정은 그 해시 기준). 실기기 미확인.
+
+### 3차 (2026-12-08): 중앙 `뇌` 굵기·`빙` 받침 위치
+사용자 지적 「인트로 구슬에서 뇌만 얇아보임. 빙의 받침 ㅇ이 조금더 오른쪽으로가서 균형이 맞게」.
+대상(현재): `output/yaiba-kor.gg` SHA1 `2293b8eddd9b9c81250216392475cd0b00f129ea`, BPS `dist/yaiba-kor.bps` SHA1 `a008a1aee2d3dbc3d60bf69d4b09acb1de0c8ac7`(`tools/apply_bps.py` 로 원본에 적용 exit 0 → 같은 SHA1, RomPatcher.js CLI `patch -v` exit 0 → 같은 SHA1 — `qa/evidence/2293b8eddd9b9c81250216392475cd0b00f129ea/rompatcher.md`). 복사본 `temp/qa11/rom.gg`(sha1 동일).
+
+바꾼 것(추적 레이어 `gfx/intro_orb_center.*`·`gfx/intro_orbs.*` 과 카탈로그 out_sha256 만; 코드·코덱 변경 없음):
+| gid | 2차(`5b074f8e…`) | 3차(지금) |
+|---|---|---|
+| intro_orb_center (뇌) | 1px 획 32px, 11×13 (x43–52·y76–88) | 인트로 6구슬과 같은 2px 획 66px(원본 `雷` 78px), 12×12 x42–53·y77–88: ㄴ 세로 2px(x44–45, 왼쪽 흰 반사광 x43 은 남김)·가로 2px, ㅗ 기둥 2px×3·가로 2px(x42–49), ㅣ 2px(x52–53). 구슬 테두리(검정)와 8방향 1px 이상(스크립트 확인), 구슬 음영·반사광 복원 방식은 1차와 같음(마스크 103 → 121px = 지운 한자 + 새 획) |
+| intro_orbs (빙만) | 받침 ㅇ x8–14 | 받침 ㅇ 1px 오른쪽 x9–15(ㅂ+ㅣ x6–16 아래). 비운 자리는 복원 바탕, 원래 한자 픽셀이 아닌 자리는 마스크에서 뺌. 테두리와 1px 이상 |
+- 팔레트: 원래 인덱스만(검정 2, 중앙 7·9·11·1, intro_orbs 각 구슬 몸/밝은 색·흰 1).
+- 스트림: 0x2500a 5782/5782 B(여유 0, 제자리 — 이전(D4)은 build.py 에 없어 커지면 실패하므로 글자 모양을 크기에 맞춰 골랐다: 같은 굵기의 후보 중 ㅗ 가로를 맨 아래 2줄(y87–88)에 둔 꼴이 5782 B, ㅗ 를 1–2줄 올린 꼴은 5783–5784 B, ㅣ 를 y89 까지 내린 꼴은 테두리에 닿아 제외), 0x5c020 1225/1242 B. 빌드 `changed bytes` 는 28393(2차 31149) — 0x2500a 재인코딩 바이트 위치가 원본과 더 많이 겹친 결과이며, 2차 ROM 과의 차이 3083 B 는 전부 두 스트림 안.
+
+검증(모든 실행 `nice -n 15`, 에뮬 한 번에 1개, 끝난 뒤 Mesen·gfxalign 프로세스 없음):
+- 빌드 `python3 tools/build.py --rom "original/Kenyuu Densetsu Yaiba (Japan).gg" --out output/yaiba-kor.gg --bps dist/yaiba-kor.bps` exit 0 (`info gfx: 11 target(s) in 7 stream(s), 0 skipped`, `info changed bytes: 28393, sha1 2293b8ed…`).
+- 테스트(마지막 줄 원문): `tools/test_lint.py` exit 0 `OK` · `tools/test_roundtrip.py` exit 0 `PASS` · `tools/test_rle_planar.py` exit 0 `PASS` · `tools/test_gfx.py <원본>` exit 0 `PASS` · `tools/test_build.py` exit 0 `PASS` · `tools/qa/test_qa_tools.py` exit 0 `PASS` · `tools/lint.py` exit 0 `0 error(s)`.
+- 캡처: `runcap.py --rom temp/qa11/rom.gg --name Q11_intro_kor --frames 680 --input temp/poc/inputs/a18.txt --every 1 --from 480 --to 680`, `--name Q11_r28_kor --frames 2860 --input temp/t1/probes/r28.txt --every 1 --from 2500 --to 2860` 둘 다 exit 0. 원본 쪽은 `Q4_intro_orig`·`Q4_r28_orig` 재사용.
+
+| 장면 (`tools/qa/gfxalign.py`, 플래그는 2차와 같음) | PASS | FAIL / 비정렬 | exit | 해당 gid PASS 프레임 |
+|---|---|---|---|---|
+| 인트로 엄격(boot 480–680) | 143 | FAIL 56 (480–484·486·488–495, 600–601, 618–637, 654–673), 비정렬 2 (496–497) | 1 | intro_orb_center 143, intro_orbs 141 |
+| 인트로 약한 검사(580–680) | 101 | 0 / 0 | 0 | intro_orb_center 101, intro_orbs 101 |
+| 선택 화면 ROUND 28(2500–2860) | 341 | FAIL 19 (2643–2661), 비정렬 1 (2662) | 1 | orb_choice_bg 143, orb_choice_obj 198, intro_orbs 341 |
+- FAIL·비정렬 프레임 집합은 2차(`5b074f8e…`)·1차·`665ee521…` 와 같다(전환·적재 프레임, exit 1 은 도구 규약). 기록 `qa/evidence/2293b8eddd9b9c81250216392475cd0b00f129ea/gfx_align.json`.
+- 미리보기(nearest, png 는 git 제외, `qa/evidence/2293b8eddd9b9c81250216392475cd0b00f129ea/`): 전체 화면 f560 왼쪽 원본·오른쪽 패치 1× `orbs_intro_full_f560_1x_orig_left_kor_right.png`·2× `orbs_intro_full_f560_2x_orig_left_kor_right.png`, 4× 확대(원본 | 2차 | 3차) `orbs_noe_f560_4x_orig_old_new.png`·`orbs_bing_f560_4x_orig_old_new.png`. 1×·2× 에서 `뇌` 가 여섯 구슬 글자와 같은 무게로 보이고, `빙` 의 ㅇ 은 윗부분 가운데 아래에 놓인다(눈 판정).
+- 범위 밖: 대사·폰트 시트·다른 그래픽은 다시 돌리지 않았다. 실기기 미확인.
