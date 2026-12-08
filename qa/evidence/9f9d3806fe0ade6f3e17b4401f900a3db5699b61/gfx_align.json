@@ -1,0 +1,99 @@
+{
+ "rom_sha1": "9f9d3806fe0ade6f3e17b4401f900a3db5699b61",
+ "tool": "tools/qa/gfxalign.py (gfxcheck rules, event-aligned pairing) + tools/qa/gfxcheck.py (fixed frames)",
+ "captures": "original: temp/qa8/Q4_r3_orig, temp/qa8/RV_{boot,r11,r29,r37,r3}_orig (same as 662f98cd record); patched: runcap.py --rom temp/qa13/rom.gg --name Q13_r3_kor --frames 5320 --input temp/qa4/r3_noinput.txt --caps 2350..2600,4400..5300 (report frame=5320, 1152 captures); --name RV2_boot_kor --frames 1600 --input temp/poc/inputs/a18.txt --caps 560,600,601,602,603,1125,1500,1560; RV2_r11_kor/RV2_r29_kor/RV2_r37_kor --input temp/t1/probes/r<N>.txt --caps 1960,2000 / 2160,2200 / 2260,2300; RV2_r3_kor --input temp/qa4/r3_noinput.txt --caps 2420 (all exit 0, nice -n 15, at most 2 emulators at once)",
+ "note": "heading glyphs 제/화 (card_dai, card_wa) and 재도전 (retry): same white strokes as 662f98cd, shadow changed from straight-down to diagonal (+1,+1) like the original digits; exit 1 = transition FAIL frames (tool contract)",
+ "runs": {
+  "retry": {
+   "label": "ROUND 3 no input -> 재도전 (script 16)",
+   "command": "python3 tools/qa/gfxalign.py temp/qa8/Q4_r3_orig temp/qa8/Q13_r3_kor --kor-frames 2350-2600 --max-offset 60 --json temp/qa13/align_retry.json",
+   "exit": 1,
+   "summary": {
+    "PASS": 137,
+    "FAIL": 34,
+    "UNALIGNED": 80
+   },
+   "fail_frames": [
+    "2350-2366",
+    "2371-2378",
+    "2510-2518"
+   ],
+   "unaligned_frames": [
+    "2369",
+    "2379",
+    "2508",
+    "2524-2600"
+   ],
+   "delta_vs_662f98cd": "none (same PASS/FAIL/UNALIGNED frame sets)"
+  },
+  "go": {
+   "label": "CONTINUE countdown -> GAME OVER",
+   "command": "python3 tools/qa/gfxalign.py temp/qa8/Q4_r3_orig temp/qa8/Q13_r3_kor --kor-frames 4400-5300 --window --max-offset 200 --json temp/qa13/align_go.json",
+   "exit": 1,
+   "summary": {
+    "PASS": 852,
+    "FAIL": 5,
+    "UNALIGNED": 44
+   },
+   "fail_frames": [
+    "4442",
+    "4862",
+    "4871-4872",
+    "5297"
+   ],
+   "unaligned_frames": [
+    "4400-4441",
+    "4861",
+    "5294"
+   ],
+   "delta_vs_662f98cd": "GAME OVER -> title transition FAIL frame 5298 -> 5297 and 5294 PASS -> UNALIGNED (PASS 853 -> 852, UNALIGNED 43 -> 44), i.e. back to the 665ee521 frame sets; FAIL reasons are tiles 0x0-0x3 (next scene asset loading), outside stream 0x5f298"
+  }
+ },
+ "cards_retry_fixed_frames": [
+  {
+   "command": "python3 tools/qa/gfxcheck.py temp/qa8/RV_boot_orig temp/qa8/RV2_boot_kor 1500 --font-map 195",
+   "exit": 0,
+   "verdict": "PASS"
+  },
+  {
+   "command": "python3 tools/qa/gfxcheck.py temp/qa8/RV_boot_orig temp/qa8/RV2_boot_kor 1560 --font-map 195",
+   "exit": 0,
+   "verdict": "PASS"
+  },
+  {
+   "command": "python3 tools/qa/gfxcheck.py temp/qa8/RV_r11_orig temp/qa8/RV2_r11_kor 1960 --font-map 196",
+   "exit": 0,
+   "verdict": "PASS"
+  },
+  {
+   "command": "python3 tools/qa/gfxcheck.py temp/qa8/RV_r11_orig temp/qa8/RV2_r11_kor 2000 --font-map 196",
+   "exit": 0,
+   "verdict": "PASS"
+  },
+  {
+   "command": "python3 tools/qa/gfxcheck.py temp/qa8/RV_r29_orig temp/qa8/RV2_r29_kor 2160 --font-map 197",
+   "exit": 0,
+   "verdict": "PASS"
+  },
+  {
+   "command": "python3 tools/qa/gfxcheck.py temp/qa8/RV_r29_orig temp/qa8/RV2_r29_kor 2200 --font-map 197",
+   "exit": 0,
+   "verdict": "PASS"
+  },
+  {
+   "command": "python3 tools/qa/gfxcheck.py temp/qa8/RV_r37_orig temp/qa8/RV2_r37_kor 2260 --font-map 198",
+   "exit": 0,
+   "verdict": "PASS"
+  },
+  {
+   "command": "python3 tools/qa/gfxcheck.py temp/qa8/RV_r37_orig temp/qa8/RV2_r37_kor 2300 --font-map 198",
+   "exit": 0,
+   "verdict": "PASS"
+  },
+  {
+   "command": "python3 tools/qa/gfxcheck.py temp/qa8/RV_r3_orig temp/qa8/RV2_r3_kor 2420",
+   "exit": 0,
+   "verdict": "PASS"
+  }
+ ]
+}
