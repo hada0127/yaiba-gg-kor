@@ -3,7 +3,7 @@
 > **역사 기록 (T11 B6):** 이 보고서 §1~§8 과 「QA 후속」의 대상은 **이전 산출물** `1e762575…` 이다. 그 뒤 T11~최종 QA 때(그때의) 산출물은
 > `665ee521a3c066ecc90e2ff3aa6daa8bf5945212`(스태프롤 8×8 손글리프·선택 화면 오브 글자·sid 176 줄바꿈 수정 포함)였고,
 > 아래 판정을 다른 해시에 옮겨 붙이지 않는다. 그 해시의 증거는 「T13 경로 QA」·「최종 QA (`665ee521…` 산출물)」 절과 「T11 그래픽 보호 재검사」에 있다.
-> **갱신 (구슬 글자 재작업):** 구슬 글자 그래픽만 바꾼 산출물은 `315d7546d580ce825ef7d84e117d97a6f3cd4bcf`(1px 획, 그때의 산출물) → `5b074f8e7a901458c813a3159f78bc3bc1022313`(인트로 6구슬 획을 원본 굵기 2px 로, 그때의 산출물) → 현재 `2293b8eddd9b9c81250216392475cd0b00f129ea`(중앙 `뇌` 도 2px 획, `빙` 받침 1px 오른쪽). `665ee521…`·`315d7546…`·`5b074f8e…` 판정은 각 해시의 기록으로 남기고, 현재 해시의 그래픽 증거는 맨 끝 「구슬 글자 재작업」 절의 「3차」에 있다.
+> **갱신 (구슬 글자 재작업):** 구슬 글자 그래픽만 바꾼 산출물은 `315d7546d580ce825ef7d84e117d97a6f3cd4bcf`(1px 획, 그때의 산출물) → `5b074f8e7a901458c813a3159f78bc3bc1022313`(인트로 6구슬 획을 원본 굵기 2px 로, 그때의 산출물) → `2293b8eddd9b9c81250216392475cd0b00f129ea`(중앙 `뇌` 도 2px 획, `빙` 받침 1px 오른쪽, 그때의 산출물). 그 뒤 카드·재도전 제목 글자만 바꾼 현재 산출물은 `662f98cda51512c485b8df0f8a9fe0b1f5c8a1ad`. `665ee521…`·`315d7546…`·`5b074f8e…`·`2293b8ed…` 판정은 각 해시의 기록으로 남기고, 현재 해시의 그래픽 증거는 맨 끝 「카드·재도전 제목 글자 재작업」 절에 있다.
 
 대상: `output/yaiba-kor.gg` SHA1 `1e762575e39936aa5046b262241c07cfffe01b05` (그때의 output; 브랜치 kor-patch, `abda59a` 포함, 릴리스 빌드. 빌드한 정확한 revision 은 기록 안 됨).
 에뮬: Mesen 2.2.1 `--testrunner`, 지역 NtscJapan, RAM 초기값 AllZeros (`tools/emu/run.py`). 원본 `21b08c5c…` 을 같은 조건으로 대조(원본 2회 = 잡음 기준, 결과 동일).
@@ -326,7 +326,7 @@ D5 에서 본 "대사 호출 열 불일치"는 승패가 달라진 것이 아니
 
 ### 3차 (2026-12-08): 중앙 `뇌` 굵기·`빙` 받침 위치
 사용자 지적 「인트로 구슬에서 뇌만 얇아보임. 빙의 받침 ㅇ이 조금더 오른쪽으로가서 균형이 맞게」.
-대상(현재): `output/yaiba-kor.gg` SHA1 `2293b8eddd9b9c81250216392475cd0b00f129ea`, BPS `dist/yaiba-kor.bps` SHA1 `a008a1aee2d3dbc3d60bf69d4b09acb1de0c8ac7`(`tools/apply_bps.py` 로 원본에 적용 exit 0 → 같은 SHA1, RomPatcher.js CLI `patch -v` exit 0 → 같은 SHA1 — `qa/evidence/2293b8eddd9b9c81250216392475cd0b00f129ea/rompatcher.md`). 복사본 `temp/qa11/rom.gg`(sha1 동일).
+대상(그때의 산출물): `output/yaiba-kor.gg` SHA1 `2293b8eddd9b9c81250216392475cd0b00f129ea`, BPS `dist/yaiba-kor.bps` SHA1 `a008a1aee2d3dbc3d60bf69d4b09acb1de0c8ac7`(`tools/apply_bps.py` 로 원본에 적용 exit 0 → 같은 SHA1, RomPatcher.js CLI `patch -v` exit 0 → 같은 SHA1 — `qa/evidence/2293b8eddd9b9c81250216392475cd0b00f129ea/rompatcher.md`). 복사본 `temp/qa11/rom.gg`(sha1 동일).
 
 바꾼 것(추적 레이어 `gfx/intro_orb_center.*`·`gfx/intro_orbs.*` 과 카탈로그 out_sha256 만; 코드·코덱 변경 없음):
 | gid | 2차(`5b074f8e…`) | 3차(지금) |
@@ -349,3 +349,31 @@ D5 에서 본 "대사 호출 열 불일치"는 승패가 달라진 것이 아니
 - FAIL·비정렬 프레임 집합은 2차(`5b074f8e…`)·1차·`665ee521…` 와 같다(전환·적재 프레임, exit 1 은 도구 규약). 기록 `qa/evidence/2293b8eddd9b9c81250216392475cd0b00f129ea/gfx_align.json`.
 - 미리보기(nearest, png 는 git 제외, `qa/evidence/2293b8eddd9b9c81250216392475cd0b00f129ea/`): 전체 화면 f560 왼쪽 원본·오른쪽 패치 1× `orbs_intro_full_f560_1x_orig_left_kor_right.png`·2× `orbs_intro_full_f560_2x_orig_left_kor_right.png`, 4× 확대(원본 | 2차 | 3차) `orbs_noe_f560_4x_orig_old_new.png`·`orbs_bing_f560_4x_orig_old_new.png`. 1×·2× 에서 `뇌` 가 여섯 구슬 글자와 같은 무게로 보이고, `빙` 의 ㅇ 은 윗부분 가운데 아래에 놓인다(눈 판정).
 - 범위 밖: 대사·폰트 시트·다른 그래픽은 다시 돌리지 않았다. 실기기 미확인.
+
+## 카드·재도전 제목 글자 재작업 (2026-12-08)
+사용자 지적 「제1화, 재도전 등 이 부분 폰트가 가독성이 별로 안 좋아.」 이전 판(`2293b8ed…`)의 `제`·`화`·`재도전` 은 가로획이 1px 흰색 + 1px 검정 그림자라 굵은 원본 `第`·`話`·`再挑戦` 옆에서 가늘게 보였고, `제` 는 무게가 왼쪽(ㅈ)에 쏠려 숫자에서 멀어 보였다.
+대상(현재): `output/yaiba-kor.gg` SHA1 `662f98cda51512c485b8df0f8a9fe0b1f5c8a1ad`, BPS `dist/yaiba-kor.bps` SHA1 `b07bb1c6832faded00e5e02f017670d0fbe9538f`(`tools/apply_bps.py` 로 원본에 적용 exit 0 → 같은 SHA1, RomPatcher.js CLI `patch -v` exit 0 → 같은 SHA1 — `qa/evidence/662f98cda51512c485b8df0f8a9fe0b1f5c8a1ad/rompatcher.md`). 복사본 `temp/qa12/rom.gg`(sha1 동일).
+
+바꾼 것(추적 레이어 `gfx/card_dai.ko.png`·`gfx/card_wa.ko.png`·`gfx/retry.ko.png` 과 카탈로그 out_sha256 만; 마스크·코드·코덱 변경 없음):
+- 획: 세로·가로 모두 흰색(인덱스 1) 2px, 그 바로 아래 1px 검정(인덱스 2) 그림자 — 원본 한자와 같은 아래쪽 그림자 방식, 같은 팔레트 인덱스(0 바탕·1·2)만. ㅈ 다리는 2px 계단, `화` 의 ㅇ 위아래만 1px(안쪽 구멍 유지).
+- 흰 픽셀 수(원본 / 이전 / 지금): 제 102/74/104, 화 100/74/96, 재 95/76/104, 도 84/52/86, 전 98/56/96 — 원본 한자와 같은 무게대.
+- 배치: 각 16×16 칸 안. `제` 는 흰 획 x0–14(ㅔ 를 1px 왼쪽으로), `화` 는 x1–15 — 숫자 칸 기준 왼쪽 틈 4px·오른쪽 틈 2–3px 로 원본 `第`(x≤14)·`話`(x0–) 와 같은 비율. `재도전` 은 세 칸 x0–14·x17–30·x33–46, 글자 사이 2px. 숫자(타일 0x140–0x156), `!` 칸(0x165·0x16c), GAME OVER(0x16d–0x187) 는 원본과 바이트 동일(디코드 대조).
+- 스트림 0x5f298: 1102/1167 B(여유 65 B, 이전 1094 B), 제자리. 직전 ROM 과의 차이 846 B 는 전부 이 스트림 안(0x5f32d–0x5f6e4). 바뀐 타일은 card_dai/card_wa/retry 의 허용 타일 20개뿐.
+
+검증(모든 실행 `nice -n 15`, 에뮬 동시 2개 이하, 끝난 뒤 Mesen·gfxalign·retro_run 프로세스 없음, CPU 최고 ~67°C):
+- 빌드 `python3 tools/build.py --rom "original/Kenyuu Densetsu Yaiba (Japan).gg" --out output/yaiba-kor.gg --bps dist/yaiba-kor.bps` exit 0 (`info gfx: 11 target(s) in 7 stream(s), 0 skipped`, `info changed bytes: 28398, sha1 662f98cd…`).
+- 테스트(마지막 줄 원문): `tools/test_lint.py` exit 0 `OK` · `tools/test_roundtrip.py` exit 0 `PASS` · `tools/test_rle_planar.py` exit 0 `PASS` · `tools/test_gfx.py <원본>` exit 0 `PASS` · `tools/test_build.py` exit 0 `PASS` · `tools/qa/test_qa_tools.py` exit 0 `PASS` · `tools/lint.py` exit 0 `0 error(s)`.
+- 캡처: `runcap.py --rom temp/qa12/rom.gg --name Q12_r3_kor --frames 5320 --input temp/qa4/r3_noinput.txt --caps 2350…2600,4400…5300`(1152장, report frame=5320), 카드·재도전 고정 프레임 `RV_{boot,r11,r29,r37,r3}_kor`(exit 0). 원본 쪽은 `Q4_r3_orig`·`RV_*_orig` 재사용.
+
+| 장면 (`tools/qa/gfxalign.py`, 플래그는 최종 QA 와 같음) | PASS | FAIL / 비정렬 | exit | 해당 gid PASS 프레임 | `665ee521…` 대비 |
+|---|---|---|---|---|---|
+| 재도전 ROUND 3(2350–2600, `--max-offset 60`) | 137 | FAIL 34 (2350–2366·2371–2378·2510–2518), 비정렬 80 (2369·2379·2508·2524–2600) | 1 | retry·card_dai·card_wa 129 | 같음 |
+| 게임오버+CONTINUE(4400–5300, `--window --max-offset 200`) | 853 | FAIL 5 (4442·4862·4871–4872·5298), 비정렬 43 (4400–4441·4861) | 1 | card_dai·card_wa·retry 853 | GAME OVER→타이틀 전환 FAIL 이 5297→5298 로 1프레임 밀리고 5294 가 비정렬→PASS (852→853). 그 FAIL 은 다음 장면 적재 타일 0x0·0x1 로 이 스트림 밖 |
+
+| 고정 프레임 (`tools/qa/gfxcheck.py`) | 결과 |
+|---|---|
+| 카드 1 boot f1500·1560 `--font-map 195`, 카드 2 r11 f1960·2000 `196`, 카드 3 r29 f2160·2200 `197`, 카드 4 r37 f2260·2300 `198`, 재도전 r3 f2420 | 9/9 PASS, 전부 exit 0 (T11 은 카드 8/8, 재도전은 이번에 추가) |
+- 기록 `qa/evidence/662f98cda51512c485b8df0f8a9fe0b1f5c8a1ad/gfx_align.json`. FAIL·비정렬은 전환·적재 프레임(exit 1 은 도구 규약), 안정 구간에서 마스크 밖 변경 없음.
+- Genesis Plus GX 스모크: `retro_run.py temp/qa12/rom.gg --frames 1601 --input temp/poc/inputs/a18.txt --caps 1100,1130,1500,1520,1560 --out temp/qa12/retro_a18` exit 0, Mesen 같은 프레임과 채널 차 40 초과 픽셀 0(f1500 페이드 최대 9, f1560 최대 1) — 최종 QA 와 같은 결과.
+- 미리보기(nearest, png 는 git 제외, `qa/evidence/662f98cda51512c485b8df0f8a9fe0b1f5c8a1ad/`, 왼쪽부터 원본 | 이전 `2293b8ed…` | 지금): 전체 화면 2× `heading_card{1,2,3,4}_f*_2x_orig_old_new.png`·`heading_retry_f2420_2x_orig_old_new.png`, 제목 4× 확대 `heading_*_4x_crop_orig_old_new.png`. 1×·2× 에서 `제N화`·`재도전!` 이 원본 한자와 같은 무게로 보인다(눈 판정).
+- 범위 밖: 대사·폰트 시트(부제)·다른 그래픽은 이번 변경과 무관해 다시 돌리지 않았다. 실기기 미확인.

@@ -27,7 +27,7 @@ ROM 파일은 들어 있지 않습니다. 직접 갖고 있는 원본 ROM 에 �
 - **Flips**: Apply Patch → `yaiba-kor.bps` → 원본 ROM → 저장 위치.
 - **Python 3** (이 저장소): `python3 tools/apply_bps.py <원본.gg> yaiba-kor.bps <결과.gg>`
 
-결과 ROM: 524,288 바이트, SHA1 `2293b8eddd9b9c81250216392475cd0b00f129ea`.
+결과 ROM: 524,288 바이트, SHA1 `662f98cda51512c485b8df0f8a9fe0b1f5c8a1ad`.
 BPS 는 원본·결과 체크섬을 담고 있어서, 원본이 다르면 도구가 오류를 냅니다.
 
 ## 검증 범위
