@@ -1,63 +1,93 @@
-# 검용전설 야이바 한글 패치 v1.0 (게임기어)
+# 검용전설 야이바 한글 패치 (게임기어)
 
-게임기어용 「검용전설 야이바」(Kenyuu Densetsu Yaiba, Japan)의 비공식 한글 패치입니다.
+게임기어판 「검용전설 야이바」(剣勇伝説YAIBA, 1994)를 한글로 옮긴 비공식 팬 패치입니다.
 
-- 게임 대사 전부를 한글로 옮겼습니다.
-- 그래픽 글자도 한글로 바꿨습니다: 타이틀, 라운드 카드(`제N화`), 지도, 구슬, 재도전 화면, 스태프롤 등.
-- 타이틀의 영문 `YAIBA` 로고는 원본 그대로 둡니다.
+## 소개
 
-ROM 파일은 들어 있지 않습니다. 직접 갖고 있는 원본 ROM 에 패치를 적용해 쓰세요.
+- 게임 대사 225개를 전부 한글로 옮겼습니다.
+- 화면에 그림으로 박힌 글자도 바꿨습니다. 타이틀의 「검용전설」·「야이바」, 부팅 인트로의 구슬, 라운드 카드(`제N화`와 부제), 지도, 재도전 화면, 스태프롤이 한글로 나옵니다.
+- 타이틀의 영문 `YAIBA` 로고는 원본 그대로 두었습니다.
+- 한글 글꼴은 [Galmuri](https://github.com/quiple/galmuri) 를 썼습니다.
 
-## 필요한 원본 ROM
+ROM 파일은 들어 있지 않습니다. 직접 가진 원본 ROM 에 패치를 적용해서 쓰세요.
+
+## 스크린샷
+
+왼쪽이 원본, 오른쪽이 한글판입니다.
+
+![타이틀 비교](docs/images/compare-title.png)
+
+![대사 비교](docs/images/compare-dialogue.png)
+
+![라운드 카드 비교](docs/images/compare-round-card.png)
+
+| | |
+|---|---|
+| ![부팅 인트로의 구슬](docs/images/intro-orbs.png) | ![지도](docs/images/map.png) |
+| ![대사 1](docs/images/dialogue-1.png) | ![대사 2](docs/images/dialogue-2.png) |
+| ![재도전 화면](docs/images/retry.png) | ![스태프롤](docs/images/staff-roll.png) |
+
+## 패치 적용법
+
+[Releases](../../releases) 에서 `yaiba-kor-v1.0.zip` 을 받습니다. 안에 같은 내용의 패치가 두 형식으로 들어 있으니 편한 쪽을 쓰면 됩니다.
+
+### 원본 ROM
 
 | 항목 | 값 |
 |---|---|
-| 파일명(No-Intro) | `Kenyuu Densetsu Yaiba (Japan).gg` |
+| 파일명 (No-Intro) | `Kenyuu Densetsu Yaiba (Japan).gg` |
 | 크기 | 524,288 바이트 (512 KiB) |
 | CRC32 | `D9CE3F4C` |
 | SHA1 | `21b08c5c4b086e169d5f780cafc22c041e19807b` |
 
-헤더가 붙었거나 다른 판본이면 패치가 적용되지 않습니다.
+헤더가 붙은 ROM 이나 다른 판본에는 적용되지 않습니다.
 
-## 적용 방법
+### xdelta (`yaiba-kor.xdelta`)
 
-패치 파일은 `yaiba-kor.bps` 입니다. 아래 중 하나로 적용합니다.
+- **RomPatcher.js (웹)**: https://www.marcrobledo.com/RomPatcher.js/ 에서 ROM 과 패치 파일을 고르고 Apply patch. 파일은 브라우저 안에서만 처리됩니다.
+- **xdelta UI** / **Delta Patcher** (Windows): 패치 파일, 원본 ROM, 저장할 파일 이름을 고르고 적용.
+- **명령줄**: `xdelta3 -d -s "Kenyuu Densetsu Yaiba (Japan).gg" yaiba-kor.xdelta yaiba-kor.gg`
 
-- **RomPatcher.js (웹)**: https://www.marcrobledo.com/RomPatcher.js/ 에서 ROM 과 `yaiba-kor.bps` 를 고르고 Apply patch. 파일은 브라우저 안에서만 처리됩니다.
-- **Flips**: Apply Patch → `yaiba-kor.bps` → 원본 ROM → 저장 위치.
+### BPS (`yaiba-kor.bps`)
+
+- **RomPatcher.js (웹)**: 위와 같습니다.
+- **Floating IPS (Flips)**: Apply Patch → `yaiba-kor.bps` → 원본 ROM → 저장 위치.
 - **Python 3** (이 저장소): `python3 tools/apply_bps.py <원본.gg> yaiba-kor.bps <결과.gg>`
 
-결과 ROM: 524,288 바이트, SHA1 `c1728876458de7eedf8194a8774c563d3ca6700e`.
-BPS 는 원본·결과 체크섬을 담고 있어서, 원본이 다르면 도구가 오류를 냅니다.
+### 결과 ROM
 
-## 검증 범위
+524,288 바이트, SHA1 `c1728876458de7eedf8194a8774c563d3ca6700e`.
+두 형식 모두 결과 체크섬을 담고 있어서, 원본이 다르면 도구가 오류를 냅니다.
 
-에뮬레이터에서만 확인했습니다. **게임기어 실기에서는 확인하지 않았습니다.**
+## 확인한 환경
 
-- 주 에뮬레이터: Mesen 2.2.1. 교차 확인: Genesis Plus GX(libretro 코어, 부팅부터 첫 대사까지의 스모크 테스트).
-- 확인 결과(세 집계는 서로 다른 것을 셉니다):
-  - **완주한 경로 54** — ROUND 0–48 전부(49) + 재도전·컨티뉴 흐름 2 + 대사 분기 3. 각 ROUND 를 디버그 메뉴로 시작해 다음 장면까지 진행했고, 원본 ROM 과 같은 장면 순서·대사 순서로 흘러가는지 대조했습니다.
-  - **디버그 진입만 한 경로 0** — 시작만 하고 끝까지 못 간 경로는 없습니다.
-  - **강제 호출 표시 225** — 게임의 대사 225개를 하나씩 직접 불러내 화면에 깨짐·잘림·일본어 잔존이 없는지 확인했습니다.
-- **치트·디버그 보조를 쓴 경로가 있습니다.** ROUND 1·5·8 과 ROUND 11–48 중 15개(무적만 3개: 25·43·47, 무적 + 스테이지 클리어 플래그 12개: 12·14·16·18·20·24·27·30·33·38·39·45)는 메모리를 고쳐서(무적, 클리어 플래그) 넘겼습니다. 특히 클리어 플래그를 쓴 12개 스테이지는 "끝까지 플레이해서 깼다"는 뜻이 아니라, 스테이지가 끝난 뒤 다음 장면이 정상으로 이어지는지를 본 것입니다. 그 스테이지 안에서 나오는 대사는 위 강제 호출 225 로 따로 확인했습니다.
+- **Mesen 2.2.1**: 주 테스트 환경. ROUND 0–48 전부와 재도전·컨티뉴 흐름을 끝까지 돌리고 원본과 장면·대사 순서를 대조했습니다. 대사 225개는 하나씩 직접 불러내 깨짐·잘림이 없는지 봤습니다. 일부 스테이지는 무적·클리어 플래그 같은 메모리 수정으로 넘겼습니다.
+- **Genesis Plus GX** (libretro): 부팅부터 첫 대사까지.
+- **RetroArch iOS, Gearsystem 코어** (아이폰): 실제로 플레이해서 확인했습니다.
 
-## 알려진 사항
+게임기어 실기에서는 확인하지 않았습니다.
 
-- 숨은 디버그 메뉴의 히라가나가 깨져 보입니다. 일반 플레이에서는 나오지 않습니다.
+## 알려진 문제
+
 - 스태프롤은 8×8 크기 한글이라 글자가 작고, 일부(`사람들`)는 뭉개져 보일 수 있습니다.
-- 부팅 인트로의 짙은 파랑 구슬(`빙`)은 원본 한자와 마찬가지로 검은 글자와 바탕의 대비가 낮습니다.
-- 부팅 인트로의 가운데 구슬이 바뀌는 순간은 원본과 프레임 위상이 1–2프레임 어긋나 화면 대조 대신 타일 대조로만 확인했습니다.
+- 부팅 인트로의 짙은 파랑 구슬(`빙`)은 원본 한자처럼 글자와 바탕의 대비가 낮습니다.
+- 숨은 디버그 메뉴의 히라가나는 깨져 보입니다. 일반 플레이에서는 나오지 않습니다.
 
-## 개발자용: 직접 빌드
+## 빌드하기
+
+개발자용입니다. Python 3, Pillow, sdcc(`sdasz80`/`sdldz80`)가 필요합니다.
 
 ```
 python3 tools/build.py --rom "original/Kenyuu Densetsu Yaiba (Japan).gg" --out output/yaiba-kor.gg --bps dist/yaiba-kor.bps
+xdelta3 -e -9 -S none -A -s "original/Kenyuu Densetsu Yaiba (Japan).gg" output/yaiba-kor.gg dist/yaiba-kor.xdelta
 ```
 
-원본 ROM 에서 나온 데이터는 저장소에 넣지 않았습니다. 그래픽은 빌드할 때 사용자의 원본 ROM 에서 다시 만들어집니다. 빌드 결과 SHA1 이 위 값과 같아야 합니다.
+저장소에는 원본 ROM 에서 나온 데이터를 넣지 않았습니다. 그래픽은 빌드할 때 원본 ROM 에서 다시 만들어집니다. 결과 ROM 의 SHA1 이 위 값과 같아야 합니다.
+
+번역 원문과 번역문은 `data/script.csv`, 용어는 `data/glossary.json` 에 있습니다.
 
 ## 크레딧·라이선스
 
 - 한글 글꼴: [Galmuri](https://github.com/quiple/galmuri) © Lee Minseo (quiple), SIL Open Font License 1.1. 배포 묶음의 `OFL.txt` 에 전문이 있습니다.
 - 원작 게임의 권리는 각 권리자에게 있습니다.
-- 이 패치는 팬 작업이며 원작 권리자와 아무 관련이 없습니다. ROM 파일은 배포하지 않습니다.
+- 이 패치는 팬 작업이며 원작 권리자와 관련이 없습니다. ROM 파일은 배포하지 않습니다.
